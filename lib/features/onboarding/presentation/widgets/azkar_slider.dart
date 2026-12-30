@@ -18,16 +18,18 @@ class AzkarSlider extends HookWidget {
 
     // Change index with dynamic duration
     useEffect(() {
+      late Timer timer;
+
       void changeIndex() {
         index.value = (index.value + 1) % Azkar.azkarList.length;
         Duration duration = Azkar.azkarList[index.value].duration;
-        Timer(duration, changeIndex);
+        timer = Timer(duration, changeIndex);
       }
 
       // Start the first timer
-      Timer(Azkar.azkarList[index.value].duration, changeIndex);
+      timer = Timer(Azkar.azkarList[index.value].duration, changeIndex);
 
-      return null;
+      return () => timer.cancel();
     }, []);
 
     return PageTransitionSwitcher(
