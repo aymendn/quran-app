@@ -6,7 +6,9 @@ import 'package:quran_app/theme/colors.dart';
 
 extension ContextExt on BuildContext {
   ThemeData get theme => Theme.of(this);
-  AppColors get colors => isDark ? AppColors.dark : AppColors.light;
+  AppColors get colors =>
+      theme.extension<AppColors>() ??
+      (isDark ? AppColors.dark : AppColors.light);
   ColorScheme get colorScheme => theme.colorScheme;
   NavigatorState get navigator => Navigator.of(this);
   MediaQueryData get mediaQuery => MediaQuery.of(this);

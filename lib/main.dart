@@ -11,6 +11,7 @@ import 'package:quran_app/app.dart';
 import 'package:quran_app/features/downloads/download_manager.dart';
 import 'package:quran_app/i18n/strings.g.dart';
 import 'package:quran_app/providers/shared_preferences_provider.dart';
+import 'package:quran_app/theme/accent_controller.dart';
 import 'package:quran_app/utils/io.dart';
 
 Future<void> main() async {
@@ -36,6 +37,9 @@ Future<void> main() async {
     // Errors are shown with a manual retry button, so don't retry silently
     retry: (_, _) => null,
   );
+
+  // * Read the colors of the device
+  await container.read(systemAccentProvider.notifier).load();
 
   // * Restore unfinished downloads
   await container.read(downloadsProvider.notifier).init();

@@ -11,13 +11,15 @@ abstract final class AppTheme {
 
   static BorderRadius get buttonBorderRadius => BorderRadius.circular(8);
 
-  static ThemeData get lightTheme => buildTheme(ThemeMode.light);
-  static ThemeData get darkTheme => buildTheme(ThemeMode.dark);
-
-  static ThemeData buildTheme(ThemeMode themeMode) {
-    final isDark = themeMode == ThemeMode.dark;
-    final colors = isDark ? AppColors.dark : AppColors.light;
-    final brightness = isDark ? Brightness.dark : Brightness.light;
+  static ThemeData build(Brightness brightness, AccentColors accent) {
+    final colors = brightness == Brightness.dark
+        ? AppColors.dark.copyWith(accent: accent.dark)
+        : AppColors.light.copyWith(
+            primary: accent.light,
+            accent: accent.light,
+          );
+    final iconBrightness =
+        brightness == Brightness.dark ? Brightness.light : Brightness.dark;
     final defaultButtonTextStyle = TextStyle(
       fontFamily: fontFamily,
       fontSize: 15,
@@ -29,6 +31,7 @@ abstract final class AppTheme {
       fontFamily: fontFamily,
       useMaterial3: true,
       brightness: brightness,
+      extensions: [colors],
       colorScheme: ColorScheme.fromSeed(
         brightness: brightness,
         seedColor: AppColors.emerald,
@@ -89,12 +92,13 @@ abstract final class AppTheme {
           color: colors.textPrimary,
         ),
         titleSpacing: 0,
-        systemOverlayStyle: const SystemUiOverlayStyle(
-          statusBarColor: Colors.black,
-          statusBarBrightness: Brightness.light,
-          statusBarIconBrightness: Brightness.light,
-          systemNavigationBarColor: Colors.black,
-          systemNavigationBarIconBrightness: Brightness.light,
+        systemOverlayStyle: SystemUiOverlayStyle(
+          statusBarColor: Colors.transparent,
+          // iOS takes the brightness of the bar, Android that of its icons
+          statusBarBrightness: brightness,
+          statusBarIconBrightness: iconBrightness,
+          systemNavigationBarColor: colors.surface,
+          systemNavigationBarIconBrightness: iconBrightness,
         ),
       ),
       dialogTheme: DialogThemeData(
@@ -111,6 +115,15 @@ abstract final class AppTheme {
           fontSize: 16,
           color: colors.textSecondary,
           height: 1.4,
+        ),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: colors.menu,
+        surfaceTintColor: Colors.transparent,
+        dragHandleColor: colors.strokeDarker,
+        dragHandleSize: const Size(36, 4),
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
       ),
       timePickerTheme: TimePickerThemeData(

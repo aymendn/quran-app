@@ -5,9 +5,53 @@ extension ColorExt on ColorScheme {
   bool get isDark => brightness == Brightness.dark;
 }
 
-/// Everything is black, white and gray, so the Quran page stands out. The brand
-/// green is only for the logo, and [primary] and [accent] below.
-class AppColors {
+/// A color the user can pick, in a shade for each background.
+class AccentColors {
+  const AccentColors({required this.light, required this.dark});
+
+  factory AccentColors.fromSeed(Color seed) => AccentColors(
+        light: ColorScheme.fromSeed(seedColor: seed).primary,
+        dark: ColorScheme.fromSeed(
+          seedColor: seed,
+          brightness: Brightness.dark,
+        ).primary,
+      );
+
+  static const emerald = AccentColors(
+    light: AppColors.emerald,
+    // Emerald is too dark to see on black
+    dark: Color(0xFF7DB8A2),
+  );
+  static const blue = AccentColors(
+    light: Color(0xFF1D5FC4),
+    dark: Color(0xFF8AB4F8),
+  );
+  static const orange = AccentColors(
+    light: Color(0xFFC2540A),
+    dark: Color(0xFFF5A262),
+  );
+  static const monochrome = AccentColors(
+    light: Color(0xFF161616),
+    dark: Color(0xFFEDEDED),
+  );
+
+  final Color light;
+  final Color dark;
+
+  @override
+  bool operator ==(Object other) =>
+      other is AccentColors && other.light == light && other.dark == dark;
+
+  @override
+  int get hashCode => Object.hash(light, dark);
+}
+
+/// Everything is black, white and gray, so the Quran page stands out. The color
+/// the user picked is only for [primary] and [accent] below, and the brand green
+/// for the logo.
+///
+/// It is part of the theme, so changes are animated.
+class AppColors extends ThemeExtension<AppColors> {
   const AppColors({
     required this.primary,
     required this.onPrimary,
@@ -22,6 +66,8 @@ class AppColors {
     required this.strokeDarker,
     required this.error,
     required this.menu,
+    required this.overlay,
+    required this.onOverlay,
     required this.quranPageBackground,
   });
 
@@ -43,13 +89,15 @@ class AppColors {
     strokeDarker: Color(0xFFCFCFCF),
     error: Color(0xFFC0362C),
     menu: Color(0xFFFFFFFF),
+    overlay: Color(0xFA101010),
+    onOverlay: Color(0xFFFFFFFF),
     quranPageBackground: Color(0xFFFFFFFF),
   );
 
+  /// The main button stays white here, whatever the accent.
   static const dark = AppColors(
     primary: Color(0xFFEDEDED),
     onPrimary: Color(0xFF111111),
-    // Emerald is too dark to see on black
     accent: Color(0xFF7DB8A2),
     logo: ivory,
     surface: Color(0xFF0E0E0E),
@@ -61,6 +109,8 @@ class AppColors {
     strokeDarker: Color(0xFF3D3D3D),
     error: Color(0xFFF2857B),
     menu: Color(0xFF1A1A1A),
+    overlay: Color(0xFA202020),
+    onOverlay: Color(0xFFF2F2F2),
     quranPageBackground: Color(0xFF000000),
   );
 
@@ -80,7 +130,55 @@ class AppColors {
   final Color strokeDarker;
   final Color error;
 
-  /// The bars over the Quran page.
+  /// Bottom sheets.
   final Color menu;
+
+  /// What lies over the Quran page. Dark in both themes, to stand out from it.
+  final Color overlay;
+  final Color onOverlay;
   final Color quranPageBackground;
+
+  @override
+  AppColors copyWith({Color? primary, Color? accent}) => AppColors(
+        primary: primary ?? this.primary,
+        onPrimary: onPrimary,
+        accent: accent ?? this.accent,
+        logo: logo,
+        surface: surface,
+        surfaceContainer: surfaceContainer,
+        textPrimary: textPrimary,
+        textSecondary: textSecondary,
+        label: label,
+        stroke: stroke,
+        strokeDarker: strokeDarker,
+        error: error,
+        menu: menu,
+        overlay: overlay,
+        onOverlay: onOverlay,
+        quranPageBackground: quranPageBackground,
+      );
+
+  @override
+  AppColors lerp(AppColors? other, double t) {
+    if (other == null) return this;
+    Color mix(Color a, Color b) => Color.lerp(a, b, t)!;
+    return AppColors(
+      primary: mix(primary, other.primary),
+      onPrimary: mix(onPrimary, other.onPrimary),
+      accent: mix(accent, other.accent),
+      logo: mix(logo, other.logo),
+      surface: mix(surface, other.surface),
+      surfaceContainer: mix(surfaceContainer, other.surfaceContainer),
+      textPrimary: mix(textPrimary, other.textPrimary),
+      textSecondary: mix(textSecondary, other.textSecondary),
+      label: mix(label, other.label),
+      stroke: mix(stroke, other.stroke),
+      strokeDarker: mix(strokeDarker, other.strokeDarker),
+      error: mix(error, other.error),
+      menu: mix(menu, other.menu),
+      overlay: mix(overlay, other.overlay),
+      onOverlay: mix(onOverlay, other.onOverlay),
+      quranPageBackground: mix(quranPageBackground, other.quranPageBackground),
+    );
+  }
 }

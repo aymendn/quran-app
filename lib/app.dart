@@ -4,6 +4,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:quran_app/debug/logger.dart';
 import 'package:quran_app/i18n/strings.g.dart';
 import 'package:quran_app/router/app_router.dart';
+import 'package:quran_app/theme/accent_controller.dart';
 import 'package:quran_app/theme/theme.dart';
 import 'package:quran_app/theme/theme_controller.dart';
 
@@ -14,6 +15,7 @@ class QuranApp extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(goRouterProvider);
     final themeMode = ref.watch(themeProvider);
+    final accent = ref.watch(accentColorsProvider);
 
     ref.listen(
       currentRouteProvider,
@@ -28,8 +30,8 @@ class QuranApp extends HookConsumerWidget {
       supportedLocales: AppLocaleUtils.supportedLocales,
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
+      theme: AppTheme.build(Brightness.light, accent),
+      darkTheme: AppTheme.build(Brightness.dark, accent),
       themeMode: themeMode,
     );
   }

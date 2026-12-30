@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 enum PrefsEnum {
   isDarkMode,
+  accent,
   pageNumber,
   bookmark,
   locale,
@@ -53,6 +54,13 @@ class SharedPreferencesService {
 
   void setIsDarkMode(bool value) {
     _prefs.setBool(PrefsEnum.isDarkMode.name, value);
+  }
+
+  // ACCENT COLOR
+  String? getAccent() => _prefs.getString(PrefsEnum.accent.name);
+
+  void setAccent(String value) {
+    _prefs.setString(PrefsEnum.accent.name, value);
   }
 
   // PAGE NUMBER
