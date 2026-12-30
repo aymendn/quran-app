@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">القرآن الكريم</string>
+
+    <!-- Buttons and channel of the download notifications (background_downloader) -->
+    <string name="bg_downloader_cancel">إلغاء</string>
+    <string name="bg_downloader_pause">إيقاف مؤقت</string>
+    <string name="bg_downloader_resume">استئناف</string>
+    <string name="bg_downloader_notification_channel_name">التنزيلات</string>
+    <string name="bg_downloader_notification_channel_description">تقدم التنزيلات الجارية</string>
+</resources>

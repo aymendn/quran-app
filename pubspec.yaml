@@ -104,24 +104,36 @@ dev_dependencies:
   json_serializable: ^6.8.0
   slang_build_runner: ^4.6.0
 
+# Icons and splash come from assets/brand. After changing them, run:
+#   dart run flutter_launcher_icons && dart run flutter_native_splash:create
 flutter_launcher_icons:
+  image_path: "assets/brand/icon.png"
   android: true
+  adaptive_icon_background: "#0D3D32"
+  adaptive_icon_foreground: "assets/brand/icon_foreground.png"
+  adaptive_icon_monochrome: "assets/brand/icon_foreground.png"
   ios: true
-  image_path: "assets/images/logo.png"
   remove_alpha_ios: true
-  adaptive_icon_background: "#FFFFFF"
-  adaptive_icon_foreground: "assets/images/logo.png"
+  macos:
+    generate: true
+    image_path: "assets/brand/icon_macos.png"
+  windows:
+    generate: true
+    icon_size: 256
+  web:
+    generate: true
+    background_color: "#0D3D32"
+    theme_color: "#0D3D32"
 
 flutter_native_splash:
-  image: "assets/images/logo.png"
-  color: "#FFFFFF"
+  image: "assets/brand/splash.png"
+  color: "#0D3D32"
   android: true
   ios: true
 
   android_12:
-    image: "assets/images/logo.png"
-    color: "#FFFFFF"
-
+    image: "assets/brand/splash.png"
+    color: "#0D3D32"
 
 flutter_gen:
   output: lib/assets/
@@ -133,8 +145,7 @@ flutter:
 
   assets:
     - assets/icons/
-    - assets/images/
-    - assets/fonts/
+    - assets/fonts/GoogleSans/OFL.txt
     - assets/lottie/
     - assets/db/
 
