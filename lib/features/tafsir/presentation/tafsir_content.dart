@@ -28,7 +28,8 @@ class TafsirContent extends ConsumerWidget {
       itemBuilder: (context, index) {
         return SingleChildScrollView(
           controller: scrollController,
-          padding: EdgeInsets.symmetric(horizontal: 16.hm, vertical: 16.wm),
+          primary: false,
+          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
           child: _VersePage(index: index),
         );
       },
@@ -59,7 +60,7 @@ class _VersePage extends ConsumerWidget {
       onRefresh: () => ref.invalidate(verseTafsirProvider(index)),
       // It mostly takes a few milliseconds, where a spinner would only flicker
       loading: () => Center(
-        child: CustomLoading(size: 30.rm, strokeWidth: 3)
+        child: CustomLoading(size: 30, strokeWidth: 3)
             .animate(delay: 300.ms)
             .fadeIn(),
       ),

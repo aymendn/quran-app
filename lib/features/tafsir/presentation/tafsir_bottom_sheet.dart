@@ -1,24 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
-import 'package:quran_app/extensions/screen_utils_extensions.dart';
 import 'package:quran_app/features/tafsir/presentation/tafsir_bottom_sheet_app_bar.dart';
 import 'package:quran_app/features/tafsir/presentation/tafsir_bottom_sheet_bottom_bar.dart';
 import 'package:quran_app/features/tafsir/presentation/tafsir_content.dart';
 import 'package:quran_app/features/tafsir/presentation/tafsir_page_strip.dart';
 
-final scrollControllerProvider = Provider<ScrollController>((ref) {
-  return ScrollController();
-});
+/// The one of the bottom sheet, if the tafsir is in one.
+final scrollControllerProvider = Provider<ScrollController?>((ref) => null);
 
 class TafsirBottomSheet extends ConsumerWidget {
   const TafsirBottomSheet({
     super.key,
-    required this.scrollController,
+    this.scrollController,
     required this.bottomSheetOffset,
   });
 
-  final ScrollController scrollController;
+  /// Null outside of a bottom sheet.
+  final ScrollController? scrollController;
   final double bottomSheetOffset;
 
   @override
@@ -28,8 +27,8 @@ class TafsirBottomSheet extends ConsumerWidget {
     return Column(
       children: [
         Container(
-          height: 56.hm,
-          constraints: BoxConstraints(maxHeight: 80.hm * bottomSheetOffset),
+          height: 56,
+          constraints: BoxConstraints(maxHeight: 80 * bottomSheetOffset),
           color: context.theme.colorScheme.surface,
           child: Opacity(
             opacity: opacity,
@@ -66,8 +65,8 @@ class TafsirBottomSheet extends ConsumerWidget {
           ),
         ),
         Container(
-          height: 56.hm,
-          constraints: BoxConstraints(maxHeight: 80.hm * bottomSheetOffset),
+          height: 56,
+          constraints: BoxConstraints(maxHeight: 80 * bottomSheetOffset),
           decoration: BoxDecoration(
             color: context.theme.colorScheme.surface,
             border: Border(

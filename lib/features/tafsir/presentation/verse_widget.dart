@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:quran_app/assets/fonts.gen.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
 import 'package:quran_app/features/home/domain/verse_model.dart';
@@ -19,14 +18,14 @@ class VerseWidget extends StatelessWidget {
             TextSpan(
               text: verse.text,
               style: TextStyle(
-                fontSize: 24.spMin,
+                fontSize: 24,
                 fontFamily: FontFamily.uthmanicHafs,
               ),
             ),
             TextSpan(
               text: ' \uFD3F${verse.ayah}\uFD3E',
               style: TextStyle(
-                fontSize: 20.spMin,
+                fontSize: 20,
                 fontFamily: FontFamily.uthmanTN,
                 color: context.colors.textSecondary,
               ),

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:quran_app/features/tafsir/presentation/tafsir_controller.dart';
 
@@ -20,11 +19,11 @@ class TafsirBottomSheetBottomBar extends ConsumerWidget {
         IconButton(
           icon: Icon(
             Symbols.arrow_forward_ios,
-            size: 20.spMin,
+            size: 20,
             textDirection: TextDirection.ltr,
             weight: 300,
           ),
-          padding: EdgeInsets.all(14.r),
+          padding: EdgeInsets.all(14),
           onPressed: notifier.previous,
         ),
         Expanded(
@@ -36,11 +35,11 @@ class TafsirBottomSheetBottomBar extends ConsumerWidget {
         IconButton(
           icon: Icon(
             Symbols.arrow_back_ios_new,
-            size: 20.spMin,
+            size: 20,
             textDirection: TextDirection.ltr,
             weight: 300,
           ),
-          padding: EdgeInsets.all(14.r),
+          padding: EdgeInsets.all(14),
           onPressed: notifier.next,
         ),
       ],

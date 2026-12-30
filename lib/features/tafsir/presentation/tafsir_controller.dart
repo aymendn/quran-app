@@ -79,11 +79,11 @@ class TafsirController extends Notifier<TafsirState> {
     }
   }
 
-  /// Opens the page of the verse behind the sheet.
-  void goToPage({required String label}) {
+  /// Opens the page of the verse. If the tafsir covers it, the notice waits.
+  void goToPage({required String label, bool isCovered = true}) {
     ref
         .read(jumpControllerProvider.notifier)
-        .goTo(state.page, label: label, hold: true);
+        .goTo(state.page, label: label, hold: isCovered);
   }
 
   void next() {

@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:quran_app/assets/fonts.gen.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
-import 'package:quran_app/extensions/screen_utils_extensions.dart';
 import 'package:quran_app/features/library/content_item.dart';
 
 class SingleTafsirSection extends StatelessWidget {
@@ -24,10 +22,10 @@ class SingleTafsirSection extends StatelessWidget {
         ),
         Container(
           width: double.infinity,
-          padding: EdgeInsets.symmetric(horizontal: 12.wm, vertical: 10.hm),
-          margin: EdgeInsets.only(bottom: 18.h, top: 6.h),
+          padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          margin: EdgeInsets.only(bottom: 18, top: 6),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8.r),
+            borderRadius: BorderRadius.circular(8),
             color: context.colors.surfaceContainer,
             border: Border.all(
               color: context.colorScheme.onSurface.withValues(alpha: .1),
@@ -38,7 +36,7 @@ class SingleTafsirSection extends StatelessWidget {
             text,
             style: context.textTheme.bodyMedium?.copyWith(
               height: 1.5,
-              fontSize: 18.spMin,
+              fontSize: 18,
               fontFamily: FontFamily.uthmanTN,
             ),
           ),

@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
-import 'package:quran_app/features/home/presentation/home_controller.dart';
+import 'package:quran_app/features/home/presentation/reader/reader_mode.dart';
 import 'package:quran_app/features/tafsir/presentation/tafsir_controller.dart';
 import 'package:quran_app/i18n/strings.g.dart';
+import 'package:quran_app/layout/pane_host.dart';
 
 /// Says on which page the verse is. If it is not the page behind the sheet, a
 /// button opens it.
@@ -14,7 +15,8 @@ class TafsirBottomSheetAppBar extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final tafsir = ref.watch(tafsirControllerProvider);
     final page = tafsir.page;
-    final isHere = page == ref.watch(currentPageProvider);
+    final isHere = ref.watch(visiblePagesProvider).contains(page);
+    final pane = Pane.maybeOf(context);
     final t = context.t;
 
     return AppBar(
@@ -36,7 +38,7 @@ class TafsirBottomSheetAppBar extends ConsumerWidget {
           ),
         ],
       ),
-      leading: const CloseButton(),
+      leading: CloseButton(onPressed: pane?.close),
       actions: [
         if (!isHere)
           TextButton(
@@ -46,6 +48,7 @@ class TafsirBottomSheetAppBar extends ConsumerWidget {
                         surah: tafsir.chapter.name(context),
                         n: tafsir.verseNumber,
                       ),
+                      isCovered: !(pane?.isDocked ?? false),
                     ),
             style: TextButton.styleFrom(
               foregroundColor: context.colors.accent,

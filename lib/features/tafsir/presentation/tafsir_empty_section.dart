@@ -20,7 +20,7 @@ class TafsirEmptySection extends StatelessWidget {
         40.gapH,
         SvgIcon(
           Assets.icons.quranBook.path,
-          size: 100.rm,
+          size: 100,
           color: context.colors.textSecondary.withValues(alpha: .5),
         ),
         16.gapH,

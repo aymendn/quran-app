@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quran_app/features/home/data/quran_local_data_source.dart';
 import 'package:quran_app/features/home/data/quran_repository.dart';
@@ -65,21 +64,22 @@ void main() {
     addTearDown(tester.view.reset);
     LocaleSettings.setLocaleSync(locale);
     repository = _Repository();
-    container = ProviderContainer(overrides: [
-      homeControllerProvider.overrideWith(_Home.new),
-      quranRepositoryProvider.overrideWithValue(repository),
-      installedProvider(ContentType.tafsir).overrideWithValue(const []),
-    ]);
+    container = ProviderContainer(
+      overrides: [
+        homeControllerProvider.overrideWith(_Home.new),
+        quranRepositoryProvider.overrideWithValue(repository),
+        installedProvider(ContentType.tafsir).overrideWithValue(const []),
+      ],
+    );
     addTearDown(container.dispose);
     final scroll = ScrollController();
     addTearDown(scroll.dispose);
 
-    await tester.pumpWidget(UncontrolledProviderScope(
-      container: container,
-      child: TranslationProvider(
-        child: ScreenUtilInit(
-          designSize: const Size(400, 800),
-          builder: (_, _) => MaterialApp(
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: TranslationProvider(
+          child: MaterialApp(
             theme: AppTheme.build(Brightness.light, AccentColors.emerald),
             locale: locale.flutterLocale,
             supportedLocales: AppLocaleUtils.supportedLocales,
@@ -93,16 +93,16 @@ void main() {
           ),
         ),
       ),
-    ));
+    );
     // Lets the loading end, with its timers
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pumpAndSettle();
   }
 
   Finder chip(int ayah) => find.descendant(
-        of: find.byType(TafsirPageStrip),
-        matching: find.text('$ayah'),
-      );
+    of: find.byType(TafsirPageStrip),
+    matching: find.text('$ayah'),
+  );
   TafsirState tafsir() => container.read(tafsirControllerProvider);
 
   test('knows the page of every verse', () {
