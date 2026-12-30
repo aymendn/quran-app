@@ -7,6 +7,7 @@ import 'package:quran_app/features/home/presentation/bookmark_controller.dart';
 import 'package:quran_app/features/home/presentation/home_controller.dart';
 import 'package:quran_app/features/home/presentation/home_panel.dart';
 import 'package:quran_app/features/home/presentation/reader/mushaf_reader.dart';
+import 'package:quran_app/features/home/presentation/widgets/shortcuts_dialog.dart';
 import 'package:quran_app/features/memorize/data/mushaf_lines_provider.dart';
 import 'package:quran_app/features/memorize/presentation/memorize_controller.dart';
 import 'package:quran_app/layout/full_screen.dart';
@@ -68,6 +69,10 @@ class _HomeShortcutsState extends ConsumerState<HomeShortcuts> {
 
     if (key == LogicalKeyboardKey.escape) return _onEscape();
     if (_isTyping) return KeyEventResult.ignored;
+    if (event.character case '?' || '؟') {
+      if (event is KeyDownEvent) showShortcuts(context);
+      return KeyEventResult.handled;
+    }
 
     final reader = widget.reader.currentState;
     if (key == LogicalKeyboardKey.arrowLeft) {
