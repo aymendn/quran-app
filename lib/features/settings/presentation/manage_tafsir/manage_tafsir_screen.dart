@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:quran_app/common_widgets/async_value_builder.dart';
 import 'package:quran_app/common_widgets/custom_app_bar.dart';
@@ -24,7 +23,7 @@ class ManageTafsirScreen extends ConsumerWidget {
         value: ref.watch(catalogByTypeProvider(ContentType.tafsir)),
         data: (tafsirs) {
           return ListView.separated(
-            padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+            padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             itemCount: tafsirs.length,
             separatorBuilder: (_, _) => 8.gapH,
             itemBuilder: (context, index) => TafsirCard(tafsirs[index]),

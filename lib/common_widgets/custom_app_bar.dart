@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:quran_app/extensions/screen_utils_extensions.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -39,9 +38,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           actions == null || actions!.isEmpty ? null : [...actions!, 12.gapW],
       leading: leading,
       centerTitle: centertitle,
-      leadingWidth: leadingWidth ?? 60.wm,
+      leadingWidth: leadingWidth ?? 60,
       bottom: bottom,
-      titleSpacing: hasLeading ? 2.w : 20.w,
+      titleSpacing: hasLeading ? 2 : 20,
     );
   }
 

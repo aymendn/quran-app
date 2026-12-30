@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:quran_app/assets/assets.gen.dart';
 import 'package:quran_app/common_widgets/custom_button.dart';
@@ -22,7 +21,7 @@ class OnboardingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     logger.fine(IO.supportFolderPath);
 
-    final tilePadding = EdgeInsets.symmetric(horizontal: 4.w);
+    final tilePadding = EdgeInsets.symmetric(horizontal: 4);
     final tileShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(8),
     );
@@ -32,12 +31,12 @@ class OnboardingScreen extends StatelessWidget {
       body: ScrollableColumn(
         constraintMinHeight: true,
         crossAxisAlignment: CrossAxisAlignment.center,
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 28.h),
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 28),
         children: [
           const Spacer(),
           SvgIcon(
             Assets.icons.logo.path,
-            size: 170.r,
+            size: 170,
             color: context.colors.logo,
           ),
           const Spacer(),

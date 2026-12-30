@@ -4,7 +4,6 @@ import 'package:animations/animations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:quran_app/assets/fonts.gen.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
 import 'package:quran_app/features/onboarding/data/azkar.dart';
@@ -72,7 +71,7 @@ class AzkarSlider extends HookWidget {
             color: context.colors.textPrimary,
             fontWeight: FontWeight.w400,
             fontFamily: FontFamily.uthmanTN,
-            fontSize: 36.spMin,
+            fontSize: 36,
           ),
           textAlign: TextAlign.center,
         ),

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:quran_app/assets/fonts.gen.dart';
 import 'package:quran_app/theme/colors.dart';
 
@@ -160,14 +159,14 @@ abstract final class AppTheme {
           fontFamily: fontFamily,
           fontSize: 16,
           fontWeight: FontWeight.w400,
-          height: 1.2.spMin,
+          height: 1.2,
         ),
         subtitleTextStyle: TextStyle(
           color: colors.label,
           fontFamily: fontFamily,
           fontSize: 12,
           fontWeight: FontWeight.normal,
-          height: 1.5.spMin,
+          height: 1.5,
         ),
         leadingAndTrailingTextStyle: TextStyle(
           color: colors.label,

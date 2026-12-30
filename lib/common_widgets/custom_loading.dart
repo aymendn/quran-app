@@ -29,8 +29,8 @@ class CustomLoading extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final loading = SizedBox(
-      width: size ?? 20.rm,
-      height: size ?? 20.rm,
+      width: size ?? 20,
+      height: size ?? 20,
       child: CircularProgressIndicator(
         color: color,
         strokeWidth: strokeWidth ?? 2,

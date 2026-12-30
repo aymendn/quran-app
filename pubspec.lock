@@ -184,14 +184,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.0.6"
-  carousel_slider_plus:
-    dependency: "direct main"
-    description:
-      name: carousel_slider_plus
-      sha256: "2f4e574371f9d164603feb2214c5cbb337c6c704b05d44d85457fe9a07ccccbb"
-      url: "https://pub.dev"
-    source: hosted
-    version: "7.1.2"
   characters:
     dependency: transitive
     description:
@@ -511,14 +503,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.5.0"
-  flutter_screenutil:
-    dependency: "direct main"
-    description:
-      name: flutter_screenutil
-      sha256: "8239210dd68bee6b0577aa4a090890342d04a136ce1c81f98ee513fc0ce891de"
-      url: "https://pub.dev"
-    source: hosted
-    version: "5.9.3"
   flutter_shaders:
     dependency: transitive
     description:

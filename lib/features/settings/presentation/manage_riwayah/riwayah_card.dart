@@ -3,7 +3,6 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:quran_app/common_widgets/confirm_delete_dialog.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
-import 'package:quran_app/extensions/screen_utils_extensions.dart';
 import 'package:quran_app/features/downloads/download.dart';
 import 'package:quran_app/features/downloads/download_actions.dart';
 import 'package:quran_app/features/downloads/download_manager.dart';
@@ -48,7 +47,7 @@ class RiwayahCard extends ConsumerWidget {
           false => Icons.download_rounded,
         },
         color: isActive ? context.colors.accent : context.colors.label,
-        size: 24.rm,
+        size: 24,
       ),
       onTap: switch (isInstalled) {
         _ when isActive => null,
@@ -73,7 +72,7 @@ class RiwayahCard extends ConsumerWidget {
             tooltip: context.t.confirmDelete,
             icon: const Icon(Symbols.delete),
             color: context.colors.error,
-            iconSize: 20.rm,
+            iconSize: 20,
           ),
         _ when riwayah.size > 0 => Text(riwayah.sizeText),
         _ => null,

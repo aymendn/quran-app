@@ -44,7 +44,7 @@ class TafsirCard extends ConsumerWidget {
       leading: Icon(
         isInstalled ? Icons.check_circle_rounded : Icons.circle_outlined,
         color: isInstalled ? context.colors.accent : context.colors.label,
-        size: 24.rm,
+        size: 24,
       ),
       onTap: isInstalled || isBusy
           ? null
@@ -59,12 +59,12 @@ class TafsirCard extends ConsumerWidget {
             onPressed: onDelete,
             icon: const Icon(Symbols.delete),
             color: context.colors.error,
-            iconSize: 20.rm,
+            iconSize: 20,
           ),
         _ => Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.download_rounded, size: 18.rm),
+              Icon(Icons.download_rounded, size: 18),
               6.gapH,
               Text(tafsir.sizeText),
             ],

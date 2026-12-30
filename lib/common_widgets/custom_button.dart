@@ -87,7 +87,7 @@ class CustomButton extends StatelessWidget {
       rowMainAxisSize: rowMainAxisSize,
       isLoading: isLoading,
       padding:
-          padding ?? EdgeInsets.symmetric(horizontal: 16.wm, vertical: 10.hm),
+          padding ?? EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       strokeColor: Colors.transparent,
       strokeWeight: 0,
     );
@@ -189,7 +189,7 @@ class CustomButton extends StatelessWidget {
     final fixedSize =
         height == null || width == null ? null : Size(width!, height!);
     final padding = this.padding ??
-        EdgeInsets.symmetric(horizontal: 24.wm, vertical: 14.hm);
+        EdgeInsets.symmetric(horizontal: 24, vertical: 14);
     final side = strokeColor == null
         ? null
         : BorderSide(

@@ -32,7 +32,7 @@ class RiwayahSelect extends StatelessWidget {
       leading: Icon(
         isSelected ? Icons.check_circle_rounded : Icons.circle_outlined,
         color: isSelected ? context.colors.accent : context.colors.label,
-        size: 24.rm,
+        size: 24,
       ),
       onTap: onSelected,
       title: Text(riwayah.name.displayText(context)),
@@ -42,7 +42,7 @@ class RiwayahSelect extends StatelessWidget {
         children: [
           Icon(
             Icons.download_rounded,
-            size: 18.rm,
+            size: 18,
           ),
           6.gapH,
           Text(riwayah.sizeText),

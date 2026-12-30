@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:quran_app/layout/content_width.dart';
 
+/// A screen. On a large window, its content stays in a column that is easy to
+/// read.
 class CustomScaffold extends StatelessWidget {
   const CustomScaffold({
     super.key,
@@ -34,7 +37,7 @@ class CustomScaffold extends StatelessWidget {
 
     final scaffold = Scaffold(
       appBar: appBar,
-      body: body,
+      body: ContentWidth(child: body),
       bottomNavigationBar: bottomNavigationBar,
       backgroundColor: backgroundColor,
       

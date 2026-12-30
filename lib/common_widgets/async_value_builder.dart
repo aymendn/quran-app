@@ -2,7 +2,6 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:quran_app/common_widgets/custom_button.dart';
 import 'package:quran_app/common_widgets/custom_loading.dart';
@@ -73,7 +72,7 @@ class AsyncValueBuilder<T> extends StatelessWidget {
 
     return Center(
       child: CustomLoading(
-        size: 30.rm,
+        size: 30,
         strokeWidth: 3,
         color: foregroundColor,
       ),
@@ -90,8 +89,8 @@ class AsyncValueBuilder<T> extends StatelessWidget {
                 (foregroundColor ?? context.colors.textPrimary).withValues(alpha: .3),
             strokeWidth: 1,
             radius: const Radius.circular(8),
-            padding: EdgeInsets.all(20.rm),
-            dashPattern: [2.r, 2.r],
+            padding: EdgeInsets.all(20),
+            dashPattern: [2, 2],
           ),
           child: SizedBox(
             width: double.infinity,
@@ -117,8 +116,8 @@ class AsyncValueBuilder<T> extends StatelessWidget {
                     onPressed: onRefresh,
                     text: context.t.retry,
                     padding: EdgeInsets.symmetric(
-                      horizontal: 20.rm,
-                      vertical: 10.rm,
+                      horizontal: 20,
+                      vertical: 10,
                     ),
                     rowMainAxisSize: MainAxisSize.min,
                   ),

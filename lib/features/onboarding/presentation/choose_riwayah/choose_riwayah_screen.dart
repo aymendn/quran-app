@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:quran_app/common_widgets/async_value_builder.dart';
 import 'package:quran_app/common_widgets/custom_app_bar.dart';
@@ -36,7 +35,7 @@ class ChooseRiwayahScreen extends ConsumerWidget {
               value: riwayahs,
               data: (riwayahList) {
                 return ListView.separated(
-                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                  padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   itemCount: riwayahList.length,
                   separatorBuilder: (_, _) => 8.gapH,
                   itemBuilder: (BuildContext context, int index) {
@@ -54,7 +53,7 @@ class ChooseRiwayahScreen extends ConsumerWidget {
             ),
           ),
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
             decoration: BoxDecoration(
               color: context.colorScheme.surface,
               border: Border(top: BorderSide(color: context.colors.stroke)),

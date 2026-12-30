@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:quran_app/extensions/screen_utils_extensions.dart';
 
 class SvgIcon extends StatelessWidget {
   const SvgIcon(
@@ -37,7 +36,7 @@ class SvgIcon extends StatelessWidget {
       return icon;
     }
 
-    final badgeSize = size == null ? 3.rm : size! / 4.2;
+    final badgeSize = size == null ? 3.0 : size! / 4.2;
     final badgeOffst = badgeSize / 2;
 
     return Stack(

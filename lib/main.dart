@@ -1,9 +1,7 @@
-import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 // ignore:depend_on_referenced_packages
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:go_router/go_router.dart';
@@ -47,12 +45,7 @@ Future<void> main() async {
   runApp(
     UncontrolledProviderScope(
       container: container,
-      child: TranslationProvider(
-        child: ScreenUtilInit(
-          designSize: const Size(360, 800),
-          builder: (_, _) => const QuranApp(),
-        ),
-      ),
+      child: TranslationProvider(child: const QuranApp()),
     ),
   );
 }

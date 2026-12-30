@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import 'package:quran_app/extensions/context_extensions.dart';
-import 'package:quran_app/extensions/screen_utils_extensions.dart';
 
 class AnimatedLinearProgress extends StatelessWidget {
   const AnimatedLinearProgress({
@@ -27,7 +26,7 @@ class AnimatedLinearProgress extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: height ?? 6.rm,
+      height: height ?? 6,
       width: width,
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -35,7 +34,7 @@ class AnimatedLinearProgress extends StatelessWidget {
             alignment: AlignmentDirectional.centerStart,
             children: [
               Container(
-                height: height ?? 6.rm,
+                height: height ?? 6,
                 width: constraints.maxWidth,
                 decoration: BoxDecoration(
                   color: backgroundColor ?? context.colors.stroke,
@@ -44,7 +43,7 @@ class AnimatedLinearProgress extends StatelessWidget {
               ),
               AnimatedContainer(
                 duration: duration ?? 500.ms,
-                height: height ?? 6.rm,
+                height: height ?? 6,
                 width: constraints.maxWidth * value,
                 decoration: BoxDecoration(
                   color: foregroundColor ?? context.colors.accent,

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:quran_app/assets/assets.gen.dart';
@@ -50,9 +49,9 @@ class DownloadScreen extends HookConsumerWidget {
       body: ScrollableColumn(
         constraintMinHeight: true,
         crossAxisAlignment: CrossAxisAlignment.center,
-        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 32.h),
+        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 32),
         children: [
-          SizedBox(height: 0.2.sh),
+          SizedBox(height: context.height * .2),
           Text(
             context.t.downloadWaitingMessage,
             style: context.textTheme.labelSmall,
@@ -80,7 +79,7 @@ class DownloadScreen extends HookConsumerWidget {
           24.gapH,
           SvgIcon(
             Assets.icons.logo.path,
-            size: 70.r,
+            size: 70,
             color: context.colors.logo,
           ),
         ],

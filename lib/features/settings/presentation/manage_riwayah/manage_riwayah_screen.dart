@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:quran_app/common_widgets/async_value_builder.dart';
 import 'package:quran_app/common_widgets/custom_app_bar.dart';
@@ -32,7 +31,7 @@ class ManageRiwayahScreen extends ConsumerWidget {
           }
 
           return ListView(
-            padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+            padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             children: [
               for (final group in groups.values) ...[
                 Padding(
