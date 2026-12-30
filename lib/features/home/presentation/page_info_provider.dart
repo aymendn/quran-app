@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:quran_app/features/home/presentation/home_controller.dart';
+import 'package:quran_app/features/home/presentation/reader/reader_mode.dart';
 import 'package:quran_app/features/search/data/quran_index_provider.dart';
 import 'package:quran_app/features/search/domain/quran_index.dart';
 
@@ -11,9 +11,11 @@ class PageInfo {
     required this.quarter,
   });
 
-  /// Null if no verse starts on [page].
-  static PageInfo? of(QuranIndex index, int page) {
-    final verses = index.versesOn(page);
+  /// Null if no verse starts on [page], or up to [lastPage].
+  static PageInfo? of(QuranIndex index, int page, {int? lastPage}) {
+    final verses = [
+      for (var i = page; i <= (lastPage ?? page); i++) ...index.versesOn(i),
+    ];
     if (verses.isEmpty) return null;
     return PageInfo._(
       first: verses.first,
@@ -37,9 +39,10 @@ class PageInfo {
   bool get hasManySurahs => first.surah != last.surah;
 }
 
-/// About the current page. Null until the index is loaded.
+/// About the pages on the screen. Null until the index is loaded.
 final pageInfoProvider = Provider<PageInfo?>((ref) {
-  final page = ref.watch(currentPageProvider);
+  final pages = ref.watch(visiblePagesProvider);
   final index = ref.watch(quranIndexProvider).value;
-  return index == null ? null : PageInfo.of(index, page);
+  if (index == null) return null;
+  return PageInfo.of(index, pages.first, lastPage: pages.last);
 });
