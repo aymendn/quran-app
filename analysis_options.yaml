@@ -10,6 +10,7 @@
 analyzer:
   exclude:
     - build/**
+    - packages/** # third party
     - android/**
     - ios/**
     - web/**
