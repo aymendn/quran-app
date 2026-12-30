@@ -7,6 +7,7 @@ import 'package:quran_app/common_widgets/invert_color.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
 import 'package:quran_app/features/home/presentation/home_controller.dart';
 import 'package:quran_app/features/home/presentation/widgets/adaptive_aspect_ratio.dart';
+import 'package:quran_app/features/home/presentation/widgets/bookmark_ribbon.dart';
 import 'package:quran_app/features/library/library_providers.dart';
 import 'package:quran_app/utils/io.dart';
 
@@ -37,16 +38,26 @@ class PagesCarousel extends ConsumerWidget {
           return Center(
             child: AdaptiveAspectRatio(
               aspcectRatioRange: (min: 0.48, max: 0.66),
-              child: InvertColor(
-                child: Image.file(
-                  File(
-                    IO.joinPaths(
-                      IO.supportFolderPath,
-                      riwayah.pagePath(index + 1),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  InvertColor(
+                    child: Image.file(
+                      File(
+                        IO.joinPaths(
+                          IO.supportFolderPath,
+                          riwayah.pagePath(index + 1),
+                        ),
+                      ),
+                      fit: BoxFit.fill,
                     ),
                   ),
-                  fit: BoxFit.fill,
-                ),
+                  Positioned(
+                    top: 0,
+                    left: 16,
+                    child: BookmarkRibbon(page: index + 1),
+                  ),
+                ],
               ),
             ),
           );
