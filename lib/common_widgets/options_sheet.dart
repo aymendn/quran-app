@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
+import 'package:quran_app/layout/window_layout.dart';
 
 class SheetOption<T> {
   const SheetOption({
@@ -19,8 +20,8 @@ class SheetOption<T> {
   final Widget? leading;
 }
 
-/// A bottom sheet to pick one of a few options. A tap applies the option at
-/// once: there is nothing to confirm.
+/// A bottom sheet to pick one of a few options, or a small dialog on a large
+/// window. A tap applies the option at once: there is nothing to confirm.
 ///
 /// Wrap it in a widget that watches the current value, and open that:
 ///
@@ -217,6 +218,22 @@ class _OptionTile<T> extends StatelessWidget {
 
 /// Opens [sheet], usually a widget that builds an [OptionsSheet].
 Future<void> showOptionsSheet(BuildContext context, Widget sheet) {
+  if (WindowLayout.of(context).isLarge) {
+    return showDialog<void>(
+      context: context,
+      builder: (context) => Dialog(
+        backgroundColor: context.colors.menu,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 400),
+          child: Padding(
+            padding: const EdgeInsets.only(top: 20),
+            child: sheet,
+          ),
+        ),
+      ),
+    );
+  }
+
   final isStill = MediaQuery.disableAnimationsOf(context);
 
   return showModalBottomSheet<void>(
