@@ -36,15 +36,38 @@ class QuarterMark extends StatelessWidget {
               ),
             )
           : Center(
-              child: CustomPaint(
-                size: const Size.square(20),
-                painter: _PiePainter(
-                  part / 4,
-                  fill: context.colors.textSecondary,
-                  outline: context.colors.strokeDarker,
-                ),
+              child: QuarterPie(
+                part: part,
+                size: 20,
+                fill: context.colors.textSecondary,
+                outline: context.colors.strokeDarker,
               ),
             ),
+    );
+  }
+}
+
+/// A circle that fills up with each quarter of a hizb.
+class QuarterPie extends StatelessWidget {
+  const QuarterPie({
+    super.key,
+    required this.part,
+    required this.size,
+    required this.fill,
+    required this.outline,
+  });
+
+  /// How many quarters of the hizb came before, 0 to 3.
+  final int part;
+  final double size;
+  final Color fill;
+  final Color outline;
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(
+      size: Size.square(size),
+      painter: _PiePainter(part / 4, fill: fill, outline: outline),
     );
   }
 }

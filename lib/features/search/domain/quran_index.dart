@@ -58,6 +58,10 @@ class QuranIndex {
   IndexedVerse juz(int juz) => quarters[(juz - 1) * quartersInJuz];
   IndexedVerse hizb(int hizb) => quarters[(hizb - 1) * quartersInHizb];
 
+  /// The verses that start on [page].
+  List<IndexedVerse> versesOn(int page) =>
+      verses.where((verse) => verse.page == page).toList();
+
   /// The first verse that starts on [page], or before it if none does.
   IndexedVerse firstOnPage(int page) =>
       verses.where((verse) => verse.page >= page).firstOrNull ?? verses.last;
