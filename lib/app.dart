@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:quran_app/debug/logger.dart';
 import 'package:quran_app/i18n/strings.g.dart';
+import 'package:quran_app/layout/title_bar.dart';
 import 'package:quran_app/router/app_router.dart';
 import 'package:quran_app/theme/accent_controller.dart';
 import 'package:quran_app/theme/theme.dart';
@@ -33,6 +34,7 @@ class QuranApp extends HookConsumerWidget {
       theme: AppTheme.build(Brightness.light, accent),
       darkTheme: AppTheme.build(Brightness.dark, accent),
       themeMode: themeMode,
+      builder: (_, child) => TitleBarHost(child: child!),
     );
   }
 }
