@@ -1,41 +1,42 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:quran_app/common_widgets/custom_scaffold.dart';
 import 'package:quran_app/common_widgets/scrollable_column.dart';
-import 'package:quran_app/extensions/context_extensions.dart';
-import 'package:quran_app/features/settings/presentation/choose_locale_dialog.dart';
-import 'package:quran_app/features/settings/presentation/choose_theme_dialog.dart';
+import 'package:quran_app/features/library/library_providers.dart';
+import 'package:quran_app/features/settings/presentation/appearance/accent_tile.dart';
+import 'package:quran_app/features/settings/presentation/appearance/language_tile.dart';
+import 'package:quran_app/features/settings/presentation/appearance/theme_mode_tile.dart';
 import 'package:quran_app/i18n/strings.g.dart';
 import 'package:quran_app/router/routes.dart';
 
-class SettingsScreen extends HookWidget {
+class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final riwayah = ref.watch(activeRiwayahProvider);
+
     return CustomScaffold(
       appBar: AppBar(
         title: Text(context.t.settings),
       ),
       body: ScrollableColumn(
         children: [
-          // theme selection
-          ListTile(
-            leading: const Icon(Symbols.dark_mode),
-            onTap: () => context.customWidgetDialog(const ChooseThemeDialog()),
-            title: Text(context.t.themeMode),
-            trailing: Text(context.themeAsText),
-          ),
+          const ThemeModeTile(),
+          const AccentTile(),
+          const LanguageTile(),
 
-          // language selection
+          // Manage Riwayah
           ListTile(
-            leading: const Icon(Symbols.language),
-            onTap: () => context.customWidgetDialog(const ChooseLocaleDialog()),
-            title: Text(context.t.language),
-            subtitle: Text(context.t.languageOtherLanguage),
-            trailing: Text(context.languageAsText),
+            leading: const Icon(Symbols.menu_book),
+            onTap: () => context.pushNamed(Routes.manageRiwayah.name),
+            title: Text(context.t.manageRiwayah),
+            subtitle: riwayah == null
+                ? null
+                : Text(riwayah.name.displayText(context)),
+            trailing: const Icon(Icons.chevron_right),
           ),
 
           // Manage Tafsir
