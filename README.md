@@ -10,7 +10,7 @@
 
 <p align="center"><a href="https://github.com/aymendn/quran-app/releases"><strong>Go to releases</strong></a></p>
 
-![Quran · القرآن الكريم — Memorization on mobile and tafsir for Āl ʿImrān 3:6 on desktop. Built with Flutter for Android, iOS, macOS, Windows, and Linux.](thumbnail.png)
+![Quran · القرآن الكريم — Memorization on mobile and tafsir for Āl ʿImrān 3:6 on desktop. Built with Flutter for Android, iOS, macOS, Windows, and Linux.](docs/reader-preview.png)
 
 ## Main features
 
