@@ -1,63 +1,40 @@
-# The Holy Quran App (القرآن الكريم)
+<p align="center">
+  <img src="docs/quran.gif" width="96" height="96" alt="Quran">
+</p>
 
-Application of the Holy Quran book of Muslims, developed using Flutter & Dart.
+<h1 align="center">Quran App</h1>
 
-القران الكريم كاملاً دون اتصال بالانترنت وهو مطابق تماماً للمصحف الورقي بمميزات عديدة منها: وضع علامة و الانتقال اليها بسهولة، الوضع الليلي، حفظ آخر صفحة و الانتقال اليها عند فتح التطبيق، توفر صفحة لفهرس السور و فهرس للاجزاء, الاحزاب, الارباع و الصفحات.
+<p align="center" dir="rtl">اقرأ القرآن الكريم برواية حفص أو ورش، وتابع وردك وراجع حفظك دون اتصال بالإنترنت بعد التنزيل.</p>
 
-![The Holy Quran App (القرآن الكريم)](thumbnail.png)
+<p align="center">Download the Hafs or Warsh Mushaf to read, search, and practice memorization offline.</p>
 
+<p align="center"><a href="https://github.com/aymendn/quran-app/releases"><strong>Go to releases</strong></a></p>
 
-## 🎯 Main Features
+![Quran · القرآن الكريم — Memorization on mobile and tafsir for Āl ʿImrān 3:6 on desktop. Built with Flutter for Android, iOS, macOS, Windows, and Linux.](thumbnail.png)
 
-✅ Works offline
+## Main features
 
-✅ Bookmark a page to easily go back to it
+- **Reading** — Pick up where you left off, bookmark a page, or read two pages side by side.
+- **Search** — Find an ayah by phrase or jump to a surah, juz, or page.
+- **Tafsir** — Select an ayah to read its commentary, copy it, or share it on supported devices.
+- **Memorization** — Hide the page and reveal one ayah or line at a time.
+- **Daily wird** — Choose when to finish the Quran and track your daily page count.
+- **Appearance** — Choose light, sepia, or dark themes and adjust brightness and warmth.
 
-✅ Easily navigate with Surah's index page & Juz index page
+## Contributing
 
-✅ Dark mode
+[Report a bug or suggest a feature](https://github.com/aymendn/quran-app/issues/new). For text or page corrections, include the riwayah, surah, ayah, and page number.
 
-✅ Continue on the page you left off
+<details>
+<summary>Run locally with Flutter</summary>
 
-🔜 Search for Ayah (comming soon)
-
-## 📁 Download for Android
-[CLICK HERE](https://raw.githubusercontent.com/aymendn/the-holy-quran-app-flutter/main/the-holy-quran-app.apk) to download.
-
-## ⚙ Installation steps
-
-You can copy anything from the code source.
-
-If you want to get the full project:
-
-```
-git clone https://github.com/aymendn/the-holy-quran-app-flutter.git
-cd the-holy-quran-app-flutter
-flutter packages get
+```sh
+git clone https://github.com/aymendn/quran-app.git
+cd quran-app
+flutter pub get
 flutter run
 ```
 
-## 🎨 Figma Project
+</details>
 
-There is also a free Figma project for this app.
-
-You can check it out from here: https://www.figma.com/community/file/1149343417554155555/holy-quran-app-ui-design-free
-
-## 🔨 Used packages
-
-provider, carousel_slider, flutter_svg, shared_preferencesm flutter_native_splash, flutter_launcher_icons.
-
-## 🧑 Author
-
-__Aymen Dennoub__
-
-If you liked the repo then kindly support it by giving it a star ⭐!
-
-## 🤝 Contribution
-
-- [fork my repository](https://github.com/aymendn/the-holy-quran-app-flutter/fork)
-
-- [create issue](https://github.com/aymendn/the-holy-quran-app-flutter/issues/new)
-
-
-
+Before opening a pull request, run `flutter analyze` and `flutter test`. For UI changes, include screenshots in Arabic and English.
