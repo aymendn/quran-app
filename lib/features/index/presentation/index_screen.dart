@@ -11,13 +11,17 @@ import 'package:quran_app/features/search/presentation/search_field.dart';
 import 'package:quran_app/features/search/presentation/search_results_view.dart';
 import 'package:quran_app/features/search/presentation/search_start_view.dart';
 import 'package:quran_app/i18n/strings.g.dart';
+import 'package:quran_app/layout/pane_host.dart';
 
 /// The surahs and the juz, with one search box for everything.
 class IndexScreen extends HookConsumerWidget {
-  const IndexScreen({super.key, this.autofocus = false});
+  const IndexScreen({super.key, this.autofocus = false, this.searches = 0});
 
   /// Opens the keyboard at once.
   final bool autofocus;
+
+  /// Puts the focus in the search box each time it goes up.
+  final int searches;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -25,6 +29,12 @@ class IndexScreen extends HookConsumerWidget {
     final focusNode = useFocusNode();
     final isFocused = useListenableSelector(focusNode, () => focusNode.hasFocus);
     final hasQuery = ref.watch(searchQueryProvider).isNotEmpty;
+
+    useEffect(() {
+      if (searches > 0) focusNode.requestFocus();
+      return null;
+    }, [searches]);
+    final pane = Pane.maybeOf(context);
 
     void search(String query) {
       controller.value = TextEditingValue(
@@ -50,6 +60,7 @@ class IndexScreen extends HookConsumerWidget {
       appBar: AppBar(
         toolbarHeight: 68,
         scrolledUnderElevation: 0,
+        leading: pane == null ? null : CloseButton(onPressed: pane.close),
         title: Padding(
           padding: const EdgeInsetsDirectional.only(end: 16),
           child: SearchField(

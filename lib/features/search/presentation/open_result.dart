@@ -9,6 +9,7 @@ import 'package:quran_app/features/search/domain/quran_index.dart';
 import 'package:quran_app/features/search/domain/quran_search.dart';
 import 'package:quran_app/features/search/presentation/search_controller.dart';
 import 'package:quran_app/i18n/strings.g.dart';
+import 'package:quran_app/layout/pane_host.dart';
 
 extension VerseName on IndexedVerse {
   /// `Al-Baqarah, ayah 255`
@@ -54,5 +55,11 @@ void openVerse(BuildContext context, WidgetRef ref, IndexedVerse verse) {
 void _open(BuildContext context, WidgetRef ref, int page, String label) {
   ref.read(recentSearchesProvider.notifier).add(ref.read(searchQueryProvider));
   ref.read(jumpControllerProvider.notifier).goTo(page, label: label);
-  context.pop();
+
+  final pane = Pane.maybeOf(context);
+  if (pane == null) {
+    context.pop();
+  } else if (!pane.isDocked) {
+    pane.close();
+  }
 }

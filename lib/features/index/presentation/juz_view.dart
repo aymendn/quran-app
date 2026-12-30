@@ -44,10 +44,8 @@ class _JuzList extends HookConsumerWidget {
     final rowHeight = scaler.scale(_rowHeight);
     final juzHeight = headerHeight + QuranIndex.quartersInJuz * rowHeight;
 
-    final current = useMemoized(
-      () => index.quarterAt(ref.read(currentPageProvider)),
-      [index],
-    );
+    // It stays open beside the page on large screens
+    final current = index.quarterAt(ref.watch(currentPageProvider));
     final currentJuz = current ~/ QuranIndex.quartersInJuz;
     final currentRow = current % QuranIndex.quartersInJuz;
 
@@ -106,8 +104,32 @@ class _JuzList extends HookConsumerWidget {
 }
 
 /// The numbers of the juz, to jump between them.
-class _JuzStrip extends HookWidget {
+class _JuzStrip extends StatelessWidget {
   const _JuzStrip({required this.selected, required this.onSelected});
+
+  final int selected;
+  final ValueChanged<int> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) => _JuzNumbers(
+        width: constraints.maxWidth,
+        selected: selected,
+        onSelected: onSelected,
+      ),
+    );
+  }
+}
+
+class _JuzNumbers extends HookWidget {
+  const _JuzNumbers({
+    required this.width,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final double width;
 
   final int selected;
   final ValueChanged<int> onSelected;
@@ -116,7 +138,6 @@ class _JuzStrip extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = context.width;
     double offsetOf(int juz) => (juz * _itemWidth - (width - _itemWidth) / 2)
         .clamp(0, max(0, QuranIndex.juzCount * _itemWidth + 16 - width));
 
