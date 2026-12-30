@@ -44,6 +44,10 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override String get medinan => 'Medinan';
 	@override String get meccan => 'Meccan';
 	@override String get tafsir => 'Tafsir';
+	@override String get manageRiwayah => 'Manage Riwayahs';
+	@override String get manageRiwayahHint => 'To delete the one you are reading, switch to another first.';
+	@override String get readingNow => 'Reading now';
+	@override String get tapToRead => 'Tap to read';
 	@override String get manageTafsir => 'Manage Tafsirs';
 	@override String get noTafsir => 'No Tafsirs downloaded yet, please add a tafsir from the tafsir page.';
 	@override String get chooseRiwayah => 'Choose Riwayah';
@@ -63,27 +67,22 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$downloadErrors$en downloadErrors = _Translations$downloadErrors$en._(_root);
 	@override String get index => 'Index';
 	@override String get bookmark => 'Bookmark';
-	@override String get saveBookmark => 'Save Here';
-	@override String get goToBookmark => 'Go To Bookmark';
+	@override String get saved => 'Saved';
 	@override String get savedHere => 'Saved Here';
-	@override String get savedInPage => 'Saved In Page';
 	@override String get settings => 'Settings';
 	@override String get themeMode => 'Theme Mode';
-	@override String get chooseThemeMode => 'Choose Theme Mode';
 	@override String get light => 'Light';
 	@override String get dark => 'Dark';
+	@override String get color => 'Color';
+	@override late final _Translations$colors$en colors = _Translations$colors$en._(_root);
 	@override String get language => 'Language';
 	@override String get languageOtherLanguage => 'اللغة';
-	@override String get chooseLanguage => 'Choose Language';
 	@override String get arabic => 'Arabic';
-	@override String get arabicOtherLanguage => 'العربية';
 	@override String get english => 'English';
-	@override String get englishOtherLanguage => 'الإنجليزية';
 	@override String get downloadRequired => 'Download Required';
 	@override String get fileDownloadMessage => 'Some files need to be downloaded before using this app.';
 	@override String get download => 'Download';
 	@override String get fileSize => 'File Size';
-	@override String get save => 'Save';
 	@override String get cancel => 'Cancel';
 	@override String get chapter => 'Chapter';
 	@override String get chapters => 'Surahs';
@@ -109,6 +108,12 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override String get search => 'Search';
 	@override String get page => 'Page';
 	@override String get juz => 'Juz';
+	@override String get hizb => 'Hizb';
+	@override String fromTo({required Object from, required Object to}) => '${from}–${to}';
+	@override String bookmarkMoved({required Object n}) => 'Moved from page ${n}';
+	@override String get undo => 'Undo';
+	@override String get youAreHere => 'You\'re here';
+	@override String get goToThisPage => 'Go to page';
 	@override String get surah => 'Surah';
 	@override String get ayah => 'Ayah';
 	@override String get verse => 'Verse';
@@ -134,6 +139,22 @@ class _Translations$downloadErrors$en extends Translations$downloadErrors$ar {
 	@override String get server => 'The file is not available right now';
 	@override String get storage => 'Not enough space on the device';
 	@override String get corrupted => 'The downloaded file is damaged';
+}
+
+// Path: colors
+class _Translations$colors$en extends Translations$colors$ar {
+	_Translations$colors$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get emerald => 'Emerald';
+	@override String get emeraldHint => 'The default';
+	@override String get blue => 'Blue';
+	@override String get orange => 'Orange';
+	@override String get monochrome => 'Monochrome';
+	@override String get adaptive => 'Adaptive';
+	@override String get adaptiveHint => 'Follows the color of your device';
 }
 
 // Path: quarterOfHizb
@@ -231,6 +252,10 @@ extension on TranslationsEn {
 			'medinan' => 'Medinan',
 			'meccan' => 'Meccan',
 			'tafsir' => 'Tafsir',
+			'manageRiwayah' => 'Manage Riwayahs',
+			'manageRiwayahHint' => 'To delete the one you are reading, switch to another first.',
+			'readingNow' => 'Reading now',
+			'tapToRead' => 'Tap to read',
 			'manageTafsir' => 'Manage Tafsirs',
 			'noTafsir' => 'No Tafsirs downloaded yet, please add a tafsir from the tafsir page.',
 			'chooseRiwayah' => 'Choose Riwayah',
@@ -253,27 +278,28 @@ extension on TranslationsEn {
 			'downloadErrors.corrupted' => 'The downloaded file is damaged',
 			'index' => 'Index',
 			'bookmark' => 'Bookmark',
-			'saveBookmark' => 'Save Here',
-			'goToBookmark' => 'Go To Bookmark',
+			'saved' => 'Saved',
 			'savedHere' => 'Saved Here',
-			'savedInPage' => 'Saved In Page',
 			'settings' => 'Settings',
 			'themeMode' => 'Theme Mode',
-			'chooseThemeMode' => 'Choose Theme Mode',
 			'light' => 'Light',
 			'dark' => 'Dark',
+			'color' => 'Color',
+			'colors.emerald' => 'Emerald',
+			'colors.emeraldHint' => 'The default',
+			'colors.blue' => 'Blue',
+			'colors.orange' => 'Orange',
+			'colors.monochrome' => 'Monochrome',
+			'colors.adaptive' => 'Adaptive',
+			'colors.adaptiveHint' => 'Follows the color of your device',
 			'language' => 'Language',
 			'languageOtherLanguage' => 'اللغة',
-			'chooseLanguage' => 'Choose Language',
 			'arabic' => 'Arabic',
-			'arabicOtherLanguage' => 'العربية',
 			'english' => 'English',
-			'englishOtherLanguage' => 'الإنجليزية',
 			'downloadRequired' => 'Download Required',
 			'fileDownloadMessage' => 'Some files need to be downloaded before using this app.',
 			'download' => 'Download',
 			'fileSize' => 'File Size',
-			'save' => 'Save',
 			'cancel' => 'Cancel',
 			'chapter' => 'Chapter',
 			'chapters' => 'Surahs',
@@ -302,6 +328,12 @@ extension on TranslationsEn {
 			'search' => 'Search',
 			'page' => 'Page',
 			'juz' => 'Juz',
+			'hizb' => 'Hizb',
+			'fromTo' => ({required Object from, required Object to}) => '${from}–${to}',
+			'bookmarkMoved' => ({required Object n}) => 'Moved from page ${n}',
+			'undo' => 'Undo',
+			'youAreHere' => 'You\'re here',
+			'goToThisPage' => 'Go to page',
 			'surah' => 'Surah',
 			'ayah' => 'Ayah',
 			'verse' => 'Verse',

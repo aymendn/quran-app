@@ -57,6 +57,18 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// ar: 'التفسير'
 	String get tafsir => 'التفسير';
 
+	/// ar: 'إدارة الروايات'
+	String get manageRiwayah => 'إدارة الروايات';
+
+	/// ar: 'لحذف الرواية التي تقرأ بها، انتقل إلى غيرها أولًا.'
+	String get manageRiwayahHint => 'لحذف الرواية التي تقرأ بها، انتقل إلى غيرها أولًا.';
+
+	/// ar: 'تقرأ بها الآن'
+	String get readingNow => 'تقرأ بها الآن';
+
+	/// ar: 'اضغط للقراءة بها'
+	String get tapToRead => 'اضغط للقراءة بها';
+
 	/// ar: 'إدارة التفاسير'
 	String get manageTafsir => 'إدارة التفاسير';
 
@@ -113,17 +125,11 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// ar: 'علامة'
 	String get bookmark => 'علامة';
 
-	/// ar: 'حفظ العلامة هنا'
-	String get saveBookmark => 'حفظ العلامة هنا';
-
-	/// ar: 'الذهاب إلى العلامة'
-	String get goToBookmark => 'الذهاب إلى العلامة';
+	/// ar: 'محفوظة'
+	String get saved => 'محفوظة';
 
 	/// ar: 'تم الحفظ هنا'
 	String get savedHere => 'تم الحفظ هنا';
-
-	/// ar: 'تم الحفظ في الصفحة'
-	String get savedInPage => 'تم الحفظ في الصفحة';
 
 	/// ar: 'الإعدادات'
 	String get settings => 'الإعدادات';
@@ -131,14 +137,16 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// ar: 'المظهر'
 	String get themeMode => 'المظهر';
 
-	/// ar: 'اختيار المظهر'
-	String get chooseThemeMode => 'اختيار المظهر';
-
 	/// ar: 'فاتح'
 	String get light => 'فاتح';
 
 	/// ar: 'داكن'
 	String get dark => 'داكن';
+
+	/// ar: 'اللون'
+	String get color => 'اللون';
+
+	late final Translations$colors$ar colors = Translations$colors$ar.internal(_root);
 
 	/// ar: 'اللغة'
 	String get language => 'اللغة';
@@ -146,20 +154,11 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// ar: 'Language'
 	String get languageOtherLanguage => 'Language';
 
-	/// ar: 'اختر اللغة'
-	String get chooseLanguage => 'اختر اللغة';
-
 	/// ar: 'العربية'
 	String get arabic => 'العربية';
 
-	/// ar: 'Arabic'
-	String get arabicOtherLanguage => 'Arabic';
-
 	/// ar: 'الإنجليزية'
 	String get english => 'الإنجليزية';
-
-	/// ar: 'English'
-	String get englishOtherLanguage => 'English';
 
 	/// ar: 'التنزيل مطلوب'
 	String get downloadRequired => 'التنزيل مطلوب';
@@ -172,9 +171,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	/// ar: 'حجم الملف'
 	String get fileSize => 'حجم الملف';
-
-	/// ar: 'حفظ'
-	String get save => 'حفظ';
 
 	/// ar: 'إلغاء'
 	String get cancel => 'إلغاء';
@@ -250,6 +246,24 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// ar: 'الجزء'
 	String get juz => 'الجزء';
 
+	/// ar: 'الحزب'
+	String get hizb => 'الحزب';
+
+	/// ar: '$from إلى $to'
+	String fromTo({required Object from, required Object to}) => '${from} إلى ${to}';
+
+	/// ar: 'نُقلت من الصفحة $n'
+	String bookmarkMoved({required Object n}) => 'نُقلت من الصفحة ${n}';
+
+	/// ar: 'تراجع'
+	String get undo => 'تراجع';
+
+	/// ar: 'أنت هنا'
+	String get youAreHere => 'أنت هنا';
+
+	/// ar: 'الانتقال إليها'
+	String get goToThisPage => 'الانتقال إليها';
+
 	/// ar: 'السورة'
 	String get surah => 'السورة';
 
@@ -301,6 +315,36 @@ class Translations$downloadErrors$ar {
 
 	/// ar: 'الملف المحمّل تالف'
 	String get corrupted => 'الملف المحمّل تالف';
+}
+
+// Path: colors
+class Translations$colors$ar {
+	Translations$colors$ar.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// ar: 'زمردي'
+	String get emerald => 'زمردي';
+
+	/// ar: 'اللون الأصلي'
+	String get emeraldHint => 'اللون الأصلي';
+
+	/// ar: 'أزرق'
+	String get blue => 'أزرق';
+
+	/// ar: 'برتقالي'
+	String get orange => 'برتقالي';
+
+	/// ar: 'أحادي اللون'
+	String get monochrome => 'أحادي اللون';
+
+	/// ar: 'متكيّف'
+	String get adaptive => 'متكيّف';
+
+	/// ar: 'يتبع لون جهازك'
+	String get adaptiveHint => 'يتبع لون جهازك';
 }
 
 // Path: quarterOfHizb
@@ -426,6 +470,10 @@ extension on Translations {
 			'medinan' => 'مدنية',
 			'meccan' => 'مكية',
 			'tafsir' => 'التفسير',
+			'manageRiwayah' => 'إدارة الروايات',
+			'manageRiwayahHint' => 'لحذف الرواية التي تقرأ بها، انتقل إلى غيرها أولًا.',
+			'readingNow' => 'تقرأ بها الآن',
+			'tapToRead' => 'اضغط للقراءة بها',
 			'manageTafsir' => 'إدارة التفاسير',
 			'noTafsir' => 'لا يوجد تفسيرات محملة بعد، يرجى إضافة تفسير من صفحة التفسير',
 			'chooseRiwayah' => 'اختر رواية',
@@ -448,27 +496,28 @@ extension on Translations {
 			'downloadErrors.corrupted' => 'الملف المحمّل تالف',
 			'index' => 'الفهرس',
 			'bookmark' => 'علامة',
-			'saveBookmark' => 'حفظ العلامة هنا',
-			'goToBookmark' => 'الذهاب إلى العلامة',
+			'saved' => 'محفوظة',
 			'savedHere' => 'تم الحفظ هنا',
-			'savedInPage' => 'تم الحفظ في الصفحة',
 			'settings' => 'الإعدادات',
 			'themeMode' => 'المظهر',
-			'chooseThemeMode' => 'اختيار المظهر',
 			'light' => 'فاتح',
 			'dark' => 'داكن',
+			'color' => 'اللون',
+			'colors.emerald' => 'زمردي',
+			'colors.emeraldHint' => 'اللون الأصلي',
+			'colors.blue' => 'أزرق',
+			'colors.orange' => 'برتقالي',
+			'colors.monochrome' => 'أحادي اللون',
+			'colors.adaptive' => 'متكيّف',
+			'colors.adaptiveHint' => 'يتبع لون جهازك',
 			'language' => 'اللغة',
 			'languageOtherLanguage' => 'Language',
-			'chooseLanguage' => 'اختر اللغة',
 			'arabic' => 'العربية',
-			'arabicOtherLanguage' => 'Arabic',
 			'english' => 'الإنجليزية',
-			'englishOtherLanguage' => 'English',
 			'downloadRequired' => 'التنزيل مطلوب',
 			'fileDownloadMessage' => 'يجب تنزيل بعض الملفات قبل استخدام هذا التطبيق.',
 			'download' => 'تنزيل',
 			'fileSize' => 'حجم الملف',
-			'save' => 'حفظ',
 			'cancel' => 'إلغاء',
 			'chapter' => 'السورة',
 			'chapters' => 'السور',
@@ -497,6 +546,12 @@ extension on Translations {
 			'search' => 'بحث',
 			'page' => 'الصفحة',
 			'juz' => 'الجزء',
+			'hizb' => 'الحزب',
+			'fromTo' => ({required Object from, required Object to}) => '${from} إلى ${to}',
+			'bookmarkMoved' => ({required Object n}) => 'نُقلت من الصفحة ${n}',
+			'undo' => 'تراجع',
+			'youAreHere' => 'أنت هنا',
+			'goToThisPage' => 'الانتقال إليها',
 			'surah' => 'السورة',
 			'ayah' => 'الآية',
 			'verse' => 'الآية',
