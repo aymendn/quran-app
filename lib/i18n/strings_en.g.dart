@@ -112,6 +112,10 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override String fromTo({required Object from, required Object to}) => '${from}–${to}';
 	@override String bookmarkMoved({required Object n}) => 'Moved from page ${n}';
 	@override String get undo => 'Undo';
+	@override String get nextPage => 'Next page';
+	@override String get previousPage => 'Previous page';
+	@override String get fitPages => 'Whole pages';
+	@override String get fitWidth => 'Larger page';
 	@override String get youAreHere => 'You\'re here';
 	@override String get goToThisPage => 'Go to page';
 	@override String get surah => 'Surah';
@@ -332,6 +336,10 @@ extension on TranslationsEn {
 			'fromTo' => ({required Object from, required Object to}) => '${from}–${to}',
 			'bookmarkMoved' => ({required Object n}) => 'Moved from page ${n}',
 			'undo' => 'Undo',
+			'nextPage' => 'Next page',
+			'previousPage' => 'Previous page',
+			'fitPages' => 'Whole pages',
+			'fitWidth' => 'Larger page',
 			'youAreHere' => 'You\'re here',
 			'goToThisPage' => 'Go to page',
 			'surah' => 'Surah',

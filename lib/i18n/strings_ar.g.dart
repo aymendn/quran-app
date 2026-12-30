@@ -258,6 +258,18 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// ar: 'تراجع'
 	String get undo => 'تراجع';
 
+	/// ar: 'الصفحة التالية'
+	String get nextPage => 'الصفحة التالية';
+
+	/// ar: 'الصفحة السابقة'
+	String get previousPage => 'الصفحة السابقة';
+
+	/// ar: 'صفحات كاملة'
+	String get fitPages => 'صفحات كاملة';
+
+	/// ar: 'صفحة أكبر'
+	String get fitWidth => 'صفحة أكبر';
+
 	/// ar: 'أنت هنا'
 	String get youAreHere => 'أنت هنا';
 
@@ -550,6 +562,10 @@ extension on Translations {
 			'fromTo' => ({required Object from, required Object to}) => '${from} إلى ${to}',
 			'bookmarkMoved' => ({required Object n}) => 'نُقلت من الصفحة ${n}',
 			'undo' => 'تراجع',
+			'nextPage' => 'الصفحة التالية',
+			'previousPage' => 'الصفحة السابقة',
+			'fitPages' => 'صفحات كاملة',
+			'fitWidth' => 'صفحة أكبر',
 			'youAreHere' => 'أنت هنا',
 			'goToThisPage' => 'الانتقال إليها',
 			'surah' => 'السورة',
