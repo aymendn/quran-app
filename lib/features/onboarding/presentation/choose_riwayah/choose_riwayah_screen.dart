@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:quran_app/common_widgets/async_value_builder.dart';
+import 'package:quran_app/common_widgets/brand/entrance.dart';
 import 'package:quran_app/common_widgets/custom_app_bar.dart';
 import 'package:quran_app/common_widgets/custom_button.dart';
 import 'package:quran_app/common_widgets/custom_loading.dart';
@@ -40,10 +41,14 @@ class ChooseRiwayahScreen extends ConsumerWidget {
                   separatorBuilder: (_, _) => 8.gapH,
                   itemBuilder: (BuildContext context, int index) {
                     final riwayah = riwayahList[index];
-                    return RiwayahSelect(
-                      riwayah: riwayah,
-                      isSelected: riwayah.id == selectedId,
-                      onSelected: () => notifier.select(riwayah.id),
+                    return Entrance(
+                      index: index,
+                      delay: const Duration(milliseconds: 80),
+                      child: RiwayahSelect(
+                        riwayah: riwayah,
+                        isSelected: riwayah.id == selectedId,
+                        onSelected: () => notifier.select(riwayah.id),
+                      ),
                     );
                   },
                 );

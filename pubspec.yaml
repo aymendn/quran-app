@@ -105,6 +105,8 @@ dev_dependencies:
 
 # Icons and splash come from assets/brand. After changing them, run:
 #   dart run flutter_launcher_icons && dart run flutter_native_splash:create
+#   uv run --with pillow python tool/build_brand.py
+# The last one makes the icons of Windows and Linux, and a sharper favicon.
 flutter_launcher_icons:
   image_path: "assets/brand/icon.png"
   android: true
@@ -113,12 +115,14 @@ flutter_launcher_icons:
   adaptive_icon_monochrome: "assets/brand/icon_foreground.png"
   ios: true
   remove_alpha_ios: true
+  image_path_ios_dark_transparent: "assets/brand/icon_ios_dark.png"
+  image_path_ios_tinted_grayscale: "assets/brand/icon_ios_tinted.png"
   macos:
     generate: true
     image_path: "assets/brand/icon_macos.png"
+  # Made by tool/build_brand.py
   windows:
-    generate: true
-    icon_size: 256
+    generate: false
   web:
     generate: true
     background_color: "#0D3D32"

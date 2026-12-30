@@ -15,24 +15,28 @@ class RiwayahSelect extends StatelessWidget {
     required this.onSelected,
   });
 
+  static const _duration = Duration(milliseconds: 220);
+
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8.0),
-        side: BorderSide(
-          color: isSelected
-              ? context.colors.strokeDarker
-              : context.colors.stroke,
-        ),
-      ),
+    final colors = context.colors;
+    final radius = BorderRadius.circular(8);
+    final tile = ListTile(
+      shape: RoundedRectangleBorder(borderRadius: radius),
       selected: isSelected,
-      selectedTileColor: context.colors.surfaceContainer,
-      selectedColor: context.colors.textPrimary,
-      leading: Icon(
-        isSelected ? Icons.check_circle_rounded : Icons.circle_outlined,
-        color: isSelected ? context.colors.accent : context.colors.label,
-        size: 24,
+      selectedColor: colors.textPrimary,
+      leading: AnimatedSwitcher(
+        duration: _duration,
+        switchInCurve: Curves.easeOutBack,
+        switchOutCurve: Curves.easeIn,
+        transitionBuilder: (child, animation) =>
+            ScaleTransition(scale: animation, child: child),
+        child: Icon(
+          isSelected ? Icons.check_circle_rounded : Icons.circle_outlined,
+          key: ValueKey(isSelected),
+          color: isSelected ? colors.accent : colors.label,
+          size: 24,
+        ),
       ),
       onTap: onSelected,
       title: Text(riwayah.name.displayText(context)),
@@ -49,6 +53,21 @@ class RiwayahSelect extends StatelessWidget {
         ],
       ),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16.0),
+    );
+
+    return AnimatedContainer(
+      duration: _duration,
+      curve: Curves.easeOut,
+      decoration: BoxDecoration(
+        color: isSelected
+            ? colors.surfaceContainer
+            : colors.surfaceContainer.withValues(alpha: 0),
+        borderRadius: radius,
+        border: Border.all(
+          color: isSelected ? colors.strokeDarker : colors.stroke,
+        ),
+      ),
+      child: Material(type: MaterialType.transparency, child: tile),
     );
   }
 }

@@ -40,6 +40,7 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override String get languageCode => 'en';
+	@override String get appName => 'Quran';
 	@override String get next => 'Next';
 	@override String get medinan => 'Medinan';
 	@override String get meccan => 'Meccan';
@@ -254,6 +255,7 @@ extension on TranslationsEn {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'languageCode' => 'en',
+			'appName' => 'Quran',
 			'next' => 'Next',
 			'medinan' => 'Medinan',
 			'meccan' => 'Meccan',

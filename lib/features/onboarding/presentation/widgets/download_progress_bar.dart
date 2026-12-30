@@ -8,10 +8,23 @@ class DownloadProgressBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LinearProgressIndicator(
-      value: progress,
-      minHeight: 6,
-      borderRadius: BorderRadius.zero,
+    final progress = this.progress;
+    if (progress == null) return _bar(null);
+
+    // The news come in steps
+    return TweenAnimationBuilder<double>(
+      tween: Tween(end: progress),
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : const Duration(milliseconds: 500),
+      curve: Curves.easeOutCubic,
+      builder: (_, value, _) => _bar(value),
     );
   }
+
+  Widget _bar(double? value) => LinearProgressIndicator(
+        value: value,
+        minHeight: 6,
+        borderRadius: BorderRadius.circular(3),
+      );
 }

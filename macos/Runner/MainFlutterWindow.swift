@@ -13,6 +13,9 @@ class MainFlutterWindow: NSWindow {
   override func awakeFromNib() {
     let flutterViewController = FlutterViewController()
     let windowFrame = self.frame
+    // Until the app draws, as in its launch animation: #0D3D32
+    flutterViewController.backgroundColor = NSColor(
+      srgbRed: 13 / 255, green: 61 / 255, blue: 50 / 255, alpha: 1)
     self.contentViewController = flutterViewController
     self.setFrame(windowFrame, display: true)
 

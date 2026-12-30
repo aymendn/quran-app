@@ -45,6 +45,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// ar: 'ar'
 	String get languageCode => 'ar';
 
+	/// ar: 'القرآن الكريم'
+	String get appName => 'القرآن الكريم';
+
 	/// ar: 'التالي'
 	String get next => 'التالي';
 
@@ -484,6 +487,7 @@ extension on Translations {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'languageCode' => 'ar',
+			'appName' => 'القرآن الكريم',
 			'next' => 'التالي',
 			'medinan' => 'مدنية',
 			'meccan' => 'مكية',

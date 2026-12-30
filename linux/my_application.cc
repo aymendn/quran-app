@@ -14,9 +14,30 @@ struct _MyApplication {
 
 G_DEFINE_TYPE(MyApplication, my_application, GTK_TYPE_APPLICATION)
 
+// Called when the app has drawn for the first time.
+static void first_frame_cb(GtkWidget* window) {
+  gtk_widget_show(window);
+}
+
+// The icon of the window, installed next to the program. A desktop file sets
+// the one of the launcher.
+static void set_window_icon() {
+  g_autofree gchar* program = g_file_read_link("/proc/self/exe", nullptr);
+  if (program == nullptr) return;
+  g_autofree gchar* folder = g_path_get_dirname(program);
+  g_autofree gchar* icon = g_build_filename(
+      folder, "share", "icons", "hicolor", "256x256", "apps",
+      APPLICATION_ID ".png", nullptr);
+  g_autoptr(GError) error = nullptr;
+  if (!gtk_window_set_default_icon_from_file(icon, &error)) {
+    g_warning("Failed to load the icon: %s", error->message);
+  }
+}
+
 // Implements GApplication::activate.
 static void my_application_activate(GApplication* application) {
   MyApplication* self = MY_APPLICATION(application);
+  set_window_icon();
   GtkWindow* window =
       GTK_WINDOW(gtk_application_window_new(GTK_APPLICATION(application)));
 
@@ -50,14 +71,23 @@ static void my_application_activate(GApplication* application) {
   gtk_window_set_default_size(window, 1280, 720);
   // The smallest window that still shows a whole page
   gtk_widget_set_size_request(GTK_WIDGET(window), 360, 520);
-  gtk_widget_show(GTK_WIDGET(window));
 
   g_autoptr(FlDartProject) project = fl_dart_project_new();
   fl_dart_project_set_dart_entrypoint_arguments(project, self->dart_entrypoint_arguments);
 
   FlView* view = fl_view_new(project);
+  // Until the app draws, as in its launch animation
+  GdkRGBA background_color;
+  gdk_rgba_parse(&background_color, "#0D3D32");
+  fl_view_set_background_color(view, &background_color);
   gtk_widget_show(GTK_WIDGET(view));
   gtk_container_add(GTK_CONTAINER(window), GTK_WIDGET(view));
+
+  // Show the window once there is something to see. The view must be realized
+  // to start drawing.
+  g_signal_connect_swapped(view, "first-frame", G_CALLBACK(first_frame_cb),
+                           window);
+  gtk_widget_realize(GTK_WIDGET(view));
 
   fl_register_plugins(FL_PLUGIN_REGISTRY(view));
 

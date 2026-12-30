@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:quran_app/assets/assets.gen.dart';
+import 'package:quran_app/common_widgets/brand/brand_logo.dart';
+import 'package:quran_app/common_widgets/brand/entrance.dart';
 import 'package:quran_app/common_widgets/custom_scaffold.dart';
 import 'package:quran_app/common_widgets/scrollable_column.dart';
-import 'package:quran_app/common_widgets/svg_icon.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
 import 'package:quran_app/extensions/screen_utils_extensions.dart';
 import 'package:quran_app/features/downloads/download.dart';
@@ -51,13 +51,30 @@ class DownloadScreen extends HookConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         padding: EdgeInsets.symmetric(horizontal: 20, vertical: 32),
         children: [
-          SizedBox(height: context.height * .2),
-          Text(
-            context.t.downloadWaitingMessage,
-            style: context.textTheme.labelSmall,
+          SizedBox(height: context.height * .08),
+          LogoProgress(
+            size: 120,
+            progress: switch (download.status) {
+              DownloadStatus.installing || DownloadStatus.installed => 1,
+              _ => download.progress,
+            },
+          ),
+          40.gapH,
+          Entrance(
+            index: 0,
+            delay: const Duration(milliseconds: 120),
+            child: Text(
+              context.t.downloadWaitingMessage,
+              style: context.textTheme.labelSmall,
+            ),
+          ),
+          16.gapH,
+          const Entrance(
+            index: 1,
+            delay: Duration(milliseconds: 120),
+            child: AzkarSlider(),
           ),
           24.gapH,
-          const AzkarSlider(),
           const Spacer(),
           Row(
             children: [
@@ -76,12 +93,6 @@ class DownloadScreen extends HookConsumerWidget {
           ),
           4.gapH,
           DownloadProgressBar(progress: download.barValue),
-          24.gapH,
-          SvgIcon(
-            Assets.icons.logo.path,
-            size: 70,
-            color: context.colors.logo,
-          ),
         ],
       ),
     );

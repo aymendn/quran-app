@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:quran_app/common_widgets/brand/launch_reveal.dart';
 import 'package:quran_app/debug/logger.dart';
 import 'package:quran_app/i18n/strings.g.dart';
 import 'package:quran_app/layout/title_bar.dart';
@@ -32,7 +33,9 @@ class QuranApp extends HookConsumerWidget {
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.build(theme, accent),
-      builder: (_, child) => TitleBarHost(child: child!),
+      builder: (_, child) => TitleBarHost(
+        child: LaunchReveal(child: child!),
+      ),
     );
   }
 }

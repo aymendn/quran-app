@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Quran
+Name[ar]=القرآن الكريم
+Comment=Read the Quran, with tafsir
+Comment[ar]=قراءة القرآن الكريم مع التفسير
+Exec=quran_app
+Icon=com.example.quran_app
+StartupWMClass=com.example.quran_app
+Terminal=false
+Categories=Education;Literature;
