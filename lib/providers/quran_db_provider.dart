@@ -70,7 +70,9 @@ abstract class QuranDBService {
       await file.writeAsBytes(bytes, flush: true);
     }
 
-    _quranDB = await openDatabase(quranDBPath, readOnly: true);
+    // The bundled db is in WAL mode, which SQLite on macOS/iOS can't open
+    // read-only without its -wal/-shm files, so open it normally.
+    _quranDB = await openDatabase(quranDBPath);
     return _quranDB!;
   }
 }
