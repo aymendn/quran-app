@@ -148,6 +148,7 @@ flutter:
     - assets/fonts/GoogleSans/OFL.txt
     - assets/lottie/
     - assets/db/
+    - assets/quran/
 
   fonts:
     - family: UthmanTN

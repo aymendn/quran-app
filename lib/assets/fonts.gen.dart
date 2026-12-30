@@ -17,4 +17,7 @@ abstract final class FontFamily {
 
   /// Font family: UthmanicHafs
   static const String uthmanicHafs = 'UthmanicHafs';
+
+  /// Font family: UthmanicWarsh
+  static const String uthmanicWarsh = 'UthmanicWarsh';
 }
