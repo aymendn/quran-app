@@ -14,6 +14,7 @@ import 'package:quran_app/features/home/presentation/widgets/jump_notice.dart';
 import 'package:quran_app/features/home/presentation/widgets/top_menu_bar.dart';
 import 'package:quran_app/features/index/presentation/index_screen.dart';
 import 'package:quran_app/features/tafsir/presentation/tafsir_pane.dart';
+import 'package:quran_app/features/wird/wird_tracker.dart';
 import 'package:quran_app/layout/full_screen.dart';
 import 'package:quran_app/layout/keep_awake.dart';
 import 'package:quran_app/layout/pane_host.dart';
@@ -76,38 +77,40 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         body: HomeShortcuts(
           reader: _reader,
           child: KeepAwake(
-            child: Column(
-              children: [
-                if (hasToolbar && !isFullScreen) HomeToolbar(onTurn: _turn),
-                Expanded(
-                  // The panel keeps its state when the toolbar comes or goes
-                  key: const ValueKey('content'),
-                  child: MediaQuery.removePadding(
-                    context: context,
-                    removeTop: hasToolbar,
-                    child: FullScreenToolbar(
-                      isFullScreen: isFullScreen,
-                      onTurn: _turn,
-                      child: PaneHost(
-                        isDocked: layout.canDock,
-                        onClose: closePanel,
-                        pane: !isPanelOpen
-                            ? null
-                            : switch (panel) {
-                                HomePanel.contents =>
-                                  IndexScreen(searches: searches),
-                                HomePanel.tafsir => const TafsirPane(),
-                              },
-                        body: _ReadingArea(
-                          reader: _reader,
-                          controls: controls,
-                          onTurn: _turn,
+            child: WirdTracker(
+              child: Column(
+                children: [
+                  if (hasToolbar && !isFullScreen) HomeToolbar(onTurn: _turn),
+                  Expanded(
+                    // The panel keeps its state when the toolbar comes or goes
+                    key: const ValueKey('content'),
+                    child: MediaQuery.removePadding(
+                      context: context,
+                      removeTop: hasToolbar,
+                      child: FullScreenToolbar(
+                        isFullScreen: isFullScreen,
+                        onTurn: _turn,
+                        child: PaneHost(
+                          isDocked: layout.canDock,
+                          onClose: closePanel,
+                          pane: !isPanelOpen
+                              ? null
+                              : switch (panel) {
+                                  HomePanel.contents =>
+                                    IndexScreen(searches: searches),
+                                  HomePanel.tafsir => const TafsirPane(),
+                                },
+                          body: _ReadingArea(
+                            reader: _reader,
+                            controls: controls,
+                            onTurn: _turn,
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

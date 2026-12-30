@@ -12,6 +12,7 @@ import 'package:quran_app/features/home/presentation/reader/reader_mode.dart';
 import 'package:quran_app/features/home/presentation/widgets/page_facts.dart';
 import 'package:quran_app/features/home/presentation/widgets/saved_place.dart';
 import 'package:quran_app/features/home/presentation/widgets/switch_theme_mode_button.dart';
+import 'package:quran_app/features/wird/wird_widgets.dart';
 import 'package:quran_app/i18n/strings.g.dart';
 import 'package:quran_app/layout/title_bar.dart';
 import 'package:quran_app/router/routes.dart';
@@ -138,6 +139,7 @@ class HomeToolbar extends ConsumerWidget {
                 spacing: 2,
                 children: [
                   if (isFull) const Flexible(child: SavedPlace.compact()),
+                  if (isFull) const WirdButton(),
                   const _BookmarkButton(),
                   _Action(
                     icon: Symbols.search_rounded,

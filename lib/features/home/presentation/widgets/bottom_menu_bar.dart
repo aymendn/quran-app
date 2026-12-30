@@ -8,6 +8,7 @@ import 'package:quran_app/features/home/presentation/home_panel.dart';
 import 'package:quran_app/features/home/presentation/widgets/page_slider.dart';
 import 'package:quran_app/features/home/presentation/widgets/reading_bar.dart';
 import 'package:quran_app/features/home/presentation/widgets/saved_place.dart';
+import 'package:quran_app/features/wird/wird_widgets.dart';
 import 'package:quran_app/i18n/strings.g.dart';
 import 'package:quran_app/layout/window_layout.dart';
 
@@ -33,7 +34,12 @@ class BottomMenuBar extends ConsumerWidget {
               // A phone on its side has no height to spare
               child: isSlim
                   ? const SavedPlace()
-                  : const PageSlider(above: SavedPlace()),
+                  : const PageSlider(
+                      above: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [SavedPlace(), WirdLine()],
+                      ),
+                    ),
             ),
             Row(
               children: [

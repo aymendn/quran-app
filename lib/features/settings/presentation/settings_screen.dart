@@ -9,6 +9,7 @@ import 'package:quran_app/features/settings/presentation/about/app_mark.dart';
 import 'package:quran_app/features/settings/presentation/appearance/accent_tile.dart';
 import 'package:quran_app/features/settings/presentation/appearance/language_tile.dart';
 import 'package:quran_app/features/settings/presentation/appearance/theme_mode_tile.dart';
+import 'package:quran_app/features/wird/wird_widgets.dart';
 import 'package:quran_app/i18n/strings.g.dart';
 import 'package:quran_app/layout/window_card.dart';
 import 'package:quran_app/router/routes.dart';
@@ -32,6 +33,7 @@ class SettingsScreen extends ConsumerWidget {
           const ThemeModeTile(),
           const AccentTile(),
           const LanguageTile(),
+          const WirdTile(),
 
           // Manage Riwayah
           ListTile(

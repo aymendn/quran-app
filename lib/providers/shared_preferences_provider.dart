@@ -27,6 +27,8 @@ enum PrefsEnum {
   isThemeAuto,
   lightTheme,
   darkTheme,
+  wirdDays,
+  wirdPages,
 
   /// Replaced by [installed]
   tafsirList,
@@ -151,6 +153,31 @@ class SharedPreferencesService {
 
   void setRecentSearches(List<String> value) {
     _prefs.setStringList(PrefsEnum.recentSearches.name, value);
+  }
+
+  // WIRD
+  int? getWirdDays() => _prefs.getInt(PrefsEnum.wirdDays.name);
+
+  void setWirdDays(int? value) {
+    if (value == null) {
+      _prefs.remove(PrefsEnum.wirdDays.name);
+      return;
+    }
+    _prefs.setInt(PrefsEnum.wirdDays.name, value);
+  }
+
+  /// The pages read on [day]. Only the last day is kept.
+  Set<int> getWirdPages(String day) {
+    final saved = _prefs.getStringList(PrefsEnum.wirdPages.name) ?? [];
+    if (saved.firstOrNull != day) return {};
+    return saved.skip(1).map(int.parse).toSet();
+  }
+
+  void setWirdPages(String day, Set<int> pages) {
+    _prefs.setStringList(PrefsEnum.wirdPages.name, [
+      day,
+      for (final page in pages) '$page',
+    ]);
   }
 
   // LOCALE
