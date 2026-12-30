@@ -61,9 +61,8 @@ class _PageArrowsState extends State<PageArrows> {
                       onPressed: () => widget.onTurn(views),
                       style: IconButton.styleFrom(
                         fixedSize: const Size.square(44),
-                        backgroundColor: context.colors.surface,
-                        foregroundColor: context.colors.textPrimary,
-                        side: BorderSide(color: context.colors.stroke),
+                        backgroundColor: context.colors.overlay,
+                        foregroundColor: context.colors.onOverlay,
                       ),
                       icon: Icon(
                         icon,
