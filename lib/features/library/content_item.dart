@@ -66,7 +66,9 @@ class ContentItem extends Equatable {
   String qualityDisplayText(BuildContext context) =>
       quality == 'high' ? context.t.highQuality : context.t.lowQuality;
 
-  String get sizeText => '${(size / 1000000).toStringAsFixed(1)} MB';
+  /// Isolated from the text direction, so Arabic doesn't show "MB 1.5".
+  String get sizeText =>
+      '\u2066${(size / 1000000).toStringAsFixed(1)} MB\u2069';
 
   Download toDownload() => Download(
         id: id,
