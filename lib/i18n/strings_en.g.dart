@@ -86,20 +86,36 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override String get save => 'Save';
 	@override String get cancel => 'Cancel';
 	@override String get chapter => 'Chapter';
-	@override String get chapters => 'Chapters';
-	@override String get quarters => 'Quraters';
-	@override String get comingSoon => 'Comming Soon!';
-	@override String get comingSoonMessage => 'This feature is not yet implemented. It will be added in the next update.';
+	@override String get chapters => 'Surahs';
+	@override String get searchHint => 'Surah, ayah, page or word';
+	@override String get recentSearches => 'Recent';
+	@override String get clear => 'Clear';
+	@override String get searchExamples => 'Try';
+	@override String get goTo => 'Go to';
+	@override String get all => 'All';
+	@override String showAllSurahs({required Object n}) => 'Show all ${n} surahs';
+	@override String get noResults => 'Nothing found';
+	@override String get noResultsHint => 'Try fewer words, or a surah name with an ayah number, like Al-Kahf 10.';
+	@override String missingAyah({required Object surah, required Object n}) => '${surah} has ${n} ayahs';
+	@override String get juzAndQuarters => 'Juz';
+	@override String pageNumber({required Object n}) => 'Page ${n}';
+	@override String juzNumber({required Object n}) => 'Juz ${n}';
+	@override String hizbNumber({required Object n}) => 'Hizb ${n}';
+	@override String surahNumber({required Object n}) => 'Surah ${n}';
+	@override String ayahNumber({required Object n}) => 'Ayah ${n}';
+	@override String surahAyah({required Object surah, required Object n}) => '${surah}, ayah ${n}';
+	@override late final _Translations$quarterOfHizb$en quarterOfHizb = _Translations$quarterOfHizb$en._(_root);
+	@override String backToPage({required Object n}) => 'Back to page ${n}';
 	@override String get search => 'Search';
 	@override String get page => 'Page';
 	@override String get juz => 'Juz';
 	@override String get surah => 'Surah';
 	@override String get ayah => 'Ayah';
 	@override String get verse => 'Verse';
-	@override String get verses => 'Verses';
+	@override String get verses => 'Ayahs';
 	@override String verseCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
-		one: '1 Verse',
-		other: '${n} Verses',
+		one: '1 ayah',
+		other: '${n} ayahs',
 	);
 	@override String get word => 'Word';
 	@override String get retry => 'Retry';
@@ -107,22 +123,6 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$exceptions$en exceptions = _Translations$exceptions$en._(_root);
 }
 
-// Path: exceptions
-class _Translations$exceptions$en extends Translations$exceptions$ar {
-	_Translations$exceptions$en._(TranslationsEn root) : this._root = root, super.internal(root);
-
-	final TranslationsEn _root; // ignore: unused_field
-
-	// Translations
-	@override late final _Translations$exceptions$network$en network = _Translations$exceptions$network$en._(_root);
-	@override late final _Translations$exceptions$timeout$en timeout = _Translations$exceptions$timeout$en._(_root);
-	@override late final _Translations$exceptions$server$en server = _Translations$exceptions$server$en._(_root);
-	@override late final _Translations$exceptions$unknown$en unknown = _Translations$exceptions$unknown$en._(_root);
-	@override late final _Translations$exceptions$custom$en custom = _Translations$exceptions$custom$en._(_root);
-}
-
-// Path: exceptions.network
-class _Translations$exceptions$network$en extends Translations$exceptions$network$ar {
 // Path: downloadErrors
 class _Translations$downloadErrors$en extends Translations$downloadErrors$ar {
 	_Translations$downloadErrors$en._(TranslationsEn root) : this._root = root, super.internal(root);
@@ -149,6 +149,22 @@ class _Translations$quarterOfHizb$en extends Translations$quarterOfHizb$ar {
 	@override String fourth({required Object n}) => '¾ of hizb ${n}';
 }
 
+// Path: exceptions
+class _Translations$exceptions$en extends Translations$exceptions$ar {
+	_Translations$exceptions$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$exceptions$network$en network = _Translations$exceptions$network$en._(_root);
+	@override late final _Translations$exceptions$timeout$en timeout = _Translations$exceptions$timeout$en._(_root);
+	@override late final _Translations$exceptions$server$en server = _Translations$exceptions$server$en._(_root);
+	@override late final _Translations$exceptions$unknown$en unknown = _Translations$exceptions$unknown$en._(_root);
+	@override late final _Translations$exceptions$custom$en custom = _Translations$exceptions$custom$en._(_root);
+}
+
+// Path: exceptions.network
+class _Translations$exceptions$network$en extends Translations$exceptions$network$ar {
 	_Translations$exceptions$network$en._(TranslationsEn root) : this._root = root, super.internal(root);
 
 	final TranslationsEn _root; // ignore: unused_field
@@ -224,6 +240,17 @@ extension on TranslationsEn {
 			'confirmDeleteMessage' => 'Are you sure you want to delete this item?',
 			'downloading' => 'Downloading',
 			'downloadingErrorMessage' => 'An error occurred while downloading',
+			'pause' => 'Pause',
+			'resume' => 'Resume',
+			'downloadQueued' => 'Waiting',
+			'downloadRetrying' => 'Connection lost, retrying',
+			'downloadPaused' => 'Paused',
+			'downloadInstalling' => 'Preparing',
+			'downloadFinished' => 'Download finished',
+			'downloadErrors.network' => 'The internet connection was lost',
+			'downloadErrors.server' => 'The file is not available right now',
+			'downloadErrors.storage' => 'Not enough space on the device',
+			'downloadErrors.corrupted' => 'The downloaded file is damaged',
 			'index' => 'Index',
 			'bookmark' => 'Bookmark',
 			'saveBookmark' => 'Save Here',
@@ -240,17 +267,6 @@ extension on TranslationsEn {
 			'chooseLanguage' => 'Choose Language',
 			'arabic' => 'Arabic',
 			'arabicOtherLanguage' => 'العربية',
-			'pause' => 'Pause',
-			'resume' => 'Resume',
-			'downloadQueued' => 'Waiting',
-			'downloadRetrying' => 'Connection lost, retrying',
-			'downloadPaused' => 'Paused',
-			'downloadInstalling' => 'Preparing',
-			'downloadFinished' => 'Download finished',
-			'downloadErrors.network' => 'The internet connection was lost',
-			'downloadErrors.server' => 'The file is not available right now',
-			'downloadErrors.storage' => 'Not enough space on the device',
-			'downloadErrors.corrupted' => 'The downloaded file is damaged',
 			'english' => 'English',
 			'englishOtherLanguage' => 'الإنجليزية',
 			'downloadRequired' => 'Download Required',
@@ -260,18 +276,37 @@ extension on TranslationsEn {
 			'save' => 'Save',
 			'cancel' => 'Cancel',
 			'chapter' => 'Chapter',
-			'chapters' => 'Chapters',
-			'quarters' => 'Quraters',
-			'comingSoon' => 'Comming Soon!',
-			'comingSoonMessage' => 'This feature is not yet implemented. It will be added in the next update.',
+			'chapters' => 'Surahs',
+			'searchHint' => 'Surah, ayah, page or word',
+			'recentSearches' => 'Recent',
+			'clear' => 'Clear',
+			'searchExamples' => 'Try',
+			'goTo' => 'Go to',
+			'all' => 'All',
+			'showAllSurahs' => ({required Object n}) => 'Show all ${n} surahs',
+			'noResults' => 'Nothing found',
+			'noResultsHint' => 'Try fewer words, or a surah name with an ayah number, like Al-Kahf 10.',
+			'missingAyah' => ({required Object surah, required Object n}) => '${surah} has ${n} ayahs',
+			'juzAndQuarters' => 'Juz',
+			'pageNumber' => ({required Object n}) => 'Page ${n}',
+			'juzNumber' => ({required Object n}) => 'Juz ${n}',
+			'hizbNumber' => ({required Object n}) => 'Hizb ${n}',
+			'surahNumber' => ({required Object n}) => 'Surah ${n}',
+			'ayahNumber' => ({required Object n}) => 'Ayah ${n}',
+			'surahAyah' => ({required Object surah, required Object n}) => '${surah}, ayah ${n}',
+			'quarterOfHizb.first' => ({required Object n}) => 'Hizb ${n}',
+			'quarterOfHizb.second' => ({required Object n}) => '¼ of hizb ${n}',
+			'quarterOfHizb.third' => ({required Object n}) => '½ of hizb ${n}',
+			'quarterOfHizb.fourth' => ({required Object n}) => '¾ of hizb ${n}',
+			'backToPage' => ({required Object n}) => 'Back to page ${n}',
 			'search' => 'Search',
 			'page' => 'Page',
 			'juz' => 'Juz',
 			'surah' => 'Surah',
 			'ayah' => 'Ayah',
 			'verse' => 'Verse',
-			'verses' => 'Verses',
-			'verseCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 Verse', other: '${n} Verses', ), 
+			'verses' => 'Ayahs',
+			'verseCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 ayah', other: '${n} ayahs', ), 
 			'word' => 'Word',
 			'retry' => 'Retry',
 			'downloadWaitingMessage' => 'Invest waiting minutes in Dhikr and Istighfar',

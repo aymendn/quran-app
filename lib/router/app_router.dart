@@ -13,6 +13,7 @@ import 'package:quran_app/features/onboarding/presentation/downlaod/download_scr
 import 'package:quran_app/features/onboarding/presentation/onboarding/onboarding_screen.dart';
 import 'package:quran_app/features/settings/presentation/manage_tafsir/manage_tafsir_screen.dart';
 import 'package:quran_app/features/settings/presentation/settings_screen.dart';
+import 'package:quran_app/providers/shared_preferences_provider.dart';
 import 'package:quran_app/router/custom_go_route.dart';
 import 'package:quran_app/router/route_utils.dart';
 import 'package:quran_app/router/routes.dart';
@@ -38,7 +39,6 @@ final goRouterProvider = Provider<GoRouter>((ref) {
   );
 });
 
-class RouterNotifier extends ChangeNotifier {
 /// Reads if there is something to read, and otherwise goes back to the riwayah
 /// being downloaded when the app was closed.
 String _initialLocation(Ref ref) {
@@ -49,6 +49,7 @@ String _initialLocation(Ref ref) {
   return status == DownloadStatus.none ? '/onboarding' : '/download';
 }
 
+class RouterNotifier extends ChangeNotifier {
   RouterNotifier(this.ref) {
     init();
   }
@@ -91,6 +92,11 @@ String _initialLocation(Ref ref) {
           path: 'index',
           name: Routes.index_.name,
           page: const IndexScreen(),
+        ),
+        CustomGoRoute(
+          path: 'search',
+          name: Routes.search.name,
+          page: const IndexScreen(autofocus: true),
         ),
         CustomGoRoute(
           path: 'tafsir',

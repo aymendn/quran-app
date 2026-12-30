@@ -185,14 +185,61 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// ar: 'السور'
 	String get chapters => 'السور';
 
-	/// ar: 'الأرباع'
-	String get quarters => 'الأرباع';
+	/// ar: 'سورة أو آية أو صفحة أو كلمة'
+	String get searchHint => 'سورة أو آية أو صفحة أو كلمة';
 
-	/// ar: 'قريبًا!'
-	String get comingSoon => 'قريبًا!';
+	/// ar: 'عمليات البحث الأخيرة'
+	String get recentSearches => 'عمليات البحث الأخيرة';
 
-	/// ar: 'هذه الميزة لم يتم تنفيذها بعد. سيتم إضافتها في التحديث القادم.'
-	String get comingSoonMessage => 'هذه الميزة لم يتم تنفيذها بعد. سيتم إضافتها في التحديث القادم.';
+	/// ar: 'مسح'
+	String get clear => 'مسح';
+
+	/// ar: 'جرّب'
+	String get searchExamples => 'جرّب';
+
+	/// ar: 'الانتقال إلى'
+	String get goTo => 'الانتقال إلى';
+
+	/// ar: 'الكل'
+	String get all => 'الكل';
+
+	/// ar: 'عرض كل السور ($n)'
+	String showAllSurahs({required Object n}) => 'عرض كل السور (${n})';
+
+	/// ar: 'لا توجد نتائج'
+	String get noResults => 'لا توجد نتائج';
+
+	/// ar: 'جرّب كلمات أقل، أو اسم السورة مع رقم الآية، مثل: الكهف 10'
+	String get noResultsHint => 'جرّب كلمات أقل، أو اسم السورة مع رقم الآية، مثل: الكهف 10';
+
+	/// ar: 'عدد آيات سورة $surah: $n'
+	String missingAyah({required Object surah, required Object n}) => 'عدد آيات سورة ${surah}: ${n}';
+
+	/// ar: 'الأجزاء'
+	String get juzAndQuarters => 'الأجزاء';
+
+	/// ar: 'الصفحة $n'
+	String pageNumber({required Object n}) => 'الصفحة ${n}';
+
+	/// ar: 'الجزء $n'
+	String juzNumber({required Object n}) => 'الجزء ${n}';
+
+	/// ar: 'الحزب $n'
+	String hizbNumber({required Object n}) => 'الحزب ${n}';
+
+	/// ar: 'السورة $n'
+	String surahNumber({required Object n}) => 'السورة ${n}';
+
+	/// ar: 'الآية $n'
+	String ayahNumber({required Object n}) => 'الآية ${n}';
+
+	/// ar: '$surah، الآية $n'
+	String surahAyah({required Object surah, required Object n}) => '${surah}، الآية ${n}';
+
+	late final Translations$quarterOfHizb$ar quarterOfHizb = Translations$quarterOfHizb$ar.internal(_root);
+
+	/// ar: 'العودة إلى الصفحة $n'
+	String backToPage({required Object n}) => 'العودة إلى الصفحة ${n}';
 
 	/// ar: 'بحث'
 	String get search => 'بحث';
@@ -233,6 +280,48 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	String get downloadWaitingMessage => 'استثمر دقائق الانتظار بالذكر و الاستغفار';
 
 	late final Translations$exceptions$ar exceptions = Translations$exceptions$ar.internal(_root);
+}
+
+// Path: downloadErrors
+class Translations$downloadErrors$ar {
+	Translations$downloadErrors$ar.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// ar: 'انقطع الاتصال بالإنترنت'
+	String get network => 'انقطع الاتصال بالإنترنت';
+
+	/// ar: 'الملف غير متاح حاليًا'
+	String get server => 'الملف غير متاح حاليًا';
+
+	/// ar: 'لا توجد مساحة كافية على الجهاز'
+	String get storage => 'لا توجد مساحة كافية على الجهاز';
+
+	/// ar: 'الملف المحمّل تالف'
+	String get corrupted => 'الملف المحمّل تالف';
+}
+
+// Path: quarterOfHizb
+class Translations$quarterOfHizb$ar {
+	Translations$quarterOfHizb$ar.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// ar: 'الحزب $n'
+	String first({required Object n}) => 'الحزب ${n}';
+
+	/// ar: 'ربع الحزب $n'
+	String second({required Object n}) => 'ربع الحزب ${n}';
+
+	/// ar: 'نصف الحزب $n'
+	String third({required Object n}) => 'نصف الحزب ${n}';
+
+	/// ar: 'ثلاثة أرباع الحزب $n'
+	String fourth({required Object n}) => 'ثلاثة أرباع الحزب ${n}';
 }
 
 // Path: exceptions
@@ -282,48 +371,6 @@ class Translations$exceptions$timeout$ar {
 // Path: exceptions.server
 class Translations$exceptions$server$ar {
 	Translations$exceptions$server$ar.internal(this._root);
-// Path: downloadErrors
-class Translations$downloadErrors$ar {
-	Translations$downloadErrors$ar.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// ar: 'انقطع الاتصال بالإنترنت'
-	String get network => 'انقطع الاتصال بالإنترنت';
-
-	/// ar: 'الملف غير متاح حاليًا'
-	String get server => 'الملف غير متاح حاليًا';
-
-	/// ar: 'لا توجد مساحة كافية على الجهاز'
-	String get storage => 'لا توجد مساحة كافية على الجهاز';
-
-	/// ar: 'الملف المحمّل تالف'
-	String get corrupted => 'الملف المحمّل تالف';
-}
-
-// Path: quarterOfHizb
-class Translations$quarterOfHizb$ar {
-	Translations$quarterOfHizb$ar.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// ar: 'الحزب $n'
-	String first({required Object n}) => 'الحزب ${n}';
-
-	/// ar: 'ربع الحزب $n'
-	String second({required Object n}) => 'ربع الحزب ${n}';
-
-	/// ar: 'نصف الحزب $n'
-	String third({required Object n}) => 'نصف الحزب ${n}';
-
-	/// ar: 'ثلاثة أرباع الحزب $n'
-	String fourth({required Object n}) => 'ثلاثة أرباع الحزب ${n}';
-}
-
 
 	final Translations _root; // ignore: unused_field
 
@@ -388,6 +435,17 @@ extension on Translations {
 			'confirmDeleteMessage' => 'هل أنت متأكد أنك تريد حذف هذا العنصر؟',
 			'downloading' => 'جارٍ التحميل',
 			'downloadingErrorMessage' => 'حدث خطأ أثناء التحميل',
+			'pause' => 'إيقاف مؤقت',
+			'resume' => 'استئناف',
+			'downloadQueued' => 'في الانتظار',
+			'downloadRetrying' => 'انقطع الاتصال، تجري إعادة المحاولة',
+			'downloadPaused' => 'متوقف مؤقتًا',
+			'downloadInstalling' => 'جارٍ التجهيز',
+			'downloadFinished' => 'اكتمل التنزيل',
+			'downloadErrors.network' => 'انقطع الاتصال بالإنترنت',
+			'downloadErrors.server' => 'الملف غير متاح حاليًا',
+			'downloadErrors.storage' => 'لا توجد مساحة كافية على الجهاز',
+			'downloadErrors.corrupted' => 'الملف المحمّل تالف',
 			'index' => 'الفهرس',
 			'bookmark' => 'علامة',
 			'saveBookmark' => 'حفظ العلامة هنا',
@@ -414,9 +472,28 @@ extension on Translations {
 			'cancel' => 'إلغاء',
 			'chapter' => 'السورة',
 			'chapters' => 'السور',
-			'quarters' => 'الأرباع',
-			'comingSoon' => 'قريبًا!',
-			'comingSoonMessage' => 'هذه الميزة لم يتم تنفيذها بعد. سيتم إضافتها في التحديث القادم.',
+			'searchHint' => 'سورة أو آية أو صفحة أو كلمة',
+			'recentSearches' => 'عمليات البحث الأخيرة',
+			'clear' => 'مسح',
+			'searchExamples' => 'جرّب',
+			'goTo' => 'الانتقال إلى',
+			'all' => 'الكل',
+			'showAllSurahs' => ({required Object n}) => 'عرض كل السور (${n})',
+			'noResults' => 'لا توجد نتائج',
+			'noResultsHint' => 'جرّب كلمات أقل، أو اسم السورة مع رقم الآية، مثل: الكهف 10',
+			'missingAyah' => ({required Object surah, required Object n}) => 'عدد آيات سورة ${surah}: ${n}',
+			'juzAndQuarters' => 'الأجزاء',
+			'pageNumber' => ({required Object n}) => 'الصفحة ${n}',
+			'juzNumber' => ({required Object n}) => 'الجزء ${n}',
+			'hizbNumber' => ({required Object n}) => 'الحزب ${n}',
+			'surahNumber' => ({required Object n}) => 'السورة ${n}',
+			'ayahNumber' => ({required Object n}) => 'الآية ${n}',
+			'surahAyah' => ({required Object surah, required Object n}) => '${surah}، الآية ${n}',
+			'quarterOfHizb.first' => ({required Object n}) => 'الحزب ${n}',
+			'quarterOfHizb.second' => ({required Object n}) => 'ربع الحزب ${n}',
+			'quarterOfHizb.third' => ({required Object n}) => 'نصف الحزب ${n}',
+			'quarterOfHizb.fourth' => ({required Object n}) => 'ثلاثة أرباع الحزب ${n}',
+			'backToPage' => ({required Object n}) => 'العودة إلى الصفحة ${n}',
 			'search' => 'بحث',
 			'page' => 'الصفحة',
 			'juz' => 'الجزء',
@@ -435,17 +512,6 @@ extension on Translations {
 			'exceptions.server.title' => 'خطأ في الخادم',
 			'exceptions.server.message' => 'حدث خطأ في الخادم.',
 			'exceptions.unknown.title' => 'خطأ غير معروف',
-			'pause' => 'إيقاف مؤقت',
-			'resume' => 'استئناف',
-			'downloadQueued' => 'في الانتظار',
-			'downloadRetrying' => 'انقطع الاتصال، تجري إعادة المحاولة',
-			'downloadPaused' => 'متوقف مؤقتًا',
-			'downloadInstalling' => 'جارٍ التجهيز',
-			'downloadFinished' => 'اكتمل التنزيل',
-			'downloadErrors.network' => 'انقطع الاتصال بالإنترنت',
-			'downloadErrors.server' => 'الملف غير متاح حاليًا',
-			'downloadErrors.storage' => 'لا توجد مساحة كافية على الجهاز',
-			'downloadErrors.corrupted' => 'الملف المحمّل تالف',
 			'exceptions.unknown.message' => 'حدث خطأ غير معروف.',
 			'exceptions.custom.title' => 'خطأ',
 			'exceptions.custom.message' => 'حدث خطأ.',

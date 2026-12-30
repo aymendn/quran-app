@@ -77,6 +77,15 @@ class SharedPreferencesService {
     _prefs.setInt(PrefsEnum.bookmark.name, value);
   }
 
+  // RECENT SEARCHES
+  List<String> getRecentSearches() {
+    return _prefs.getStringList(PrefsEnum.recentSearches.name) ?? [];
+  }
+
+  void setRecentSearches(List<String> value) {
+    _prefs.setStringList(PrefsEnum.recentSearches.name, value);
+  }
+
   // LOCALE
   String getLocale() {
     return _prefs.getString(PrefsEnum.locale.name) ?? 'ar';

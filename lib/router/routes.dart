@@ -4,6 +4,7 @@ enum Routes {
   download,
   settings,
   index_,
+  search,
   tafsir,
   chooseRiwayah,
   manageTafsir,

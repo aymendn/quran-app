@@ -1,0 +1,58 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:quran_app/extensions/context_extensions.dart';
+import 'package:quran_app/features/home/data/quran_data.dart';
+import 'package:quran_app/features/home/domain/chapter_model.dart';
+import 'package:quran_app/features/home/presentation/jump_controller.dart';
+import 'package:quran_app/features/search/domain/quran_index.dart';
+import 'package:quran_app/features/search/domain/quran_search.dart';
+import 'package:quran_app/features/search/presentation/search_controller.dart';
+import 'package:quran_app/i18n/strings.g.dart';
+
+extension VerseName on IndexedVerse {
+  /// `Al-Baqarah, ayah 255`
+  String name(BuildContext context) => context.t.surahAyah(
+        surah: QuranData.chapters[surah - 1].name(context),
+        n: ayah,
+      );
+}
+
+extension PlaceTitle on Place {
+  String title(BuildContext context) => switch (type) {
+        PlaceType.surah => chapter.name(context),
+        PlaceType.ayah => verse.name(context),
+        PlaceType.page => context.t.pageNumber(n: number),
+        PlaceType.juz => context.t.juzNumber(n: number),
+        PlaceType.hizb => context.t.hizbNumber(n: number),
+        PlaceType.famous => context.isArabic ? name!.arabic : name!.english,
+      };
+
+  /// A page is itself, even when no verse starts on it.
+  int get page => type == PlaceType.page ? number : verse.page;
+}
+
+void openPlace(BuildContext context, WidgetRef ref, Place place) {
+  _open(
+    context,
+    ref,
+    place.page,
+    place.type == PlaceType.famous
+        ? place.verse.name(context)
+        : place.title(context),
+  );
+}
+
+void openChapter(BuildContext context, WidgetRef ref, ChapterModel chapter) {
+  _open(context, ref, chapter.firstPage, chapter.name(context));
+}
+
+void openVerse(BuildContext context, WidgetRef ref, IndexedVerse verse) {
+  _open(context, ref, verse.page, verse.name(context));
+}
+
+void _open(BuildContext context, WidgetRef ref, int page, String label) {
+  ref.read(recentSearchesProvider.notifier).add(ref.read(searchQueryProvider));
+  ref.read(jumpControllerProvider.notifier).goTo(page, label: label);
+  context.pop();
+}
