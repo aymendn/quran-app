@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:quran_app/assets/fonts.gen.dart';
 import 'package:quran_app/theme/colors.dart';
+import 'package:quran_app/theme/theme_controller.dart';
 
 abstract final class AppTheme {
   const AppTheme();
@@ -10,15 +11,16 @@ abstract final class AppTheme {
 
   static BorderRadius get buttonBorderRadius => BorderRadius.circular(8);
 
-  static ThemeData build(Brightness brightness, AccentColors accent) {
-    final colors = brightness == Brightness.dark
-        ? AppColors.dark.copyWith(accent: accent.dark)
-        : AppColors.light.copyWith(
-            primary: accent.light,
-            accent: accent.light,
-          );
-    final iconBrightness =
-        brightness == Brightness.dark ? Brightness.light : Brightness.dark;
+  static ThemeData build(AppThemeOption option, AccentColors accent) {
+    final brightness = option.brightness;
+    final isDark = brightness == Brightness.dark;
+    final base = option.colors;
+    final colors = base.copyWith(
+      primary: isDark ? null : accent.light,
+      accent: isDark ? accent.dark : accent.light,
+      quranPageAccent: base.invertsQuranPage ? accent.dark : accent.light,
+    );
+    final iconBrightness = isDark ? Brightness.light : Brightness.dark;
     final defaultButtonTextStyle = TextStyle(
       fontFamily: fontFamily,
       fontSize: 15,

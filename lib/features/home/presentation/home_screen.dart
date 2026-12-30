@@ -122,17 +122,11 @@ class _ReadingArea extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final isMenuOpen =
         ref.watch(homeControllerProvider.select((home) => home.isShowMenu));
-    final style = context.theme.appBarTheme.systemOverlayStyle;
     final hasBars = controls == HomeControls.bars;
     final hasToolbar = controls == HomeControls.toolbar;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      // The bars are dark in both themes, and reach behind the status bar
-      value: isMenuOpen && hasBars
-          ? SystemUiOverlayStyle.light.copyWith(
-              systemNavigationBarColor: context.colors.overlay,
-            )
-          : style ?? SystemUiOverlayStyle.dark,
+      value: _overlayStyle(context, isMenuOpen: isMenuOpen),
       child: ColoredBox(
         color: hasToolbar
             ? context.colors.surfaceContainer
@@ -169,5 +163,39 @@ class _ReadingArea extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  /// The style for what is behind the status bar: the bars, the toolbar or the
+  /// page, which may be white in a dark app.
+  SystemUiOverlayStyle _overlayStyle(
+    BuildContext context, {
+    required bool isMenuOpen,
+  }) {
+    final colors = context.colors;
+    if (isMenuOpen && controls == HomeControls.bars) {
+      // The bars are dark in every theme
+      return SystemUiOverlayStyle.light.copyWith(
+        systemNavigationBarColor: colors.overlay,
+      );
+    }
+    final style = context.theme.appBarTheme.systemOverlayStyle ??
+        SystemUiOverlayStyle.dark;
+    if (controls == HomeControls.toolbar) return style;
+
+    final isPageDark = colors.invertsQuranPage;
+    final onPage = isPageDark ? Brightness.light : Brightness.dark;
+    final page = style.copyWith(
+      statusBarBrightness: isPageDark ? Brightness.dark : Brightness.light,
+      statusBarIconBrightness: onPage,
+      systemNavigationBarColor: colors.quranPageBackground,
+      systemNavigationBarIconBrightness: onPage,
+    );
+    // The sliding toolbar only covers the top
+    return isMenuOpen
+        ? page.copyWith(
+            statusBarBrightness: style.statusBarBrightness,
+            statusBarIconBrightness: style.statusBarIconBrightness,
+          )
+        : page;
   }
 }

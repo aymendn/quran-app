@@ -90,7 +90,7 @@ class _Spine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = context.isDark ? Colors.white : Colors.black;
+    final color = context.colors.invertsQuranPage ? Colors.white : Colors.black;
     return Center(
       child: SizedBox(
         width: _width,

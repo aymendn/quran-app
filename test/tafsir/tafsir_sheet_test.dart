@@ -17,6 +17,7 @@ import 'package:quran_app/features/tafsir/presentation/tafsir_page_strip.dart';
 import 'package:quran_app/i18n/strings.g.dart';
 import 'package:quran_app/theme/colors.dart';
 import 'package:quran_app/theme/theme.dart';
+import 'package:quran_app/theme/theme_controller.dart';
 import 'package:quran_app/utils/quran_utils.dart';
 
 class _Home extends HomeController {
@@ -80,7 +81,7 @@ void main() {
         container: container,
         child: TranslationProvider(
           child: MaterialApp(
-            theme: AppTheme.build(Brightness.light, AccentColors.emerald),
+            theme: AppTheme.build(AppThemeOption.light, AccentColors.emerald),
             locale: locale.flutterLocale,
             supportedLocales: AppLocaleUtils.supportedLocales,
             localizationsDelegates: GlobalMaterialLocalizations.delegates,

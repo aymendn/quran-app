@@ -38,7 +38,7 @@ class BookmarkRibbon extends ConsumerWidget {
                 : Curves.easeIn,
             builder: (_, shown, _) => CustomPaint(
               size: _size,
-              painter: _RibbonPainter(context.colors.accent, shown),
+              painter: _RibbonPainter(context.colors.quranPageAccent, shown),
             ),
           ),
         ),

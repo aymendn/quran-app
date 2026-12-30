@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:quran_app/common_widgets/invert_color.dart';
+import 'package:quran_app/common_widgets/page_color_filter.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
 import 'package:quran_app/features/home/presentation/widgets/bookmark_ribbon.dart';
 import 'package:quran_app/features/library/content_item.dart';
@@ -52,7 +52,7 @@ class MushafPage extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           ColoredBox(color: context.colors.quranPageBackground),
-          InvertColor(
+          PageColorFilter(
             child: Image.file(
               File(IO.joinPaths(IO.supportFolderPath, riwayah.pagePath(page))),
               fit: BoxFit.fill,

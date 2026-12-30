@@ -72,6 +72,8 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override String get settings => 'Settings';
 	@override String get themeMode => 'Theme Mode';
 	@override String get light => 'Light';
+	@override String get sepia => 'Sepia';
+	@override String get darkWhitePages => 'Dark, White Pages';
 	@override String get dark => 'Dark';
 	@override String get color => 'Color';
 	@override late final _Translations$colors$en colors = _Translations$colors$en._(_root);
@@ -287,6 +289,8 @@ extension on TranslationsEn {
 			'settings' => 'Settings',
 			'themeMode' => 'Theme Mode',
 			'light' => 'Light',
+			'sepia' => 'Sepia',
+			'darkWhitePages' => 'Dark, White Pages',
 			'dark' => 'Dark',
 			'color' => 'Color',
 			'colors.emerald' => 'Emerald',

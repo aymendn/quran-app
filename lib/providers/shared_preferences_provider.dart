@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:quran_app/features/downloads/download.dart';
 import 'package:quran_app/features/library/legacy_content.dart';
@@ -7,6 +6,9 @@ import 'package:quran_app/utils/helper_functions.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 enum PrefsEnum {
+  theme,
+
+  /// Replaced by [theme]
   isDarkMode,
   accent,
   pageFit,
@@ -41,21 +43,14 @@ class SharedPreferencesService {
     await _migrateDownloads();
   }
 
-  // THEME MODE & DARK MODE
-  ThemeMode getThemeMode() {
-    return getIsDarkMode() ? ThemeMode.dark : ThemeMode.light;
+  // THEME
+  String getTheme() {
+    final isDark = _prefs.getBool(PrefsEnum.isDarkMode.name) ?? false;
+    return _prefs.getString(PrefsEnum.theme.name) ?? (isDark ? 'dark' : 'light');
   }
 
-  void setThemeMode(ThemeMode themeMode) {
-    setIsDarkMode(themeMode == ThemeMode.dark);
-  }
-
-  bool getIsDarkMode() {
-    return _prefs.getBool(PrefsEnum.isDarkMode.name) ?? false;
-  }
-
-  void setIsDarkMode(bool value) {
-    _prefs.setBool(PrefsEnum.isDarkMode.name, value);
+  void setTheme(String value) {
+    _prefs.setString(PrefsEnum.theme.name, value);
   }
 
   // ACCENT COLOR

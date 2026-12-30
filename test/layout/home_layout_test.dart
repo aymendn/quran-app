@@ -32,6 +32,7 @@ import 'package:quran_app/layout/title_bar.dart';
 import 'package:quran_app/providers/shared_preferences_provider.dart';
 import 'package:quran_app/theme/colors.dart';
 import 'package:quran_app/theme/theme.dart';
+import 'package:quran_app/theme/theme_controller.dart';
 import 'package:quran_app/utils/io.dart';
 import 'package:quran_app/utils/quran_utils.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -119,7 +120,7 @@ void main() {
       container: container,
       child: TranslationProvider(
         child: MaterialApp(
-          theme: AppTheme.build(Brightness.light, AccentColors.emerald),
+          theme: AppTheme.build(AppThemeOption.light, AccentColors.emerald),
           locale: locale.flutterLocale,
           supportedLocales: AppLocaleUtils.supportedLocales,
           localizationsDelegates: GlobalMaterialLocalizations.delegates,

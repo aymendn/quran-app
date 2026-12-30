@@ -1,35 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
+import 'package:quran_app/features/settings/presentation/appearance/theme_mode_tile.dart';
 import 'package:quran_app/i18n/strings.g.dart';
-import 'package:quran_app/theme/theme_controller.dart';
 
-class SwitchThemeModeButton extends ConsumerWidget {
+/// Opens the list of themes.
+class SwitchThemeModeButton extends StatelessWidget {
   const SwitchThemeModeButton({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return IconButton(
-      icon: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 300),
-        switchInCurve: Curves.easeOutCubic,
-        switchOutCurve: Curves.easeInCubic,
-        transitionBuilder: (child, animation) => FadeTransition(
-          opacity: animation,
-          child: RotationTransition(
-            turns: Tween(begin: -.25, end: 0.0).animate(animation),
-            child: child,
-          ),
-        ),
-        child: Icon(
-          context.isDark
-              ? Symbols.light_mode_rounded
-              : Symbols.dark_mode_rounded,
-          key: ValueKey(context.isDark),
-        ),
+      icon: Icon(
+        context.isDark ? Symbols.dark_mode_rounded : Symbols.light_mode_rounded,
       ),
-      onPressed: ref.read(themeProvider.notifier).toggleThemeMode,
+      onPressed: () => showThemeSheet(context),
       tooltip: context.t.themeMode,
     );
   }

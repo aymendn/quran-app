@@ -140,6 +140,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// ar: 'فاتح'
 	String get light => 'فاتح';
 
+	/// ar: 'ورقي'
+	String get sepia => 'ورقي';
+
+	/// ar: 'داكن بصفحات بيضاء'
+	String get darkWhitePages => 'داكن بصفحات بيضاء';
+
 	/// ar: 'داكن'
 	String get dark => 'داكن';
 
@@ -513,6 +519,8 @@ extension on Translations {
 			'settings' => 'الإعدادات',
 			'themeMode' => 'المظهر',
 			'light' => 'فاتح',
+			'sepia' => 'ورقي',
+			'darkWhitePages' => 'داكن بصفحات بيضاء',
 			'dark' => 'داكن',
 			'color' => 'اللون',
 			'colors.emerald' => 'زمردي',

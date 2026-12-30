@@ -33,11 +33,6 @@ extension ContextExt on BuildContext {
   bool get isArabic => locale.languageCode == 'ar';
   bool get isEnglish => locale.languageCode == 'en';
 
-  String get themeAsText {
-    if (isDark) return this.t.dark;
-    return this.t.light;
-  }
-
   String get languageAsText {
     if (localeLanguageCode == 'en') return this.t.english;
     return this.t.arabic;

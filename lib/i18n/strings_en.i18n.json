@@ -37,6 +37,8 @@
    "settings": "Settings",
    "themeMode": "Theme Mode",
    "light": "Light",
+   "sepia": "Sepia",
+   "darkWhitePages": "Dark, White Pages",
    "dark": "Dark",
    "color": "Color",
    "colors": {

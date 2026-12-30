@@ -69,6 +69,8 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.overlay,
     required this.onOverlay,
     required this.quranPageBackground,
+    required this.quranPageAccent,
+    this.invertsQuranPage = false,
   });
 
   /// The two brand colors, used by the logo and the app icon.
@@ -92,6 +94,28 @@ class AppColors extends ThemeExtension<AppColors> {
     overlay: Color(0xFA101010),
     onOverlay: Color(0xFFFFFFFF),
     quranPageBackground: Color(0xFFFFFFFF),
+    quranPageAccent: emerald,
+  );
+
+  /// Like paper, easy on the eyes.
+  static const sepia = AppColors(
+    primary: emerald,
+    onPrimary: Color(0xFFFFFFFF),
+    accent: emerald,
+    logo: emerald,
+    surface: Color(0xFFFAF4E4),
+    surfaceContainer: Color(0xFFF0E7D0),
+    textPrimary: Color(0xFF2B2318),
+    textSecondary: Color(0xFF5E5341),
+    label: Color(0xFF6F6350),
+    stroke: Color(0xFFE6DCC3),
+    strokeDarker: Color(0xFFCFC2A3),
+    error: Color(0xFFB3301F),
+    menu: Color(0xFFFAF4E4),
+    overlay: Color(0xFA1A1510),
+    onOverlay: Color(0xFFFFFFFF),
+    quranPageBackground: Color(0xFFF8F0DC),
+    quranPageAccent: emerald,
   );
 
   /// The main button stays white here, whatever the accent.
@@ -112,6 +136,15 @@ class AppColors extends ThemeExtension<AppColors> {
     overlay: Color(0xFA202020),
     onOverlay: Color(0xFFF2F2F2),
     quranPageBackground: Color(0xFF000000),
+    quranPageAccent: Color(0xFF7DB8A2),
+    invertsQuranPage: true,
+  );
+
+  /// [dark], but the pages stay as they are printed.
+  static final darkWhitePages = dark.copyWith(
+    quranPageBackground: light.quranPageBackground,
+    quranPageAccent: light.quranPageAccent,
+    invertsQuranPage: false,
   );
 
   /// The main button of a screen.
@@ -133,13 +166,28 @@ class AppColors extends ThemeExtension<AppColors> {
   /// Bottom sheets.
   final Color menu;
 
-  /// What lies over the Quran page. Dark in both themes, to stand out from it.
+  /// What lies over the Quran page. Dark in every theme, to stand out from it.
   final Color overlay;
   final Color onOverlay;
+
+  /// The paper. It also tints the page, which is printed on white.
   final Color quranPageBackground;
 
+  /// [accent] for what is drawn on the page, which may be light in a dark app.
+  final Color quranPageAccent;
+
+  /// Whether the page is shown light on dark.
+  final bool invertsQuranPage;
+
   @override
-  AppColors copyWith({Color? primary, Color? accent}) => AppColors(
+  AppColors copyWith({
+    Color? primary,
+    Color? accent,
+    Color? quranPageBackground,
+    Color? quranPageAccent,
+    bool? invertsQuranPage,
+  }) =>
+      AppColors(
         primary: primary ?? this.primary,
         onPrimary: onPrimary,
         accent: accent ?? this.accent,
@@ -155,7 +203,9 @@ class AppColors extends ThemeExtension<AppColors> {
         menu: menu,
         overlay: overlay,
         onOverlay: onOverlay,
-        quranPageBackground: quranPageBackground,
+        quranPageBackground: quranPageBackground ?? this.quranPageBackground,
+        quranPageAccent: quranPageAccent ?? this.quranPageAccent,
+        invertsQuranPage: invertsQuranPage ?? this.invertsQuranPage,
       );
 
   @override
@@ -179,6 +229,8 @@ class AppColors extends ThemeExtension<AppColors> {
       overlay: mix(overlay, other.overlay),
       onOverlay: mix(onOverlay, other.onOverlay),
       quranPageBackground: mix(quranPageBackground, other.quranPageBackground),
+      quranPageAccent: mix(quranPageAccent, other.quranPageAccent),
+      invertsQuranPage: t < .5 ? invertsQuranPage : other.invertsQuranPage,
     );
   }
 }

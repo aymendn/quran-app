@@ -27,10 +27,10 @@ class SheetOption<T> {
 ///
 /// ```dart
 /// class ChooseThemeSheet extends ConsumerWidget {
-///   Widget build(context, ref) => OptionsSheet<ThemeMode>(
+///   Widget build(context, ref) => OptionsSheet<AppThemeOption>(
 ///     title: context.t.themeMode,
 ///     selected: ref.watch(themeProvider),
-///     onSelected: ref.read(themeProvider.notifier).setThemeMode,
+///     onSelected: ref.read(themeProvider.notifier).choose,
 ///     options: [...],
 ///   );
 /// }

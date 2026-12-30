@@ -15,7 +15,7 @@ class QuranApp extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(goRouterProvider);
-    final themeMode = ref.watch(themeProvider);
+    final theme = ref.watch(themeProvider);
     final accent = ref.watch(accentColorsProvider);
 
     ref.listen(
@@ -31,9 +31,7 @@ class QuranApp extends HookConsumerWidget {
       supportedLocales: AppLocaleUtils.supportedLocales,
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.build(Brightness.light, accent),
-      darkTheme: AppTheme.build(Brightness.dark, accent),
-      themeMode: themeMode,
+      theme: AppTheme.build(theme, accent),
       builder: (_, child) => TitleBarHost(child: child!),
     );
   }

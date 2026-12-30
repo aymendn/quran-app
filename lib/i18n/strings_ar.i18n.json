@@ -37,6 +37,8 @@
    "settings": "الإعدادات",
    "themeMode": "المظهر",
    "light": "فاتح",
+   "sepia": "ورقي",
+   "darkWhitePages": "داكن بصفحات بيضاء",
    "dark": "داكن",
    "color": "اللون",
    "colors": {
