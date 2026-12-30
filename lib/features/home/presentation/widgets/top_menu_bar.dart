@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:quran_app/extensions/context_extensions.dart';
 import 'package:quran_app/features/home/presentation/widgets/animated_show_hide.dart';
 import 'package:quran_app/features/home/presentation/widgets/menu_wrapper.dart';
 import 'package:quran_app/features/home/presentation/widgets/switch_theme_mode_button.dart';
@@ -22,15 +23,21 @@ class TopMenuBar extends StatelessWidget {
             icon: Icon(
               Symbols.menu_rounded,
               size: 18.spMin,
-              color: Colors.white,
+              color: context.colors.textPrimary,
             ),
             onPressed: () => context.goNamed(Routes.index_.name),
             label: Text(context.t.index),
             style: TextButton.styleFrom(
-              foregroundColor: Colors.white,
+              foregroundColor: context.colors.textPrimary,
             ),
           ),
           const Spacer(),
+          IconButton(
+            icon: const Icon(Symbols.search_rounded, weight: 300),
+            tooltip: context.t.search,
+            onPressed: () => context.goNamed(Routes.search.name),
+            color: context.colors.textPrimary,
+          ),
           const SwitchThemeModeButton(),
           IconButton(
             icon: const Icon(
@@ -38,7 +45,7 @@ class TopMenuBar extends StatelessWidget {
               weight: 300,
             ),
             onPressed: () => context.goNamed(Routes.settings.name),
-            color: Colors.white,
+            color: context.colors.textPrimary,
           ),
         ],
       ),

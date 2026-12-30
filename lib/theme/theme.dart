@@ -7,7 +7,7 @@ import 'package:quran_app/theme/colors.dart';
 abstract final class AppTheme {
   const AppTheme();
 
-  static String get fontFamily => FontFamily.rubik;
+  static String get fontFamily => FontFamily.googleSans;
 
   static BorderRadius get buttonBorderRadius => BorderRadius.circular(8);
 
@@ -31,7 +31,24 @@ abstract final class AppTheme {
       brightness: brightness,
       colorScheme: ColorScheme.fromSeed(
         brightness: brightness,
-        seedColor: colors.primary,
+        seedColor: AppColors.emerald,
+        dynamicSchemeVariant: DynamicSchemeVariant.monochrome,
+      ).copyWith(
+        primary: colors.primary,
+        onPrimary: colors.onPrimary,
+        primaryContainer: colors.surfaceContainer,
+        onPrimaryContainer: colors.textPrimary,
+        secondaryContainer: colors.surfaceContainer,
+        onSecondaryContainer: colors.textPrimary,
+        surface: colors.surface,
+        onSurface: colors.textPrimary,
+        onSurfaceVariant: colors.textSecondary,
+        surfaceContainerLow: colors.surfaceContainer,
+        surfaceContainer: colors.surfaceContainer,
+        surfaceContainerHigh: colors.surfaceContainer,
+        outline: colors.strokeDarker,
+        outlineVariant: colors.stroke,
+        error: colors.error,
       ),
       iconTheme: IconThemeData(
         color: colors.textPrimary,
@@ -97,13 +114,11 @@ abstract final class AppTheme {
         ),
       ),
       timePickerTheme: TimePickerThemeData(
-        backgroundColor: Colors.white,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10),
         ),
       ),
       datePickerTheme: DatePickerThemeData(
-        backgroundColor: Colors.white,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10),
         ),
@@ -150,7 +165,15 @@ abstract final class AppTheme {
         contentPadding: EdgeInsets.symmetric(horizontal: 16),
         horizontalTitleGap: 8,
       ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: colors.accent,
+        linearTrackColor: colors.stroke,
+      ),
       tabBarTheme: TabBarThemeData(
+        labelColor: colors.textPrimary,
+        unselectedLabelColor: colors.label,
+        indicatorColor: colors.textPrimary,
+        dividerColor: colors.stroke,
         labelStyle: TextStyle(
           fontFamily: fontFamily,
           fontSize: 15,

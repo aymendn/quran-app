@@ -59,12 +59,12 @@ class BottomMenuBar extends ConsumerWidget {
                 child: TextButton.icon(
                   onPressed: openTafsir,
                   style: TextButton.styleFrom(
-                    foregroundColor: Colors.white,
+                    foregroundColor: context.colors.textPrimary,
                   ),
                   icon: Icon(
                     Symbols.book_rounded,
                     size: 16.spMin,
-                    color: Colors.white,
+                    color: context.colors.textPrimary,
                   ),
                   label: Text(
                     context.t.tafsir,
@@ -75,15 +75,15 @@ class BottomMenuBar extends ConsumerWidget {
                 child: TextButton.icon(
                   onPressed: notifier.toggleBookmarkMenu,
                   style: TextButton.styleFrom(
-                    foregroundColor: Colors.white,
+                    foregroundColor: context.colors.textPrimary,
                     backgroundColor: controller.isShowBookmarkMenu
-                        ? Colors.white10
+                        ? context.colors.textPrimary.withValues(alpha: .1)
                         : Colors.transparent,
                   ),
                   icon: Icon(
                     Symbols.bookmark,
                     size: 16.spMin,
-                    color: Colors.white,
+                    color: context.colors.textPrimary,
                   ),
                   label: Text(context.t.bookmark),
                 ),
@@ -93,7 +93,7 @@ class BottomMenuBar extends ConsumerWidget {
               //   child: TextButton.icon(
               //     onPressed: () {},
               //     style: TextButton.styleFrom(
-              //       foregroundColor: Colors.white,
+              //       foregroundColor: context.colors.textPrimary,
               //     ),
               //     icon: Icon(
               //       Symbols.undo,

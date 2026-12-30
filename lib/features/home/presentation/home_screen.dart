@@ -13,6 +13,7 @@ class HomeScreen extends StatelessWidget {
     return CustomScaffold(
       backgroundColor: context.colors.quranPageBackground,
       body: const Stack(
+      statusBarColor: context.colors.quranPageBackground,
         children: [
           PagesCarousel(),
           Positioned(

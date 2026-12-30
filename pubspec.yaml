@@ -159,19 +159,16 @@ flutter:
     - family: UthmanicHafs
       fonts:
         - asset: assets/fonts/UthmanicHafs/UthmanicHafs.ttf
-    - family: Rubik
+    - family: UthmanicWarsh
       fonts:
-        - asset: assets/fonts/Rubik/Rubik-Light.ttf
-          weight: 300
-        - asset: assets/fonts/Rubik/Rubik-Regular.ttf
+        - asset: assets/fonts/UthmanicWarsh/UthmanicWarsh.ttf
+    - family: GoogleSans
+      fonts:
+        - asset: assets/fonts/GoogleSans/GoogleSans-Regular.ttf
           weight: 400
-        - asset: assets/fonts/Rubik/Rubik-Medium.ttf
+        - asset: assets/fonts/GoogleSans/GoogleSans-Medium.ttf
           weight: 500
-        - asset: assets/fonts/Rubik/Rubik-SemiBold.ttf
+        - asset: assets/fonts/GoogleSans/GoogleSans-SemiBold.ttf
           weight: 600
-        - asset: assets/fonts/Rubik/Rubik-Bold.ttf
+        - asset: assets/fonts/GoogleSans/GoogleSans-Bold.ttf
           weight: 700
-        - asset: assets/fonts/Rubik/Rubik-ExtraBold.ttf
-          weight: 800
-        - asset: assets/fonts/Rubik/Rubik-Black.ttf
-          weight: 900

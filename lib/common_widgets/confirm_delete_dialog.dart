@@ -38,9 +38,9 @@ class ConfirmDeleteDialog extends StatelessWidget {
         CustomButton(
           onPressed: context.pop,
           text: context.t.cancel,
-          backgroundColor: context.colors.white,
-          foregroundColor: context.colors.grey800,
-          strokeColor: context.colors.grey300,
+          backgroundColor: Colors.transparent,
+          foregroundColor: context.colors.textPrimary,
+          strokeColor: context.colors.strokeDarker,
         ),
         CustomButton(
           onPressed: () {

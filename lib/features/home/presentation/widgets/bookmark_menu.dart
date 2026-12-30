@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:quran_app/extensions/context_extensions.dart';
 import 'package:quran_app/features/home/presentation/bookmark_controller.dart';
 import 'package:quran_app/features/home/presentation/home_controller.dart';
 import 'package:quran_app/i18n/strings.g.dart';
@@ -18,8 +19,10 @@ class BookmarkMenu extends ConsumerWidget {
     final hasBookmark = bookmark != null;
     final isCurrentPage = bookmark == currentPage;
     return Container(
-      decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: Colors.white10)),
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(color: context.colors.textPrimary.withValues(alpha: .1)),
+        ),
       ),
       child: Row(
         textDirection: TextDirection.rtl,
@@ -29,18 +32,18 @@ class BookmarkMenu extends ConsumerWidget {
             child: TextButton.icon(
               onPressed: () => notifier.setBookmark(currentPage),
               style: TextButton.styleFrom(
-                foregroundColor: Colors.white,
+                foregroundColor: context.colors.textPrimary,
               ),
               icon: Icon(
                 isCurrentPage ? Symbols.bookmark_added : Symbols.bookmark_add,
                 fill: isCurrentPage ? 1 : 0,
-                color: isCurrentPage ? Colors.yellow : Colors.white,
+                color: context.colors.textPrimary,
                 size: 16.spMin,
               ),
               label: Text(
                 isCurrentPage ? context.t.savedHere : context.t.saveBookmark,
                 style: TextStyle(
-                  color: isCurrentPage ? Colors.yellow : Colors.white,
+                  color: context.colors.textPrimary,
                 ),
               ),
             ),
@@ -51,8 +54,8 @@ class BookmarkMenu extends ConsumerWidget {
                   ? notifier.goToBookmark
                   : null,
               style: TextButton.styleFrom(
-                foregroundColor: Colors.white,
-                disabledForegroundColor: Colors.white24,
+                foregroundColor: context.colors.textPrimary,
+                disabledForegroundColor: context.colors.textPrimary.withValues(alpha: .4),
               ),
               icon: Icon(
                 Symbols.move_item,
@@ -68,7 +71,7 @@ class BookmarkMenu extends ConsumerWidget {
                       '${context.t.savedInPage} $bookmark',
                       style: TextStyle(
                         fontSize: 10.spMin,
-                        color: Colors.white24,
+                        color: context.colors.textPrimary.withValues(alpha: .4),
                       ),
                     ),
                 ],

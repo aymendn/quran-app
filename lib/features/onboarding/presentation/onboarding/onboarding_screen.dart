@@ -32,9 +32,9 @@ class OnboardingScreen extends StatelessWidget {
         children: [
           const Spacer(),
           SvgIcon(
-            Assets.icons.quranText.path,
+            Assets.icons.logo.path,
             size: 170.r,
-            color: context.colorScheme.onSurface,
+            color: context.colors.logo,
           ),
           const Spacer(),
           Align(

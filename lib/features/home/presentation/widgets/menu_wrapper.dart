@@ -25,12 +25,10 @@ class MenuWrapper extends ConsumerWidget {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 4.h),
         decoration: BoxDecoration(
-          color: const Color.fromARGB(245, 33, 31, 31),
+          color: context.colors.menu,
           borderRadius: BorderRadius.circular(8.r),
           border: Border.all(
-            color: context.isDark
-                ? const Color.fromARGB(140, 233, 225, 225)
-                : Colors.transparent,
+            color: context.colors.strokeDarker,
             width: 1.r,
           ),
         ),

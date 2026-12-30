@@ -12,7 +12,7 @@ class SwitchThemeModeButton extends ConsumerWidget {
     return IconButton(
       icon: Icon(context.isDark ? Symbols.light_mode : Symbols.dark_mode),
       onPressed: ref.read(themeProvider.notifier).toggleThemeMode,
-      color: Colors.white,
+      color: context.colors.textPrimary,
     );
   }
 }

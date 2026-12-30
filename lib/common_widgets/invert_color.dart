@@ -14,10 +14,11 @@ class InvertColor extends StatelessWidget {
 
     if (!isInvert) return child;
 
+    // Swaps light and dark but keeps the hues, as tajweed colors have meaning
     final colorMatrix = <double>[
-      -1, 0, 0, 0, 255, // Red
-      0, -1, 0, 0, 255, // Green
-      0, 0, -1, 0, 255, // Blue
+      0.574, -1.430, -0.144, 0, 255, // Red
+      -0.426, -0.430, -0.144, 0, 255, // Green
+      -0.426, -1.430, 0.856, 0, 255, // Blue
       0, 0, 0, 1.2, 0, // Alpha
     ];
 

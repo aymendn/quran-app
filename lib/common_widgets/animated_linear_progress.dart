@@ -38,7 +38,7 @@ class AnimatedLinearProgress extends StatelessWidget {
                 height: height ?? 6.rm,
                 width: constraints.maxWidth,
                 decoration: BoxDecoration(
-                  color: backgroundColor ?? context.colors.bg,
+                  color: backgroundColor ?? context.colors.stroke,
                   borderRadius: BorderRadius.circular(100),
                 ),
               ),
@@ -47,7 +47,7 @@ class AnimatedLinearProgress extends StatelessWidget {
                 height: height ?? 6.rm,
                 width: constraints.maxWidth * value,
                 decoration: BoxDecoration(
-                  color: foregroundColor ?? context.colors.secondary,
+                  color: foregroundColor ?? context.colors.accent,
                   borderRadius: BorderRadius.circular(100),
                 ),
               ),
