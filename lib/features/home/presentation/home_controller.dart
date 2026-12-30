@@ -22,10 +22,6 @@ class HomeController extends Notifier<HomeState> {
     state = state.toggleMenu();
   }
 
-  void toggleBookmarkMenu() {
-    state = state.toggleBookmarkMenu();
-  }
-
   void goToPage(int page) {
     carouselController.jumpToPage(page - 1);
     state = state.setCurrentPageWithJump(page);
@@ -46,22 +42,18 @@ class HomeState extends Equatable {
   const HomeState({
     this.currentPage = 1,
     this.isShowMenu = false,
-    this.isShowBookmarkMenu = false,
   });
 
   final int currentPage;
   final bool isShowMenu;
-  final bool isShowBookmarkMenu;
 
   HomeState copyWith({
     int? currentPage,
     bool? isShowMenu,
-    bool? isShowBookmarkMenu,
   }) {
     return HomeState(
       currentPage: currentPage ?? this.currentPage,
       isShowMenu: isShowMenu ?? this.isShowMenu,
-      isShowBookmarkMenu: isShowBookmarkMenu ?? this.isShowBookmarkMenu,
     );
   }
 
@@ -72,22 +64,14 @@ class HomeState extends Equatable {
   HomeState setCurrentPageWithJump(int currentPage) {
     return copyWith(
       currentPage: currentPage,
-      isShowBookmarkMenu: false,
       isShowMenu: false,
     );
   }
 
   HomeState toggleMenu() {
-    return copyWith(
-      isShowMenu: !isShowMenu,
-      isShowBookmarkMenu: false,
-    );
-  }
-
-  HomeState toggleBookmarkMenu() {
-    return copyWith(isShowBookmarkMenu: !isShowBookmarkMenu);
+    return copyWith(isShowMenu: !isShowMenu);
   }
 
   @override
-  List<Object?> get props => [currentPage, isShowBookmarkMenu, isShowMenu];
+  List<Object?> get props => [currentPage, isShowMenu];
 }
