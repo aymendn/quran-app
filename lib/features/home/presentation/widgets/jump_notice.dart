@@ -27,9 +27,8 @@ class JumpNotice extends ConsumerWidget {
               child: Container(
                 padding: const EdgeInsetsDirectional.only(start: 16, end: 4),
                 decoration: BoxDecoration(
-                  color: context.colors.menu,
+                  color: context.colors.overlay,
                   borderRadius: BorderRadius.circular(28),
-                  border: Border.all(color: context.colors.strokeDarker),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -42,7 +41,7 @@ class JumpNotice extends ConsumerWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: context.textTheme.bodySmall
-                              ?.copyWith(fontWeight: FontWeight.w500),
+                              ?.copyWith(color: context.colors.onOverlay),
                         ),
                       ),
                     ),
@@ -50,10 +49,14 @@ class JumpNotice extends ConsumerWidget {
                       TextButton.icon(
                         onPressed:
                             ref.read(jumpControllerProvider.notifier).goBack,
+                        style: TextButton.styleFrom(
+                          foregroundColor: context.colors.onOverlay,
+                        ),
                         icon: Icon(Symbols.undo_rounded, size: 18.spMin),
                         label: Text(
                           context.t.backToPage(n: jump.from),
-                          style: context.textTheme.labelSmall,
+                          style: context.textTheme.labelSmall
+                              ?.copyWith(color: context.colors.onOverlay),
                         ),
                       )
                     else
