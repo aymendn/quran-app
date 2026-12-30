@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
 import 'package:quran_app/features/home/presentation/jump_controller.dart';
 import 'package:quran_app/features/tafsir/presentation/tafsir_bottom_sheet.dart';
+import 'package:quran_app/features/tafsir/presentation/tafsir_controller.dart';
 import 'package:quran_app/layout/window_layout.dart';
 import 'package:quran_app/providers/shared_preferences_provider.dart';
 import 'package:quran_app/router/routes.dart';
@@ -74,6 +75,17 @@ void toggleHomePanel(BuildContext context, WidgetRef ref, HomePanel panel) {
   } else {
     controller.open(panel, isDocked: layout.canDock);
   }
+}
+
+/// Shows the tafsir of the verse at [index], even if it is open already.
+void openTafsirAt(BuildContext context, WidgetRef ref, int index) {
+  final isOpen = ref.read(homePanelProvider).panel == HomePanel.tafsir;
+  if (isOpen && !WindowLayout.of(context).isCompact) {
+    ref.read(tafsirControllerProvider.notifier).goToVerse(index);
+    return;
+  }
+  ref.read(tafsirStartProvider).index = index;
+  toggleHomePanel(context, ref, HomePanel.tafsir);
 }
 
 void openSearch(BuildContext context, WidgetRef ref) {

@@ -15,6 +15,20 @@ final tafsirControllerProvider =
   TafsirController.new,
 );
 
+/// Where the tafsir opens next, in place of the first verse of the page.
+final tafsirStartProvider = Provider((ref) => TafsirStart());
+
+class TafsirStart {
+  int? index;
+
+  /// Only counts once.
+  int? take() {
+    final taken = index;
+    index = null;
+    return taken;
+  }
+}
+
 class TafsirController extends Notifier<TafsirState> {
   late PageController pageController;
 
@@ -29,7 +43,8 @@ class TafsirController extends Notifier<TafsirState> {
   TafsirState build() {
     // Not watched: going to another page must not lose the verse being read
     final currentPage = ref.read(currentPageProvider);
-    final startingIndex = QuranUtils.firstVerseInPage(currentPage);
+    final startingIndex = ref.read(tafsirStartProvider).take() ??
+        QuranUtils.firstVerseInPage(currentPage);
     pageController = PageController(initialPage: startingIndex);
     ref.onDispose(pageController.dispose);
     _loadAround(startingIndex);

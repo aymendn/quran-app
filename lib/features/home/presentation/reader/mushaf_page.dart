@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:quran_app/common_widgets/page_color_filter.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
+import 'package:quran_app/features/home/presentation/reader/page_menu.dart';
 import 'package:quran_app/features/home/presentation/widgets/bookmark_ribbon.dart';
 import 'package:quran_app/features/library/content_item.dart';
 import 'package:quran_app/features/memorize/presentation/memorize_cover.dart';
@@ -49,34 +50,37 @@ class MushafPage extends StatelessWidget {
     final pixelRatio = MediaQuery.devicePixelRatioOf(context);
 
     return LayoutBuilder(
-      builder: (context, constraints) => Stack(
-        fit: StackFit.expand,
-        children: [
-          ColoredBox(color: context.colors.quranPageBackground),
-          PageColorFilter(
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Image.file(
-                  File(
-                    IO.joinPaths(IO.supportFolderPath, riwayah.pagePath(page)),
+      builder: (context, constraints) => PageMenu(
+        page: page,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            ColoredBox(color: context.colors.quranPageBackground),
+            PageColorFilter(
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.file(
+                    File(
+                      IO.joinPaths(IO.supportFolderPath, riwayah.pagePath(page)),
+                    ),
+                    fit: BoxFit.fill,
+                    filterQuality: FilterQuality.medium,
+                    gaplessPlayback: true,
+                    cacheWidth: _decodedWidth(constraints.maxWidth * pixelRatio),
                   ),
-                  fit: BoxFit.fill,
-                  filterQuality: FilterQuality.medium,
-                  gaplessPlayback: true,
-                  cacheWidth: _decodedWidth(constraints.maxWidth * pixelRatio),
-                ),
-                MemorizeCover(page: page),
-              ],
+                  MemorizeCover(page: page),
+                ],
+              ),
             ),
-          ),
-          Positioned(
-            top: 0,
-            left: isRibbonOnRight ? null : 16,
-            right: isRibbonOnRight ? 16 : null,
-            child: BookmarkRibbon(page: page),
-          ),
-        ],
+            Positioned(
+              top: 0,
+              left: isRibbonOnRight ? null : 16,
+              right: isRibbonOnRight ? 16 : null,
+              child: BookmarkRibbon(page: page),
+            ),
+          ],
+        ),
       ),
     );
   }

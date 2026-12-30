@@ -20,14 +20,24 @@ final quranFontProvider = Provider<String>(
 );
 
 /// The index of the riwayah being read.
-final quranIndexProvider = FutureProvider<QuranIndex>((ref) async {
-  final numbering = ref.watch(_numberingProvider);
+final quranIndexProvider = FutureProvider<QuranIndex>(
+  (ref) => _load(ref.watch(_numberingProvider)),
+);
+
+/// The index of Hafs, whose numbers the tafsirs use.
+final hafsIndexProvider = FutureProvider<QuranIndex>(
+  (ref) => ref.watch(_numberingProvider) == 'hafs'
+      ? ref.watch(quranIndexProvider.future)
+      : _load('hafs'),
+);
+
+Future<QuranIndex> _load(String numbering) async {
   final source = await rootBundle.loadString(
     'assets/quran/$numbering.txt',
     cache: false,
   );
   return compute(QuranIndex.parse, source);
-});
+}
 
 final quranSearchProvider = FutureProvider<QuranSearch>((ref) async {
   return QuranSearch(await ref.watch(quranIndexProvider.future));
