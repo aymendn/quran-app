@@ -5,6 +5,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
 import 'package:quran_app/features/home/presentation/bookmark_controller.dart';
 import 'package:quran_app/features/home/presentation/home_panel.dart';
+import 'package:quran_app/features/home/presentation/widgets/page_slider.dart';
 import 'package:quran_app/features/home/presentation/widgets/reading_bar.dart';
 import 'package:quran_app/features/home/presentation/widgets/saved_place.dart';
 import 'package:quran_app/i18n/strings.g.dart';
@@ -26,7 +27,14 @@ class BottomMenuBar extends ConsumerWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            BarEntrance(motion: motion, order: 0, child: const SavedPlace()),
+            BarEntrance(
+              motion: motion,
+              order: 0,
+              // A phone on its side has no height to spare
+              child: isSlim
+                  ? const SavedPlace()
+                  : const PageSlider(above: SavedPlace()),
+            ),
             Row(
               children: [
                 for (final (order, button) in [
