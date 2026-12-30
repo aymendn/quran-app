@@ -3,13 +3,14 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
-import 'package:quran_app/features/home/data/quran_data.dart';
-import 'package:quran_app/features/home/presentation/home_controller.dart';
+import 'package:quran_app/features/home/presentation/home_panel.dart';
 import 'package:quran_app/features/home/presentation/page_info_provider.dart';
+import 'package:quran_app/features/home/presentation/reader/reader_mode.dart';
+import 'package:quran_app/features/home/presentation/widgets/page_facts.dart';
 import 'package:quran_app/features/home/presentation/widgets/reading_bar.dart';
 import 'package:quran_app/features/home/presentation/widgets/switch_theme_mode_button.dart';
-import 'package:quran_app/features/index/presentation/quarter_mark.dart';
 import 'package:quran_app/i18n/strings.g.dart';
+import 'package:quran_app/layout/window_layout.dart';
 import 'package:quran_app/router/routes.dart';
 
 /// Where the reader is, and the small actions.
@@ -19,7 +20,8 @@ class TopMenuBar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final info = ref.watch(pageInfoProvider);
-    final page = ref.watch(currentPageProvider);
+    final position = PageFacts(color: context.colors.onOverlay);
+    final isSlim = WindowLayout.of(context).isShort;
 
     return ReadingBar.top(
       builder: (context, motion) => Padding(
@@ -37,6 +39,19 @@ class TopMenuBar extends ConsumerWidget {
                     child: _SurahNames(info),
                   ),
                 ),
+                if (isSlim)
+                  Expanded(
+                    flex: 2,
+                    child: BarEntrance(
+                      motion: motion,
+                      order: 1,
+                      from: -10,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        child: position,
+                      ),
+                    ),
+                  ),
                 BarEntrance(
                   motion: motion,
                   order: 1,
@@ -45,15 +60,16 @@ class TopMenuBar extends ConsumerWidget {
                 ),
               ],
             ),
-            BarEntrance(
-              motion: motion,
-              order: 2,
-              from: -10,
-              child: Padding(
-                padding: const EdgeInsetsDirectional.only(top: 2, end: 11),
-                child: _Position(page: page, info: info),
+            if (!isSlim)
+              BarEntrance(
+                motion: motion,
+                order: 2,
+                from: -10,
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.only(top: 2, end: 11),
+                  child: position,
+                ),
               ),
-            ),
           ],
         ),
       ),
@@ -71,10 +87,7 @@ class _SurahNames extends StatelessWidget {
     final info = this.info;
     if (info == null) return const SizedBox.shrink();
 
-    String name(int surah) => QuranData.chapters[surah - 1].name(context);
-    final first = name(info.first.surah);
-
-    final text = info.hasManySurahs ? '$first – ${name(info.last.surah)}' : first;
+    final text = info.surahNames(context);
 
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 220),
@@ -98,11 +111,17 @@ class _SurahNames extends StatelessWidget {
   }
 }
 
-class _Actions extends StatelessWidget {
+class _Actions extends ConsumerWidget {
   const _Actions();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final mode = ref.watch(readerModeProvider);
+    final isLarge = mode == ReaderMode.scroll;
+    // A phone on its side has no other choice
+    final canChoose = mode == ReaderMode.spread ||
+        isLarge && !WindowLayout.of(context).isShort;
+
     return IconButtonTheme(
       data: IconButtonThemeData(
         style: IconButton.styleFrom(
@@ -116,10 +135,20 @@ class _Actions extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
+          if (canChoose)
+            IconButton(
+              icon: Icon(
+                isLarge
+                    ? Symbols.auto_stories_rounded
+                    : Symbols.zoom_in_rounded,
+              ),
+              tooltip: isLarge ? context.t.fitPages : context.t.fitWidth,
+              onPressed: ref.read(pageFitProvider.notifier).toggle,
+            ),
           IconButton(
             icon: const Icon(Symbols.search_rounded),
             tooltip: context.t.search,
-            onPressed: () => context.goNamed(Routes.search.name),
+            onPressed: () => openSearch(context, ref),
           ),
           const SwitchThemeModeButton(),
           IconButton(
@@ -129,91 +158,6 @@ class _Actions extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-/// The ayahs, page, juz and hizb in one line.
-class _Position extends StatelessWidget {
-  const _Position({required this.page, required this.info});
-
-  final int page;
-  final PageInfo? info;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.t;
-    final info = this.info;
-
-    return FittedBox(
-      fit: BoxFit.scaleDown,
-      alignment: AlignmentDirectional.centerStart,
-      child: Row(
-        spacing: 16,
-        children: [
-          if (info != null)
-            _Fact(
-              t.verses,
-              // With the surah, `112:1`, if there are several
-              t.fromTo(
-                from: info.hasManySurahs
-                    ? '${info.first.surah}:${info.first.ayah}'
-                    : info.first.ayah,
-                to: info.hasManySurahs
-                    ? '${info.last.surah}:${info.last.ayah}'
-                    : info.last.ayah,
-              ),
-            ),
-          _Fact(t.page, '$page'),
-          if (info != null) ...[
-            _Fact(t.juz, '${info.juz}'),
-            _Fact(
-              t.hizb,
-              '${info.hizb}',
-              trailing: QuarterPie(
-                part: info.part,
-                size: 11,
-                fill: context.colors.onOverlay,
-                outline: context.colors.onOverlay.withValues(alpha: .6),
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _Fact extends StatelessWidget {
-  const _Fact(this.label, this.value, {this.trailing});
-
-  final String label;
-  final String value;
-  final Widget? trailing;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = context.colors.onOverlay;
-    return Row(
-      children: [
-        Text.rich(
-          TextSpan(
-            text: '$label ',
-            style: TextStyle(color: color.withValues(alpha: .6)),
-            children: [
-              TextSpan(
-                text: value,
-                style: TextStyle(color: color, fontWeight: FontWeight.w500),
-              ),
-            ],
-          ),
-          style: const TextStyle(fontSize: 13, height: 1.5),
-        ),
-        if (trailing case final trailing?) ...[
-          const SizedBox(width: 6),
-          trailing,
-        ],
-      ],
     );
   }
 }

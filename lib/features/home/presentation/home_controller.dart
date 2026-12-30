@@ -1,4 +1,3 @@
-import 'package:carousel_slider_plus/carousel_controller.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_app/providers/shared_preferences_provider.dart';
@@ -11,8 +10,6 @@ final currentPageProvider = Provider<int>((ref) {
 });
 
 class HomeController extends Notifier<HomeState> {
-  final carouselController = CarouselSliderController();
-
   @override
   HomeState build() => HomeState(currentPage: prefs.getPageNumber());
 
@@ -22,8 +19,11 @@ class HomeController extends Notifier<HomeState> {
     state = state.toggleMenu();
   }
 
+  void closeMenu() {
+    if (state.isShowMenu) toggleMenu();
+  }
+
   void goToPage(int page) {
-    carouselController.jumpToPage(page - 1);
     state = state.setCurrentPageWithJump(page);
     updatePageInPrefs();
   }

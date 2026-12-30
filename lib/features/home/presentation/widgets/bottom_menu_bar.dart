@@ -1,18 +1,14 @@
-import 'package:bottom_sheet/bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
 import 'package:quran_app/features/home/presentation/bookmark_controller.dart';
-import 'package:quran_app/features/home/presentation/home_controller.dart';
-import 'package:quran_app/features/home/presentation/jump_controller.dart';
+import 'package:quran_app/features/home/presentation/home_panel.dart';
 import 'package:quran_app/features/home/presentation/widgets/reading_bar.dart';
 import 'package:quran_app/features/home/presentation/widgets/saved_place.dart';
-import 'package:quran_app/features/tafsir/presentation/tafsir_bottom_sheet.dart';
 import 'package:quran_app/i18n/strings.g.dart';
-import 'package:quran_app/router/routes.dart';
+import 'package:quran_app/layout/window_layout.dart';
 
 /// The main actions while reading.
 class BottomMenuBar extends ConsumerWidget {
@@ -20,34 +16,9 @@ class BottomMenuBar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isBookmarked =
-        ref.watch(bookmarkControllerProvider) == ref.watch(currentPageProvider);
+    final isBookmarked = ref.watch(isBookmarkVisibleProvider);
 
-    Future<void> openTafsir() async {
-      await showFlexibleBottomSheet(
-        minHeight: 0.2,
-        initHeight: 0.8,
-        maxHeight: 1,
-        context: context,
-        barrierColor: Colors.black.withValues(alpha: 0.4),
-        bottomSheetBorderRadius: const BorderRadius.vertical(
-          top: Radius.circular(8),
-        ),
-        bottomSheetColor: context.theme.scaffoldBackgroundColor,
-        builder: (context, scrollController, bottomSheetOffset) {
-          return TafsirBottomSheet(
-            scrollController: scrollController,
-            bottomSheetOffset: bottomSheetOffset,
-          );
-        },
-        anchors: [0, 0.8, 1],
-        isSafeArea: true,
-      );
-      // The sheet covered the notice
-      if (context.mounted) {
-        ref.read(jumpControllerProvider.notifier).startTimer();
-      }
-    }
+    final isSlim = WindowLayout.of(context).isShort;
 
     return ReadingBar.bottom(
       builder: (context, motion) => Padding(
@@ -62,17 +33,22 @@ class BottomMenuBar extends ConsumerWidget {
                   _BarButton(
                     icon: Symbols.format_list_bulleted_rounded,
                     label: context.t.index,
-                    onTap: () => context.goNamed(Routes.index_.name),
+                    isSlim: isSlim,
+                    onTap: () =>
+                        toggleHomePanel(context, ref, HomePanel.contents),
                   ),
                   _BarButton(
                     icon: Symbols.menu_book_rounded,
                     label: context.t.tafsir,
-                    onTap: openTafsir,
+                    isSlim: isSlim,
+                    onTap: () =>
+                        toggleHomePanel(context, ref, HomePanel.tafsir),
                   ),
                   _BarButton(
                     icon: Symbols.bookmark_rounded,
                     label: isBookmarked ? context.t.saved : context.t.bookmark,
                     isOn: isBookmarked,
+                    isSlim: isSlim,
                     onTap: () {
                       HapticFeedback.lightImpact();
                       ref.read(bookmarkControllerProvider.notifier).toggle();
@@ -102,6 +78,7 @@ class _BarButton extends StatelessWidget {
     required this.label,
     required this.onTap,
     this.isOn,
+    this.isSlim = false,
   });
 
   final IconData icon;
@@ -110,6 +87,9 @@ class _BarButton extends StatelessWidget {
 
   /// For a button that switches something on and off.
   final bool? isOn;
+
+  /// Puts the name beside the icon, for windows with little height.
+  final bool isSlim;
 
   @override
   Widget build(BuildContext context) {
@@ -126,7 +106,9 @@ class _BarButton extends StatelessWidget {
         highlightColor: color.withValues(alpha: .08),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
-          child: Column(
+          child: Flex(
+            direction: isSlim ? Axis.horizontal : Axis.vertical,
+            mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
             children: [
               TweenAnimationBuilder<double>(
@@ -141,8 +123,10 @@ class _BarButton extends StatelessWidget {
                   child: Icon(icon, fill: fill, size: 24, color: color),
                 ),
               ),
-              const SizedBox(height: 7),
-              Text(
+              const SizedBox.square(dimension: 7),
+              Flexible(
+                flex: isSlim ? 1 : 0,
+                child: Text(
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -152,6 +136,7 @@ class _BarButton extends StatelessWidget {
                   fontWeight: FontWeight.w400,
                   height: 1.4,
                 ),
+              ),
               ),
             ],
           ),

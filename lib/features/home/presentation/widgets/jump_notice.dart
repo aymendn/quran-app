@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
 import 'package:quran_app/features/home/presentation/home_controller.dart';
 import 'package:quran_app/features/home/presentation/jump_controller.dart';
+import 'package:quran_app/features/home/presentation/reader/reader_mode.dart';
 import 'package:quran_app/features/home/presentation/widgets/animated_show_hide.dart';
 import 'package:quran_app/i18n/strings.g.dart';
 
@@ -45,14 +45,14 @@ class JumpNotice extends ConsumerWidget {
                         ),
                       ),
                     ),
-                    if (jump.from != jump.page)
+                    if (!ref.watch(visiblePagesProvider).contains(jump.from))
                       TextButton.icon(
                         onPressed:
                             ref.read(jumpControllerProvider.notifier).goBack,
                         style: TextButton.styleFrom(
                           foregroundColor: context.colors.onOverlay,
                         ),
-                        icon: Icon(Symbols.undo_rounded, size: 18.spMin),
+                        icon: Icon(Symbols.undo_rounded, size: 18),
                         label: Text(
                           context.t.backToPage(n: jump.from),
                           style: context.textTheme.labelSmall

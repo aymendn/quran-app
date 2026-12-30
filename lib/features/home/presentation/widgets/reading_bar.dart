@@ -3,6 +3,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
 import 'package:quran_app/features/home/presentation/home_controller.dart';
+import 'package:quran_app/layout/window_layout.dart';
 
 /// A dark edge of the screen that fades into the page, with controls on it. It
 /// comes and goes with a tap on the page.
@@ -18,7 +19,8 @@ class ReadingBar extends HookConsumerWidget {
   final Widget Function(BuildContext context, BarMotion motion) builder;
 
   /// How far it fades over the page, beyond the controls.
-  static const _fade = 76.0;
+  static const _tallFade = 76.0;
+  static const _shortFade = 44.0;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -56,24 +58,26 @@ class ReadingBar extends HookConsumerWidget {
       enter.forward();
     });
 
+    final isShort = WindowLayout.of(context).isShort;
+    final fade = isShort ? _shortFade : _tallFade;
     final color = context.colors.onOverlay;
     // Phones have the status bar or home indicator as room, windows have none
     final inset = MediaQuery.viewPaddingOf(context);
     final room = _isTop
-        ? (inset.top > 0 ? 4.0 : 16.0)
-        : (inset.bottom > 0 ? 2.0 : 12.0);
+        ? (inset.top > 0 || isShort ? 4.0 : 16.0)
+        : (inset.bottom > 0 || isShort ? 2.0 : 12.0);
 
     final bar = CustomPaint(
       painter: _EdgePainter(
         context.colors.overlay,
         isTop: _isTop,
-        fade: _fade,
+        fade: fade,
         motion: motion,
       ),
       child: Padding(
         padding: EdgeInsets.only(
-          top: _isTop ? 0 : _fade,
-          bottom: _isTop ? _fade : 0,
+          top: _isTop ? 0 : fade,
+          bottom: _isTop ? fade : 0,
         ),
         child: GestureDetector(
           // Missing a button must not close the bars
@@ -85,7 +89,7 @@ class ReadingBar extends HookConsumerWidget {
             child: Center(
               heightFactor: 1,
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 640),
+                constraints: BoxConstraints(maxWidth: isShort ? 760 : 640),
                 child: Padding(
                   padding: EdgeInsets.only(
                     top: _isTop ? room : 0,
