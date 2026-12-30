@@ -8,6 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:go_router/go_router.dart';
 import 'package:quran_app/app.dart';
+import 'package:quran_app/features/downloads/download_manager.dart';
 import 'package:quran_app/i18n/strings.g.dart';
 import 'package:quran_app/providers/shared_preferences_provider.dart';
 import 'package:quran_app/utils/io.dart';
@@ -21,10 +22,6 @@ Future<void> main() async {
   // * Initialize shared preferences
   await SharedPreferencesService.init();
 
-
-  // // * Initialize db
-  // await QuranDBService.init();
-
   // * Make GoRouter's push and pop methods work on web urls
   GoRouter.optionURLReflectsImperativeAPIs = true;
 
@@ -35,10 +32,17 @@ Future<void> main() async {
   // * https://docs.flutter.dev/testing/errors
   registerErrorHandlers();
 
+  final container = ProviderContainer(
+    // Errors are shown with a manual retry button, so don't retry silently
+    retry: (_, _) => null,
+  );
+
+  // * Restore unfinished downloads
+  await container.read(downloadsProvider.notifier).init();
+
   runApp(
-    ProviderScope(
-      // Errors are shown with a manual retry button, so don't retry silently
-      retry: (_, _) => null,
+    UncontrolledProviderScope(
+      container: container,
       child: TranslationProvider(
         child: ScreenUtilInit(
           designSize: const Size(360, 800),

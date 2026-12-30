@@ -22,9 +22,6 @@ dependencies:
   dio_smart_retry: ^7.0.1
   pretty_dio_logger: ^1.4.0
 
-  # download assets
-  download_assets: ^4.1.0
-
   # riverpod & hooks (state management)
   flutter_hooks: ^0.21.2
   flutter_riverpod: ^3.5.0
@@ -72,11 +69,12 @@ dependencies:
   sqflite: ^2.3.3+2
   riverpod: ^3.5.0
   skeletonizer: ^3.0.0
-  flutter_archive: ^6.0.3
-  keep_screen_on: ^7.0.0
   dotted_border: ^3.1.0
-  background_downloader: ^9.2.0
+  # patched, see its README
+  background_downloader:
+    path: packages/background_downloader
   archive: ^4.8.3
+  crypto: ^3.0.8
   # custom_sliding_segmented_control: ^1.8.3
   # timeago: ^3.6.1
   # timeago_flutter: ^3.6.0
@@ -95,6 +93,8 @@ dependencies:
 
 dev_dependencies:
   flutter_test:
+    sdk: flutter
+  integration_test:
     sdk: flutter
   flutter_lints: ^6.0.0
   riverpod_lint: ^3.2.0

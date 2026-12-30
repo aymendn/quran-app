@@ -3,8 +3,11 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:quran_app/features/downloads/download.dart';
+import 'package:quran_app/features/downloads/download_manager.dart';
 import 'package:quran_app/features/home/presentation/home_screen.dart';
 import 'package:quran_app/features/index/presentation/index_screen.dart';
+import 'package:quran_app/features/library/library_providers.dart';
 import 'package:quran_app/features/onboarding/presentation/choose_riwayah/choose_riwayah_screen.dart';
 import 'package:quran_app/features/onboarding/presentation/downlaod/download_screen.dart';
 import 'package:quran_app/features/onboarding/presentation/onboarding/onboarding_screen.dart';
@@ -28,7 +31,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
   final routerNotifier = RouterNotifier(ref);
 
   return GoRouter(
-    initialLocation: '/onboarding',
+    initialLocation: _initialLocation(ref),
     refreshListenable: routerNotifier,
     routes: routerNotifier.routes,
     redirect: routerNotifier.redirect,
@@ -36,6 +39,16 @@ final goRouterProvider = Provider<GoRouter>((ref) {
 });
 
 class RouterNotifier extends ChangeNotifier {
+/// Reads if there is something to read, and otherwise goes back to the riwayah
+/// being downloaded when the app was closed.
+String _initialLocation(Ref ref) {
+  if (ref.read(activeRiwayahProvider) != null) return '/home';
+
+  final id = SharedPreferencesService.getRiwayah();
+  final status = ref.read(downloadProvider(id ?? '')).status;
+  return status == DownloadStatus.none ? '/onboarding' : '/download';
+}
+
   RouterNotifier(this.ref) {
     init();
   }

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:quran_app/assets/assets.gen.dart';
 import 'package:quran_app/common_widgets/custom_scaffold.dart';
@@ -7,17 +9,41 @@ import 'package:quran_app/common_widgets/scrollable_column.dart';
 import 'package:quran_app/common_widgets/svg_icon.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
 import 'package:quran_app/extensions/screen_utils_extensions.dart';
+import 'package:quran_app/features/downloads/download.dart';
+import 'package:quran_app/features/downloads/download_actions.dart';
+import 'package:quran_app/features/downloads/download_manager.dart';
+import 'package:quran_app/features/downloads/download_status_text.dart';
 import 'package:quran_app/features/onboarding/presentation/onboarding_controller.dart';
 import 'package:quran_app/features/onboarding/presentation/widgets/azkar_slider.dart';
 import 'package:quran_app/features/onboarding/presentation/widgets/download_progress_bar.dart';
 import 'package:quran_app/i18n/strings.g.dart';
+import 'package:quran_app/router/routes.dart';
 
 class DownloadScreen extends HookConsumerWidget {
   const DownloadScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final controller = ref.watch(onboardingControllerProvider);
+    final id = ref.watch(onboardingControllerProvider) ?? '';
+    final download = ref.watch(downloadProvider(id));
+
+    // It may finish while the app is closed or in the background, so check now
+    // as well as later.
+    useEffect(() {
+      if (download.status == DownloadStatus.installed) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (context.mounted) context.goNamed(Routes.home.name);
+        });
+      }
+      return null;
+    }, [download.status]);
+
+    // Canceled from the notification
+    ref.listen(downloadProvider(id), (previous, next) {
+      if (next.status == DownloadStatus.none) {
+        context.goNamed(Routes.chooseRiwayah.name);
+      }
+    });
 
     return CustomScaffold(
       appBar: AppBar(toolbarHeight: 0),
@@ -33,24 +59,29 @@ class DownloadScreen extends HookConsumerWidget {
           ),
           24.gapH,
           const AzkarSlider(),
-          // CustomButton(onPressed: notifier.download, text: 'Download'),
           const Spacer(),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(controller.downlaodProgressPercentage,
-                  style: context.textTheme.labelSmall),
-              // Text(controller.downloadStatus.toString(),
-              //     style: context.textTheme.labelSmall),
+              Expanded(
+                child: Text(
+                  download.displayText(context),
+                  style: context.textTheme.labelSmall?.copyWith(
+                    color: download.status == DownloadStatus.failed
+                        ? context.colors.error
+                        : null,
+                  ),
+                ),
+              ),
+              DownloadActions(id),
             ],
           ),
           4.gapH,
-          DownloadProgressBar(progress: controller.downloadProgressIntOrNull),
+          DownloadProgressBar(progress: download.barValue),
           24.gapH,
           SvgIcon(
-            Assets.icons.quranText.path,
+            Assets.icons.logo.path,
             size: 70.r,
-            color: context.colorScheme.onSurface.withValues(alpha: 0.8),
+            color: context.colors.logo,
           ),
         ],
       ),

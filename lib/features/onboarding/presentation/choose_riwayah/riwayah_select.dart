@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
 import 'package:quran_app/extensions/screen_utils_extensions.dart';
-import 'package:quran_app/features/onboarding/domain/riwayah_model.dart';
+import 'package:quran_app/features/library/content_item.dart';
 
 class RiwayahSelect extends StatelessWidget {
-  final RiwayahModel riwayah;
+  final ContentItem riwayah;
   final bool isSelected;
   final VoidCallback onSelected;
 
@@ -22,16 +22,16 @@ class RiwayahSelect extends StatelessWidget {
         borderRadius: BorderRadius.circular(8.0),
         side: BorderSide(
           color: isSelected
-              ? context.colors.primary.withValues(alpha: .4)
+              ? context.colors.strokeDarker
               : context.colors.stroke,
         ),
       ),
       selected: isSelected,
-      selectedTileColor: context.colors.primary.withValues(alpha: 0.1),
-      selectedColor: context.colors.primary,
+      selectedTileColor: context.colors.surfaceContainer,
+      selectedColor: context.colors.textPrimary,
       leading: Icon(
         isSelected ? Icons.check_circle_rounded : Icons.circle_outlined,
-        color: isSelected ? context.colors.primary : Colors.grey,
+        color: isSelected ? context.colors.accent : context.colors.label,
         size: 24.rm,
       ),
       onTap: onSelected,
@@ -45,7 +45,7 @@ class RiwayahSelect extends StatelessWidget {
             size: 18.rm,
           ),
           6.gapH,
-          Text('${riwayah.size} MB'),
+          Text(riwayah.sizeText),
         ],
       ),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16.0),

@@ -53,6 +53,14 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override String get confirmDeleteMessage => 'Are you sure you want to delete this item?';
 	@override String get downloading => 'Downloading';
 	@override String get downloadingErrorMessage => 'An error occurred while downloading';
+	@override String get pause => 'Pause';
+	@override String get resume => 'Resume';
+	@override String get downloadQueued => 'Waiting';
+	@override String get downloadRetrying => 'Connection lost, retrying';
+	@override String get downloadPaused => 'Paused';
+	@override String get downloadInstalling => 'Preparing';
+	@override String get downloadFinished => 'Download finished';
+	@override late final _Translations$downloadErrors$en downloadErrors = _Translations$downloadErrors$en._(_root);
 	@override String get index => 'Index';
 	@override String get bookmark => 'Bookmark';
 	@override String get saveBookmark => 'Save Here';
@@ -115,6 +123,32 @@ class _Translations$exceptions$en extends Translations$exceptions$ar {
 
 // Path: exceptions.network
 class _Translations$exceptions$network$en extends Translations$exceptions$network$ar {
+// Path: downloadErrors
+class _Translations$downloadErrors$en extends Translations$downloadErrors$ar {
+	_Translations$downloadErrors$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get network => 'The internet connection was lost';
+	@override String get server => 'The file is not available right now';
+	@override String get storage => 'Not enough space on the device';
+	@override String get corrupted => 'The downloaded file is damaged';
+}
+
+// Path: quarterOfHizb
+class _Translations$quarterOfHizb$en extends Translations$quarterOfHizb$ar {
+	_Translations$quarterOfHizb$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String first({required Object n}) => 'Hizb ${n}';
+	@override String second({required Object n}) => '¼ of hizb ${n}';
+	@override String third({required Object n}) => '½ of hizb ${n}';
+	@override String fourth({required Object n}) => '¾ of hizb ${n}';
+}
+
 	_Translations$exceptions$network$en._(TranslationsEn root) : this._root = root, super.internal(root);
 
 	final TranslationsEn _root; // ignore: unused_field
@@ -206,6 +240,17 @@ extension on TranslationsEn {
 			'chooseLanguage' => 'Choose Language',
 			'arabic' => 'Arabic',
 			'arabicOtherLanguage' => 'العربية',
+			'pause' => 'Pause',
+			'resume' => 'Resume',
+			'downloadQueued' => 'Waiting',
+			'downloadRetrying' => 'Connection lost, retrying',
+			'downloadPaused' => 'Paused',
+			'downloadInstalling' => 'Preparing',
+			'downloadFinished' => 'Download finished',
+			'downloadErrors.network' => 'The internet connection was lost',
+			'downloadErrors.server' => 'The file is not available right now',
+			'downloadErrors.storage' => 'Not enough space on the device',
+			'downloadErrors.corrupted' => 'The downloaded file is damaged',
 			'english' => 'English',
 			'englishOtherLanguage' => 'الإنجليزية',
 			'downloadRequired' => 'Download Required',

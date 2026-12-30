@@ -1,53 +1,29 @@
 import 'dart:io';
 
-import 'package:equatable/equatable.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart';
-import 'package:quran_app/debug/logger.dart';
 import 'package:quran_app/utils/io.dart';
 import 'package:sqflite/sqflite.dart';
 
-class DatabaseModel extends Equatable {
-  final String fileName;
-  final Database database;
-
-  const DatabaseModel(this.fileName, this.database);
-
-  String get fullPath => getFullPath(fileName);
-
-  static String getFullPath(String fileName) {
-    return IO.joinPaths(
-      IO.supportFolderPath, // this is the path to the app's support folder
-      'tafsir', // the folder where the db is stored
-      '$fileName.db', // the name of the file + db
-    );
-  }
-
-  static Future<DatabaseModel> fromFileName(String fileName) async {
-    final fullPath = getFullPath(fileName);
-    logger.fine('Opening database: $fullPath');
-    final db = await openDatabase(fullPath, readOnly: true);
-    return DatabaseModel(fileName, db);
-  }
-
-  @override
-  List<Object?> get props => [fileName];
-}
-
 abstract class QuranDBService {
-  static List<DatabaseModel> databases = [];
+  static final _databases = <String, Future<Database>>{};
   static Database? _quranDB;
 
-  static Future<Database> getDatabase(String fileName) async {
-    for (final db in databases) {
-      if (db.fileName == fileName) {
-        return db.database;
-      }
+  /// Opens the database at [path], or returns it if it is already open.
+  static Future<Database> getDatabase(String path) async {
+    final database = _databases[path] ??= openDatabase(path, readOnly: true);
+    try {
+      return await database;
+    } catch (_) {
+      _databases.remove(path);
+      rethrow;
     }
+  }
 
-    final db = await DatabaseModel.fromFileName(fileName);
-    databases.add(db);
-    return db.database;
+  /// Must be called before the file at [path] is replaced or deleted.
+  static Future<void> close(String path) async {
+    final database = _databases.remove(path);
+    if (database != null) await (await database).close();
   }
 
   static final String quranDBAssetPath = join('assets', 'db', 'quran.db');

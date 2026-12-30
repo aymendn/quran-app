@@ -2,15 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_app/common_widgets/async_value_builder.dart';
 import 'package:quran_app/features/home/data/quran_repository.dart';
-import 'package:quran_app/features/onboarding/domain/tafsir_model.dart';
+import 'package:quran_app/features/home/data/quran_local_data_source.dart';
+import 'package:quran_app/features/library/content_item.dart';
+import 'package:quran_app/features/library/library_providers.dart';
 import 'package:quran_app/features/tafsir/presentation/single_tafsir_section.dart';
 import 'package:quran_app/features/tafsir/presentation/tafsir_empty_section.dart';
 
 final tafsirFutureProvider = FutureProvider.autoDispose
-    .family<List<TafsirModel>, int>((ref, index) async {
-  final tafsir =
-      await ref.watch(quranRepositoryProvider).getTafirFromIndex(index);
-  return tafsir;
+    .family<List<TafsirText>, int>((ref, index) {
+  final tafsirs = ref.watch(installedProvider(ContentType.tafsir));
+  return ref.watch(quranRepositoryProvider).getTafirFromIndex(tafsirs, index);
 });
 
 class TafsirSection extends ConsumerWidget {
@@ -34,7 +35,7 @@ class TafsirSection extends ConsumerWidget {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                for (final tafsir in tafsirList) SingleTafsirSection(tafsir),
+                for (final tafsir in tafsirList) SingleTafsirSection(tafsir.tafsir, tafsir.text),
               ],
             );
           },

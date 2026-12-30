@@ -1,9 +1,7 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:quran_app/debug/logger.dart';
-import 'package:quran_app/features/onboarding/domain/tafsir_model.dart';
+import 'package:quran_app/features/downloads/download.dart';
+import 'package:quran_app/features/library/legacy_content.dart';
 import 'package:quran_app/i18n/strings.g.dart';
 import 'package:quran_app/utils/helper_functions.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -14,6 +12,12 @@ enum PrefsEnum {
   bookmark,
   locale,
   riwayah,
+  installed,
+  resumeOnLaunch,
+  catalog,
+  recentSearches,
+
+  /// Replaced by [installed]
   tafsirList,
 }
 
@@ -30,6 +34,8 @@ class SharedPreferencesService {
     // init locale
     final locale = _prefs.getString(PrefsEnum.locale.name) ?? 'ar';
     LocaleSettings.setLocaleRaw(locale);
+
+    await _migrateDownloads();
   }
 
   // THEME MODE & DARK MODE
@@ -94,36 +100,46 @@ class SharedPreferencesService {
     _prefs.setString(PrefsEnum.riwayah.name, value);
   }
 
-  // TAFSIR
-  static List<TafsirModel> getTafsirList() {
-    final jsonList = _prefs.getStringList(PrefsEnum.tafsirList.name) ?? [];
-    if (jsonList.isEmpty) return [];
-    logger.fine('here');
-    // Convert json to map, then to TafsirModel
-    return jsonList
-        .map(HelperFunctions.jsonDecodeSafe)
-        .where((e) => e.isNotEmpty)
-        .map((e) => TafsirModel.fromJson(e))
-        .toList();
+  // CATALOG
+  static String? getCatalog() => _prefs.getString(PrefsEnum.catalog.name);
+
+  static Future<void> setCatalog(String value) {
+    return _prefs.setString(PrefsEnum.catalog.name, value);
   }
 
-  static void setTafsirList(List<TafsirModel> value) {
-    _prefs.setStringList(
-      PrefsEnum.tafsirList.name,
-      value.map((e) => jsonEncode(e.toJson())).toList(),
+  // INSTALLED CONTENT
+  static List<Download> getInstalled() {
+    final jsonList = _prefs.getStringList(PrefsEnum.installed.name) ?? [];
+    return jsonList.map(Download.decode).toList();
+  }
+
+  static Future<void> setInstalled(List<Download> value) {
+    return _prefs.setStringList(
+      PrefsEnum.installed.name,
+      value.map((e) => e.encode()).toList(),
     );
   }
 
-  static void addTafsir(TafsirModel value) {
-    final tafsirList = getTafsirList();
-    if (tafsirList.any((element) => element.fileName == value.fileName)) return;
-    tafsirList.add(value);
-    setTafsirList(tafsirList);
+  /// Downloads paused because the app was closed.
+  static List<String> getResumeOnLaunch() {
+    return _prefs.getStringList(PrefsEnum.resumeOnLaunch.name) ?? [];
   }
 
-  static void removeTafsir(String value) {
-    final tafsirList = getTafsirList();
-    tafsirList.removeWhere((element) => element.fileName == value);
-    setTafsirList(tafsirList);
+  static Future<void> setResumeOnLaunch(List<String> ids) {
+    return _prefs.setStringList(PrefsEnum.resumeOnLaunch.name, ids);
+  }
+
+  /// Registers what was downloaded before the app kept track of it.
+  static Future<void> _migrateDownloads() async {
+    if (_prefs.containsKey(PrefsEnum.installed.name)) return;
+
+    final tafsirs = _prefs.getStringList(PrefsEnum.tafsirList.name) ?? [];
+    final items = [
+      ?LegacyContent.riwayah(getRiwayah()),
+      for (final tafsir in tafsirs)
+        ?LegacyContent.tafsir(HelperFunctions.jsonDecodeSafe(tafsir)),
+    ];
+    await setInstalled([for (final item in items) item.toDownload()]);
+    await _prefs.remove(PrefsEnum.tafsirList.name);
   }
 }

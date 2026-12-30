@@ -8,7 +8,8 @@ import 'package:quran_app/common_widgets/custom_loading.dart';
 import 'package:quran_app/common_widgets/custom_scaffold.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
 import 'package:quran_app/extensions/screen_utils_extensions.dart';
-import 'package:quran_app/features/onboarding/domain/riwayah_model.dart';
+import 'package:quran_app/features/library/content_item.dart';
+import 'package:quran_app/features/library/library_providers.dart';
 import 'package:quran_app/features/onboarding/presentation/choose_riwayah/riwayah_select.dart';
 import 'package:quran_app/features/onboarding/presentation/onboarding_controller.dart';
 import 'package:quran_app/i18n/strings.g.dart';
@@ -18,8 +19,11 @@ class ChooseRiwayahScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final controller = ref.watch(onboardingControllerProvider);
+    final selectedId = ref.watch(onboardingControllerProvider);
     final notifier = ref.read(onboardingControllerProvider.notifier);
+    final riwayahs = ref.watch(catalogByTypeProvider(ContentType.riwayah));
+    final selected =
+        riwayahs.value?.where((item) => item.id == selectedId).firstOrNull;
 
     return CustomScaffold(
       appBar: CustomAppBar(
@@ -28,8 +32,8 @@ class ChooseRiwayahScreen extends ConsumerWidget {
       body: Column(
         children: [
           Expanded(
-            child: AsyncValueBuilder<List<RiwayahModel>>(
-              value: controller.riwayahListAsync,
+            child: AsyncValueBuilder<List<ContentItem>>(
+              value: riwayahs,
               data: (riwayahList) {
                 return ListView.separated(
                   padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
@@ -39,16 +43,14 @@ class ChooseRiwayahScreen extends ConsumerWidget {
                     final riwayah = riwayahList[index];
                     return RiwayahSelect(
                       riwayah: riwayah,
-                      isSelected:
-                          riwayah.fileName == controller.selectedRiwayahName,
-                      onSelected: () =>
-                          notifier.setSelectedRiwayah(riwayah.fileName),
+                      isSelected: riwayah.id == selectedId,
+                      onSelected: () => notifier.select(riwayah.id),
                     );
                   },
                 );
               },
               loading: () => const Center(child: CustomLoading()),
-              onRefresh: notifier.fetchRiwayahList,
+              onRefresh: () => ref.invalidate(catalogProvider),
             ),
           ),
           Container(
@@ -59,9 +61,9 @@ class ChooseRiwayahScreen extends ConsumerWidget {
             ),
             child: CustomButton(
               text: context.t.download,
-              onPressed: controller.isSelectedRiwayah
-                  ? notifier.startDownloading
-                  : null,
+              onPressed: selected == null
+                  ? null
+                  : () => notifier.download(selected),
               width: double.infinity,
             ),
           ),

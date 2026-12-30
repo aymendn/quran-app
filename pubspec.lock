@@ -84,10 +84,9 @@ packages:
   background_downloader:
     dependency: "direct main"
     description:
-      name: background_downloader
-      sha256: "1e34af925059cc2a3135c57bd1d894f661ccf2084dac10cb353138f8ea09aa10"
-      url: "https://pub.dev"
-    source: hosted
+      path: "packages/background_downloader"
+      relative: true
+    source: path
     version: "9.8.1"
   boolean_selector:
     dependency: transitive
@@ -274,7 +273,7 @@ packages:
     source: hosted
     version: "3.1.2"
   crypto:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: crypto
       sha256: e3626ae6270383c9e3a549f34c9e4cd26c09ae6a9adaab2bf4737a00340efdc4
@@ -361,14 +360,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.1.0"
-  download_assets:
-    dependency: "direct main"
-    description:
-      name: download_assets
-      sha256: ab479ef705819783af9c2a53de9c033ac7f621677f250ad0d63728f260d16585
-      url: "https://pub.dev"
-    source: hosted
-    version: "4.1.0"
   easy_sticky_header:
     dependency: "direct main"
     description:
@@ -438,14 +429,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.5.2"
-  flutter_archive:
-    dependency: "direct main"
-    description:
-      name: flutter_archive
-      sha256: f5d1c876a9fd052a85418aa8c1e37a86ed9401196ebd236dfa14727846210e66
-      url: "https://pub.dev"
-    source: hosted
-    version: "6.3.4"
   flutter_cache_manager:
     dependency: transitive
     description:
@@ -454,6 +437,11 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.6.0"
+  flutter_driver:
+    dependency: transitive
+    description: flutter
+    source: sdk
+    version: "0.0.0"
   flutter_gen_core:
     dependency: transitive
     description:
@@ -557,6 +545,11 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.1.0"
+  fuchsia_remote_debug_protocol:
+    dependency: transitive
+    description: flutter
+    source: sdk
+    version: "0.0.0"
   get:
     dependency: transitive
     description:
@@ -653,14 +646,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.1.3"
-  idb_shim:
-    dependency: transitive
-    description:
-      name: idb_shim
-      sha256: "27e5b4bbe15febb34db867e05a41326bbebc77c0e21e535e7e34144ebb17e6c8"
-      url: "https://pub.dev"
-    source: hosted
-    version: "2.11.8"
   image:
     dependency: transitive
     description:
@@ -677,6 +662,11 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.4.1"
+  integration_test:
+    dependency: "direct dev"
+    description: flutter
+    source: sdk
+    version: "0.0.0"
   internet_connection_checker_plus:
     dependency: "direct main"
     description:
@@ -741,22 +731,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.15.2"
-  keep_screen_on:
-    dependency: "direct main"
-    description:
-      name: keep_screen_on
-      sha256: "15114520f76d28ff3e1379fe0768bd6267db559f606aa43673cbceeaa9a017ef"
-      url: "https://pub.dev"
-    source: hosted
-    version: "7.0.0"
-  keep_screen_on_platform_interface:
-    dependency: transitive
-    description:
-      name: keep_screen_on_platform_interface
-      sha256: "415d2a5fb9406d15bb163f3b269f479f9daed855240d653d68b1b82024016e35"
-      url: "https://pub.dev"
-    source: hosted
-    version: "3.0.1"
   leak_tracker:
     dependency: transitive
     description:
@@ -1013,6 +987,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.0"
+  process:
+    dependency: transitive
+    description:
+      name: process
+      sha256: "4242ba3508d37e01808bdf71ad1d5bb93a8d671bf2e7450e6b1b353fb0808891"
+      url: "https://pub.dev"
+    source: hosted
+    version: "5.0.6"
   pub_semver:
     dependency: transitive
     description:
@@ -1077,14 +1059,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.28.0"
-  sembast:
-    dependency: transitive
-    description:
-      name: sembast
-      sha256: "9fe1093a0116fb7e0d4dfe9c814890ecfe577f582d75830c6a8a2200a407f44c"
-      url: "https://pub.dev"
-    source: hosted
-    version: "3.10.3+1"
   serial_csv:
     dependency: transitive
     description:
@@ -1314,6 +1288,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.1"
+  sync_http:
+    dependency: transitive
+    description:
+      name: sync_http
+      sha256: c98e5af8b82c620279a77463f3559eddd61017cc1c6502b57b62a07fff84b221
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.3.2"
   synchronized:
     dependency: transitive
     description:
@@ -1442,6 +1424,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.0.3"
+  webdriver:
+    dependency: transitive
+    description:
+      name: webdriver
+      sha256: "28b82ec894fed45dd71c23ba62d1af973ed97dd59a4f5790a4d38b0b13e5657e"
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.2.0"
   wolt_modal_sheet:
     dependency: "direct main"
     description:

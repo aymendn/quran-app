@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:dio_smart_retry/dio_smart_retry.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
@@ -18,7 +19,7 @@ final dioProvider = Provider<Dio>((ref) {
   dio.interceptors.add(
     RetryInterceptor(
       dio: dio,
-      logPrint: print, // specify log function (optional)
+      logPrint: debugPrint, // specify log function (optional)
       retries: 3, // retry count (optional)
       retryDelays: const [
         // set delays between retries (optional)
@@ -29,33 +30,9 @@ final dioProvider = Provider<Dio>((ref) {
     ),
   );
 
-  const accessToken = "#";
-  final headers = {
-    'Authorization': 'token $accessToken',
-    'Accept': 'application/vnd.github.v3.raw',
-  };
-
-  dio.interceptors.add(
-    InterceptorsWrapper(
-      onRequest: (options, handler) {
-        options.headers.addAll(headers);
-        return handler.next(options);
-      },
-    ),
-  );
-
-  // // Logger interceptor
-  dio.interceptors.add(
-    PrettyDioLogger(
-      requestHeader: true,
-      requestBody: true, // true
-      responseHeader: false,
-      responseBody: true, // true
-      error: true, // true
-      compact: true,
-      maxWidth: 100,
-    ),
-  );
+  if (kDebugMode) {
+    dio.interceptors.add(PrettyDioLogger(responseBody: false));
+  }
 
   return dio;
 });

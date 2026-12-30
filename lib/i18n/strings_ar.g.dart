@@ -84,6 +84,29 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// ar: 'حدث خطأ أثناء التحميل'
 	String get downloadingErrorMessage => 'حدث خطأ أثناء التحميل';
 
+	/// ar: 'إيقاف مؤقت'
+	String get pause => 'إيقاف مؤقت';
+
+	/// ar: 'استئناف'
+	String get resume => 'استئناف';
+
+	/// ar: 'في الانتظار'
+	String get downloadQueued => 'في الانتظار';
+
+	/// ar: 'انقطع الاتصال، تجري إعادة المحاولة'
+	String get downloadRetrying => 'انقطع الاتصال، تجري إعادة المحاولة';
+
+	/// ar: 'متوقف مؤقتًا'
+	String get downloadPaused => 'متوقف مؤقتًا';
+
+	/// ar: 'جارٍ التجهيز'
+	String get downloadInstalling => 'جارٍ التجهيز';
+
+	/// ar: 'اكتمل التنزيل'
+	String get downloadFinished => 'اكتمل التنزيل';
+
+	late final Translations$downloadErrors$ar downloadErrors = Translations$downloadErrors$ar.internal(_root);
+
 	/// ar: 'الفهرس'
 	String get index => 'الفهرس';
 
@@ -259,6 +282,48 @@ class Translations$exceptions$timeout$ar {
 // Path: exceptions.server
 class Translations$exceptions$server$ar {
 	Translations$exceptions$server$ar.internal(this._root);
+// Path: downloadErrors
+class Translations$downloadErrors$ar {
+	Translations$downloadErrors$ar.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// ar: 'انقطع الاتصال بالإنترنت'
+	String get network => 'انقطع الاتصال بالإنترنت';
+
+	/// ar: 'الملف غير متاح حاليًا'
+	String get server => 'الملف غير متاح حاليًا';
+
+	/// ar: 'لا توجد مساحة كافية على الجهاز'
+	String get storage => 'لا توجد مساحة كافية على الجهاز';
+
+	/// ar: 'الملف المحمّل تالف'
+	String get corrupted => 'الملف المحمّل تالف';
+}
+
+// Path: quarterOfHizb
+class Translations$quarterOfHizb$ar {
+	Translations$quarterOfHizb$ar.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// ar: 'الحزب $n'
+	String first({required Object n}) => 'الحزب ${n}';
+
+	/// ar: 'ربع الحزب $n'
+	String second({required Object n}) => 'ربع الحزب ${n}';
+
+	/// ar: 'نصف الحزب $n'
+	String third({required Object n}) => 'نصف الحزب ${n}';
+
+	/// ar: 'ثلاثة أرباع الحزب $n'
+	String fourth({required Object n}) => 'ثلاثة أرباع الحزب ${n}';
+}
+
 
 	final Translations _root; // ignore: unused_field
 
@@ -370,6 +435,17 @@ extension on Translations {
 			'exceptions.server.title' => 'خطأ في الخادم',
 			'exceptions.server.message' => 'حدث خطأ في الخادم.',
 			'exceptions.unknown.title' => 'خطأ غير معروف',
+			'pause' => 'إيقاف مؤقت',
+			'resume' => 'استئناف',
+			'downloadQueued' => 'في الانتظار',
+			'downloadRetrying' => 'انقطع الاتصال، تجري إعادة المحاولة',
+			'downloadPaused' => 'متوقف مؤقتًا',
+			'downloadInstalling' => 'جارٍ التجهيز',
+			'downloadFinished' => 'اكتمل التنزيل',
+			'downloadErrors.network' => 'انقطع الاتصال بالإنترنت',
+			'downloadErrors.server' => 'الملف غير متاح حاليًا',
+			'downloadErrors.storage' => 'لا توجد مساحة كافية على الجهاز',
+			'downloadErrors.corrupted' => 'الملف المحمّل تالف',
 			'exceptions.unknown.message' => 'حدث خطأ غير معروف.',
 			'exceptions.custom.title' => 'خطأ',
 			'exceptions.custom.message' => 'حدث خطأ.',
