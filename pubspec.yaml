@@ -5,7 +5,7 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.5.1
+  sdk: ^3.13.0
 
 dependencies:
   flutter:
@@ -14,7 +14,7 @@ dependencies:
   # l10n & date format
   flutter_localizations:
     sdk: flutter
-  intl: 0.19.0
+  intl: ^0.20.3
   slang: ^4.6.0
   slang_flutter: ^4.6.0
 
@@ -23,29 +23,29 @@ dependencies:
   pretty_dio_logger: ^1.4.0
 
   # download assets
-  download_assets: ^3.2.0
+  download_assets: ^4.1.0
 
   # riverpod & hooks (state management)
   flutter_hooks: ^0.21.2
-  flutter_riverpod: ^2.3.6
-  hooks_riverpod: ^2.3.6
+  flutter_riverpod: ^3.5.0
+  hooks_riverpod: ^3.5.0
 
   # routing
-  go_router: ^14.8.1
+  go_router: ^18.2.1
 
   # data persistence
   shared_preferences: ^2.2.0
-  cached_network_image: ^3.2.3
+  cached_network_image: ^4.1.2
   get_secure_storage: ^1.0.4
 
   # models & serialization
-  equatable: ^2.0.5
+  equatable: ^3.0.0
 
   # responsive
   flutter_screenutil: ^5.8.4
 
   # animation
-  animations: ^2.0.11
+  animations: ^3.0.0
   flutter_animate: ^4.2.0
 
   # splash screen
@@ -58,7 +58,7 @@ dependencies:
   flutter_svg: ^2.0.7
   json_annotation: ^4.9.0
   collection: ^1.18.0
-  internet_connection_checker_plus: ^2.5.0
+  internet_connection_checker_plus: ^3.1.3
   path: ^1.9.0
   path_provider: ^2.1.4
   carousel_slider_plus: ^7.0.1
@@ -66,17 +66,17 @@ dependencies:
   expandable: ^5.0.1
   modal_bottom_sheet: ^3.0.0
   bottom_sheet: ^4.0.4
-  wolt_modal_sheet: ^0.11.0
-  smooth_sheets: ^0.10.0
+  wolt_modal_sheet: ^0.12.0
+  smooth_sheets: ^1.4.1
   easy_sticky_header: ^1.1.1
   sqflite: ^2.3.3+2
-  riverpod: ^2.5.1
-  skeletonizer: ^1.4.2
+  riverpod: ^3.5.0
+  skeletonizer: ^3.0.0
   flutter_archive: ^6.0.3
-  keep_screen_on: ^4.0.0
-  dotted_border: ^2.1.0
+  keep_screen_on: ^7.0.0
+  dotted_border: ^3.1.0
   background_downloader: ^9.2.0
-  archive: ^3.6.1
+  archive: ^4.8.3
   # custom_sliding_segmented_control: ^1.8.3
   # timeago: ^3.6.1
   # timeago_flutter: ^3.6.0
@@ -96,8 +96,8 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^5.0.0
-  riverpod_lint: ^2.3.0
+  flutter_lints: ^6.0.0
+  riverpod_lint: ^3.2.0
   flutter_launcher_icons: ^0.14.3
   flutter_gen_runner: ^5.3.2
   build_runner: ^2.4.6
