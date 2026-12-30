@@ -6,6 +6,7 @@ import 'package:quran_app/common_widgets/custom_app_bar.dart';
 import 'package:quran_app/common_widgets/custom_loading.dart';
 import 'package:quran_app/common_widgets/custom_scaffold.dart';
 import 'package:quran_app/extensions/screen_utils_extensions.dart';
+import 'package:quran_app/features/onboarding/domain/tafsir_model.dart';
 import 'package:quran_app/features/settings/presentation/manage_tafsir/manage_tafsir_controller.dart';
 import 'package:quran_app/features/settings/presentation/manage_tafsir/tafsir_card.dart';
 import 'package:quran_app/i18n/strings.g.dart';
@@ -25,13 +26,13 @@ class ManageTafsirScreen extends ConsumerWidget {
       body: Column(
         children: [
           Expanded(
-            child: AsyncValueBuilder(
+            child: AsyncValueBuilder<List<TafsirModel>>(
               value: controller.tafsirListAsync,
               data: (tafsirList) {
                 return ListView.separated(
                   padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
                   itemCount: tafsirList.length,
-                  separatorBuilder: (_, __) => 8.gapH,
+                  separatorBuilder: (_, _) => 8.gapH,
                   itemBuilder: (BuildContext context, int index) {
                     final tafsir = controller.tafsirListOrdered[index];
                     return TafsirCard(

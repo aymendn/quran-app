@@ -14,14 +14,14 @@ import 'package:quran_app/router/custom_go_route.dart';
 import 'package:quran_app/router/route_utils.dart';
 import 'package:quran_app/router/routes.dart';
 
-final routeInformationProvider =
-    ChangeNotifierProvider<GoRouteInformationProvider>((ref) {
-  final router = ref.watch(goRouterProvider);
-  return router.routeInformationProvider;
-});
-
 final currentRouteProvider = Provider<String>((ref) {
-  return ref.watch(routeInformationProvider).value.uri.pathSegments.first;
+  final routeInformation = ref.watch(goRouterProvider).routeInformationProvider;
+
+  // recompute whenever the router reports a new location
+  routeInformation.addListener(ref.invalidateSelf);
+  ref.onDispose(() => routeInformation.removeListener(ref.invalidateSelf));
+
+  return routeInformation.value.uri.pathSegments.first;
 });
 
 final goRouterProvider = Provider<GoRouter>((ref) {
@@ -46,7 +46,7 @@ class RouterNotifier extends ChangeNotifier {
   }
 
   void init() {
-    // ref.listen(initialRouteProvider, (_, __) {
+    // ref.listen(initialRouteProvider, (_, _) {
     //   notifyListeners();
     // });
   }

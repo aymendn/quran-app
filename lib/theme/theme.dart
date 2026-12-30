@@ -80,7 +80,7 @@ abstract final class AppTheme {
           systemNavigationBarIconBrightness: Brightness.light,
         ),
       ),
-      dialogTheme: DialogTheme(
+      dialogTheme: DialogThemeData(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         shadowColor: Colors.black45,
         titleTextStyle: TextStyle(
@@ -150,7 +150,7 @@ abstract final class AppTheme {
         contentPadding: EdgeInsets.symmetric(horizontal: 16),
         horizontalTitleGap: 8,
       ),
-      tabBarTheme: TabBarTheme(
+      tabBarTheme: TabBarThemeData(
         labelStyle: TextStyle(
           fontFamily: fontFamily,
           fontSize: 15,

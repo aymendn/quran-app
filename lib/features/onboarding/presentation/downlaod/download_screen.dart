@@ -18,7 +18,6 @@ class DownloadScreen extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = ref.watch(onboardingControllerProvider);
-    final notifier = ref.read(onboardingControllerProvider.notifier);
 
     return CustomScaffold(
       appBar: AppBar(toolbarHeight: 0),
@@ -51,7 +50,7 @@ class DownloadScreen extends HookConsumerWidget {
           SvgIcon(
             Assets.icons.quranText.path,
             size: 70.r,
-            color: context.colorScheme.onSurface.withOpacity(0.8),
+            color: context.colorScheme.onSurface.withValues(alpha: 0.8),
           ),
         ],
       ),

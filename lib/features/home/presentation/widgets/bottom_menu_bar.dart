@@ -26,7 +26,7 @@ class BottomMenuBar extends ConsumerWidget {
         initHeight: 0.8,
         maxHeight: 1,
         context: context,
-        barrierColor: Colors.black.withOpacity(0.4),
+        barrierColor: Colors.black.withValues(alpha: 0.4),
         bottomSheetBorderRadius: const BorderRadius.vertical(
           top: Radius.circular(8),
         ),

@@ -7,14 +7,14 @@ import 'package:quran_app/router/app_router.dart';
 import 'package:quran_app/router/routes.dart';
 
 final downloadControllerProvider =
-    StateNotifierProvider<DownloadController, DownloadState>((ref) {
-  return DownloadController(ref);
-});
+    NotifierProvider<DownloadController, DownloadState>(DownloadController.new);
 
-class DownloadController extends StateNotifier<DownloadState> {
-  final Ref ref;
-  DownloadController(this.ref) : super(const DownloadState()) {
-    download();
+class DownloadController extends Notifier<DownloadState> {
+  @override
+  DownloadState build() {
+    // `state` can only be updated once `build` has returned
+    Future.microtask(download);
+    return const DownloadState();
   }
 
   DownloadRepository get repository => ref.read(downloadRepositoryProvider);

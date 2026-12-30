@@ -3,29 +3,27 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:quran_app/exceptions/app_exception.dart';
 import 'package:quran_app/features/onboarding/data/metadata_repository.dart';
 import 'package:quran_app/features/onboarding/domain/tafsir_model.dart';
-import 'package:quran_app/features/tafsir/presentation/tafsir_section.dart';
 import 'package:quran_app/providers/shared_preferences_provider.dart';
 
 final manageTafsirControllerProvider =
-    StateNotifierProvider<ManageTafsirController, ManageTafsirState>(
-  (ref) => ManageTafsirController(ref),
+    NotifierProvider<ManageTafsirController, ManageTafsirState>(
+  ManageTafsirController.new,
 );
 
-class ManageTafsirController extends StateNotifier<ManageTafsirState> {
-  final Ref ref;
-  ManageTafsirController(this.ref) : super(const ManageTafsirState()) {
-    initializeSelectedTafsir();
-    fetchTafsirList();
+class ManageTafsirController extends Notifier<ManageTafsirState> {
+  @override
+  ManageTafsirState build() {
+    // `state` can only be updated once `build` has returned
+    Future.microtask(fetchTafsirList);
+
+    final selectedTafsirList = SharedPreferencesService.getTafsirList();
+    return ManageTafsirState(
+      selectedTafsirList: selectedTafsirList.map((e) => e.fileName).toList(),
+    );
   }
 
   MetadataRepository get tafsirRepository =>
       ref.read(metadataRepositoryProvider);
-
-  void initializeSelectedTafsir() {
-    final selectedTafsirList = SharedPreferencesService.getTafsirList();
-    state = state
-        .setSelectedTafsir(selectedTafsirList.map((e) => e.fileName).toList());
-  }
 
   Future<void> fetchTafsirList() async {
     try {
@@ -61,7 +59,7 @@ class ManageTafsirState extends Equatable {
 
   List<TafsirModel> get selectedTafsirListModel {
     if (tafsirListAsync.hasError) return [];
-    final tafsirList = tafsirListAsync.valueOrNull ?? [];
+    final tafsirList = tafsirListAsync.value ?? [];
     return tafsirList
         .where((tafsir) => selectedTafsirList.contains(tafsir.fileName))
         .toList();
@@ -69,7 +67,7 @@ class ManageTafsirState extends Equatable {
 
   List<TafsirModel> get tafsirListOrdered {
     if (tafsirListAsync.hasError) return [];
-    final tafsirList = tafsirListAsync.valueOrNull ?? [];
+    final tafsirList = tafsirListAsync.value ?? [];
     return tafsirList
         .where((tafsir) => selectedTafsirList.contains(tafsir.fileName))
         .followedBy(

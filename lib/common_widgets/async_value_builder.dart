@@ -85,13 +85,14 @@ class AsyncValueBuilder<T> extends StatelessWidget {
 
     final errorWidget = error?.call(appException) ??
         DottedBorder(
-          color:
-              (foregroundColor ?? context.colors.textPrimary).withOpacity(.3),
-          strokeWidth: 1,
-          radius: const Radius.circular(8),
-          borderType: BorderType.RRect,
-          padding: EdgeInsets.all(20.rm),
-          dashPattern: [2.r, 2.r],
+          options: RoundedRectDottedBorderOptions(
+            color:
+                (foregroundColor ?? context.colors.textPrimary).withValues(alpha: .3),
+            strokeWidth: 1,
+            radius: const Radius.circular(8),
+            padding: EdgeInsets.all(20.rm),
+            dashPattern: [2.r, 2.r],
+          ),
           child: SizedBox(
             width: double.infinity,
             child: Column(
@@ -103,7 +104,7 @@ class AsyncValueBuilder<T> extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: (foregroundColor ?? context.colors.textPrimary)
-                        .withOpacity(0.9),
+                        .withValues(alpha: 0.9),
                   ),
                 ),
                 10.gapH,
@@ -111,7 +112,7 @@ class AsyncValueBuilder<T> extends StatelessWidget {
                   CustomButton(
                     foregroundColor: context.colors.textPrimary,
                     backgroundColor: Colors.transparent,
-                    strokeColor: context.colors.textPrimary.withOpacity(.3),
+                    strokeColor: context.colors.textPrimary.withValues(alpha: .3),
                     icon: Symbols.refresh,
                     onPressed: onRefresh,
                     text: context.t.retry,

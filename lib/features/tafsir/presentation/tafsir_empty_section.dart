@@ -30,7 +30,7 @@ class TafsirEmptySection extends ConsumerWidget {
         SvgIcon(
           Assets.icons.quranBook.path,
           size: 100.rm,
-          color: context.colors.textSecondary.withOpacity(.5),
+          color: context.colors.textSecondary.withValues(alpha: .5),
         ),
         16.gapH,
         Text(

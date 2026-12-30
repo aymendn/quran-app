@@ -13,14 +13,16 @@ import 'package:quran_app/router/routes.dart';
 import 'package:quran_app/utils/io.dart';
 
 final onboardingControllerProvider =
-    StateNotifierProvider<OnboardingController, OnboardingState>(
-  (ref) => OnboardingController(ref),
+    NotifierProvider<OnboardingController, OnboardingState>(
+  OnboardingController.new,
 );
 
-class OnboardingController extends StateNotifier<OnboardingState> {
-  final Ref ref;
-  OnboardingController(this.ref) : super(const OnboardingState()) {
-    fetchRiwayahList();
+class OnboardingController extends Notifier<OnboardingState> {
+  @override
+  OnboardingState build() {
+    // `state` can only be updated once `build` has returned
+    Future.microtask(fetchRiwayahList);
+    return const OnboardingState();
   }
 
   MetadataRepository get riwayahRepository =>
@@ -134,7 +136,7 @@ class OnboardingState extends Equatable {
 
   List<RiwayahModel> get riwayahList {
     if (riwayahListAsync.hasError) return [];
-    return riwayahListAsync.valueOrNull ?? [];
+    return riwayahListAsync.value ?? [];
   }
 
   bool get isSelectedRiwayah {

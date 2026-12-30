@@ -4,7 +4,6 @@ import 'package:carousel_slider_plus/carousel_slider_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_app/common_widgets/invert_color.dart';
-import 'package:quran_app/enums/riwaya_enum.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
 import 'package:quran_app/features/home/presentation/home_controller.dart';
 import 'package:quran_app/features/home/presentation/widgets/adaptive_aspect_ratio.dart';

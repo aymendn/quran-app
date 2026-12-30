@@ -19,28 +19,28 @@ class ChooseThemeDialog extends HookConsumerWidget {
     return AlertDialog(
       title: Text(context.t.chooseThemeMode),
       contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          RadioListTile<ThemeMode>(
-            title: Text(context.t.dark),
-            value: ThemeMode.dark,
-            groupValue: theme.value,
-            onChanged: (v) => theme.value = v!,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8),
+      content: RadioGroup<ThemeMode>(
+        groupValue: theme.value,
+        onChanged: (value) => theme.value = value!,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            RadioListTile<ThemeMode>(
+              title: Text(context.t.dark),
+              value: ThemeMode.dark,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
             ),
-          ),
-          RadioListTile<ThemeMode>(
-            title: Text(context.t.light),
-            value: ThemeMode.light,
-            groupValue: theme.value,
-            onChanged: (v) => theme.value = v!,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8),
+            RadioListTile<ThemeMode>(
+              title: Text(context.t.light),
+              value: ThemeMode.light,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
       actions: [
         TextButton(

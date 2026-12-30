@@ -23,7 +23,7 @@ class ChapterCard extends ConsumerWidget {
       decoration: BoxDecoration(
         border: Border(
           bottom: BorderSide(
-            color: context.colorScheme.onSurface.withOpacity(.03),
+            color: context.colorScheme.onSurface.withValues(alpha: .03),
           ),
         ),
       ),
@@ -40,7 +40,7 @@ class ChapterCard extends ConsumerWidget {
         trailing: Icon(
           Symbols.arrow_back_ios,
           size: 14.spMin,
-          color: context.colorScheme.onSurface.withOpacity(.4),
+          color: context.colorScheme.onSurface.withValues(alpha: .4),
         ),
       ),
     );

@@ -8,6 +8,7 @@ import 'package:quran_app/common_widgets/custom_loading.dart';
 import 'package:quran_app/common_widgets/custom_scaffold.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
 import 'package:quran_app/extensions/screen_utils_extensions.dart';
+import 'package:quran_app/features/onboarding/domain/riwayah_model.dart';
 import 'package:quran_app/features/onboarding/presentation/choose_riwayah/riwayah_select.dart';
 import 'package:quran_app/features/onboarding/presentation/onboarding_controller.dart';
 import 'package:quran_app/i18n/strings.g.dart';
@@ -27,13 +28,13 @@ class ChooseRiwayahScreen extends ConsumerWidget {
       body: Column(
         children: [
           Expanded(
-            child: AsyncValueBuilder(
+            child: AsyncValueBuilder<List<RiwayahModel>>(
               value: controller.riwayahListAsync,
               data: (riwayahList) {
                 return ListView.separated(
                   padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
                   itemCount: riwayahList.length,
-                  separatorBuilder: (_, __) => 8.gapH,
+                  separatorBuilder: (_, _) => 8.gapH,
                   itemBuilder: (BuildContext context, int index) {
                     final riwayah = riwayahList[index];
                     return RiwayahSelect(

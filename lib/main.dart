@@ -37,10 +37,12 @@ Future<void> main() async {
 
   runApp(
     ProviderScope(
+      // Errors are shown with a manual retry button, so don't retry silently
+      retry: (_, _) => null,
       child: TranslationProvider(
         child: ScreenUtilInit(
           designSize: const Size(360, 800),
-          builder: (_, __) => const QuranApp(),
+          builder: (_, _) => const QuranApp(),
         ),
       ),
     ),

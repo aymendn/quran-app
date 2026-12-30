@@ -27,9 +27,9 @@ class SingleTafsirSection extends StatelessWidget {
           margin: EdgeInsets.only(bottom: 18.h, top: 6.h),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8.r),
-            color: context.colorScheme.primaryContainer.withOpacity(.2),
+            color: context.colorScheme.primaryContainer.withValues(alpha: .2),
             border: Border.all(
-              color: context.colorScheme.onSurface.withOpacity(.1),
+              color: context.colorScheme.onSurface.withValues(alpha: .1),
               width: 1,
             ),
           ),

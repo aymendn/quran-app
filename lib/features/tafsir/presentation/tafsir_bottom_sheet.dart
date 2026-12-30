@@ -33,7 +33,7 @@ class TafsirBottomSheet extends ConsumerWidget {
             color: context.theme.colorScheme.surface,
             border: Border(
               bottom: BorderSide(
-                color: context.theme.colorScheme.onSurface.withOpacity(.1),
+                color: context.theme.colorScheme.onSurface.withValues(alpha: .1),
               ),
             ),
           ),
@@ -57,7 +57,7 @@ class TafsirBottomSheet extends ConsumerWidget {
             color: context.theme.colorScheme.surface,
             border: Border(
               top: BorderSide(
-                color: context.theme.colorScheme.onSurface.withOpacity(.1),
+                color: context.theme.colorScheme.onSurface.withValues(alpha: .1),
               ),
             ),
           ),

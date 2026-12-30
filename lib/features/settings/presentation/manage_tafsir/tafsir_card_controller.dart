@@ -8,15 +8,17 @@ import 'package:quran_app/features/settings/presentation/manage_tafsir/manage_ta
 import 'package:quran_app/providers/shared_preferences_provider.dart';
 import 'package:quran_app/utils/io.dart';
 
-final tafsirCardControllerProvider = StateNotifierProvider.autoDispose
+final tafsirCardControllerProvider = NotifierProvider.autoDispose
     .family<TafsirCardController, TafsirCardState, TafsirModel>(
-  (ref, tafsir) => TafsirCardController(ref, tafsir),
+  TafsirCardController.new,
 );
 
-class TafsirCardController extends StateNotifier<TafsirCardState> {
-  final Ref ref;
+class TafsirCardController extends Notifier<TafsirCardState> {
+  TafsirCardController(this.tafsir);
   final TafsirModel tafsir;
-  TafsirCardController(this.ref, this.tafsir) : super(const TafsirCardState());
+
+  @override
+  TafsirCardState build() => const TafsirCardState();
 
   ManageTafsirController get manageTafsirController =>
       ref.read(manageTafsirControllerProvider.notifier);

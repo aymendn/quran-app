@@ -22,12 +22,12 @@ class RiwayahSelect extends StatelessWidget {
         borderRadius: BorderRadius.circular(8.0),
         side: BorderSide(
           color: isSelected
-              ? context.colors.primary.withOpacity(.4)
+              ? context.colors.primary.withValues(alpha: .4)
               : context.colors.stroke,
         ),
       ),
       selected: isSelected,
-      selectedTileColor: context.colors.primary.withOpacity(0.1),
+      selectedTileColor: context.colors.primary.withValues(alpha: 0.1),
       selectedColor: context.colors.primary,
       leading: Icon(
         isSelected ? Icons.check_circle_rounded : Icons.circle_outlined,
@@ -45,7 +45,7 @@ class RiwayahSelect extends StatelessWidget {
             size: 18.rm,
           ),
           6.gapH,
-          Text(riwayah.size.toString() + ' MB'),
+          Text('${riwayah.size} MB'),
         ],
       ),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16.0),

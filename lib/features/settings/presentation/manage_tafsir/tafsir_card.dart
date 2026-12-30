@@ -46,12 +46,12 @@ class TafsirCard extends ConsumerWidget {
               borderRadius: BorderRadius.circular(8.0),
               side: BorderSide(
                 color: isSelected
-                    ? context.colors.primary.withOpacity(.4)
+                    ? context.colors.primary.withValues(alpha: .4)
                     : context.colors.stroke,
               ),
             ),
             selected: isSelected,
-            selectedTileColor: context.colors.primary.withOpacity(0.05),
+            selectedTileColor: context.colors.primary.withValues(alpha: 0.05),
             selectedColor: context.colors.primary,
             leading: Icon(
               isSelected ? Icons.check_circle_rounded : Icons.circle_outlined,
@@ -91,7 +91,7 @@ class TafsirCard extends ConsumerWidget {
               widthFactor: controller.downloadProgress,
               alignment: AlignmentDirectional.centerStart,
               child: Container(
-                color: context.colors.primary.withOpacity(0.2),
+                color: context.colors.primary.withValues(alpha: 0.2),
               ),
             ),
           ),
@@ -108,7 +108,7 @@ class TafsirCard extends ConsumerWidget {
         if (isShowOverlay && controller.downloadStatus.hasError) ...[
           Positioned.fill(
             child: Container(
-              color: context.colors.primary.withOpacity(0.1),
+              color: context.colors.primary.withValues(alpha: 0.1),
               child: Center(
                 child: IconButton(
                   icon: const Icon(Icons.error_outline_rounded),

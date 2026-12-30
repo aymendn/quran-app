@@ -2,14 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_app/providers/shared_preferences_provider.dart';
 
-final themeProvider = StateNotifierProvider<ThemeController, ThemeMode>(
-  (ref) => ThemeController(ref),
+final themeProvider = NotifierProvider<ThemeController, ThemeMode>(
+  ThemeController.new,
 );
 
-class ThemeController extends StateNotifier<ThemeMode> {
-  final Ref ref;
-  ThemeController(this.ref)
-      : super(ref.read(sharedPreferencesProvider).getThemeMode());
+class ThemeController extends Notifier<ThemeMode> {
+  @override
+  ThemeMode build() => ref.read(sharedPreferencesProvider).getThemeMode();
 
   void setThemeMode(ThemeMode themeMode) {
     state = themeMode;

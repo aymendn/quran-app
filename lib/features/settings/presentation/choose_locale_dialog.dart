@@ -20,38 +20,34 @@ class ChooseLocaleDialog extends HookConsumerWidget {
     return AlertDialog(
       title: Text(context.t.chooseLanguage),
       contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          RadioListTile<String>(
-            title: _RadioText(
-              context.t.english,
-              context.t.englishOtherLanguage,
+      content: RadioGroup<String>(
+        groupValue: locale.value,
+        onChanged: (value) => locale.value = value!,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            RadioListTile<String>(
+              title: _RadioText(
+                context.t.english,
+                context.t.englishOtherLanguage,
+              ),
+              value: 'en',
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
             ),
-            value: 'en',
-            groupValue: locale.value,
-            onChanged: (value) {
-              locale.value = value!;
-            },
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8),
+            RadioListTile<String>(
+              title: _RadioText(
+                context.t.arabic,
+                context.t.arabicOtherLanguage,
+              ),
+              value: 'ar',
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
             ),
-          ),
-          RadioListTile<String>(
-            title: _RadioText(
-              context.t.arabic,
-              context.t.arabicOtherLanguage,
-            ),
-            value: 'ar',
-            groupValue: locale.value,
-            onChanged: (value) {
-              locale.value = value!;
-            },
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
       actions: [
         TextButton(

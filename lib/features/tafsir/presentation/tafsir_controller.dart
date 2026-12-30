@@ -6,19 +6,20 @@ import 'package:quran_app/features/home/presentation/home_controller.dart';
 import 'package:quran_app/utils/quran_utils.dart';
 
 final tafsirControllerProvider =
-    StateNotifierProvider.autoDispose<TafsirController, TafsirState>((ref) {
-  final currentPage = ref.watch(currentPageProvider);
-  final startingIndex = QuranUtils.firstVerseInPage(currentPage);
-  return TafsirController(startingIndex);
-});
+    NotifierProvider.autoDispose<TafsirController, TafsirState>(
+  TafsirController.new,
+);
 
-class TafsirController extends StateNotifier<TafsirState> {
-  TafsirController(this.startingIndex) : super(TafsirState(startingIndex)) {
-    pageController = PageController(initialPage: state.index);
+class TafsirController extends Notifier<TafsirState> {
+  late PageController pageController;
+
+  @override
+  TafsirState build() {
+    final currentPage = ref.watch(currentPageProvider);
+    final startingIndex = QuranUtils.firstVerseInPage(currentPage);
+    pageController = PageController(initialPage: startingIndex);
+    return TafsirState(startingIndex);
   }
-
-  final int startingIndex;
-  late final PageController pageController;
 
   void onPageChanged(int index) {
     state = TafsirState(index);

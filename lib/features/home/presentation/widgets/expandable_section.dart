@@ -12,7 +12,7 @@ class ExpandableSection extends StatefulWidget {
   final Curve curve;
 
   @override
-  _ExpandableSectionState createState() => _ExpandableSectionState();
+  State<ExpandableSection> createState() => _ExpandableSectionState();
 }
 
 class _ExpandableSectionState extends State<ExpandableSection>
@@ -64,7 +64,7 @@ class _ExpandableSectionState extends State<ExpandableSection>
   @override
   Widget build(BuildContext context) {
     return SizeTransition(
-      axisAlignment: -4,
+      alignment: const AlignmentDirectional(-1, -4),
       sizeFactor: animation,
       child: widget.child,
     );

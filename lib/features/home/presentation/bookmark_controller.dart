@@ -3,14 +3,11 @@ import 'package:quran_app/features/home/presentation/home_controller.dart';
 import 'package:quran_app/providers/shared_preferences_provider.dart';
 
 final bookmarkControllerProvider =
-    StateNotifierProvider<BookmarkController, int?>((ref) {
-  return BookmarkController(ref);
-});
+    NotifierProvider<BookmarkController, int?>(BookmarkController.new);
 
-class BookmarkController extends StateNotifier<int?> {
-  final Ref ref;
-  BookmarkController(this.ref)
-      : super(ref.read(sharedPreferencesProvider).getBookmark());
+class BookmarkController extends Notifier<int?> {
+  @override
+  int? build() => ref.read(sharedPreferencesProvider).getBookmark();
 
   void setBookmark(int bookmark) {
     if (bookmark == state) {
