@@ -11,9 +11,9 @@ import 'package:quran_app/features/library/library_providers.dart';
 import 'package:quran_app/features/onboarding/presentation/choose_riwayah/choose_riwayah_screen.dart';
 import 'package:quran_app/features/onboarding/presentation/downlaod/download_screen.dart';
 import 'package:quran_app/features/onboarding/presentation/onboarding/onboarding_screen.dart';
+import 'package:quran_app/features/settings/presentation/manage_riwayah/manage_riwayah_screen.dart';
 import 'package:quran_app/features/settings/presentation/manage_tafsir/manage_tafsir_screen.dart';
 import 'package:quran_app/features/settings/presentation/settings_screen.dart';
-import 'package:quran_app/providers/shared_preferences_provider.dart';
 import 'package:quran_app/router/custom_go_route.dart';
 import 'package:quran_app/router/route_utils.dart';
 import 'package:quran_app/router/routes.dart';
@@ -44,7 +44,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
 String _initialLocation(Ref ref) {
   if (ref.read(activeRiwayahProvider) != null) return '/home';
 
-  final id = SharedPreferencesService.getRiwayah();
+  final id = ref.read(chosenRiwayahProvider);
   final status = ref.read(downloadProvider(id ?? '')).status;
   return status == DownloadStatus.none ? '/onboarding' : '/download';
 }
@@ -81,6 +81,11 @@ class RouterNotifier extends ChangeNotifier {
           name: Routes.settings.name,
           page: const SettingsScreen(),
           routes: [
+            CustomGoRoute(
+              path: 'manage-riwayah',
+              name: Routes.manageRiwayah.name,
+              page: const ManageRiwayahScreen(),
+            ),
             CustomGoRoute(
               path: 'manage-tafsir',
               name: Routes.manageTafsir.name,

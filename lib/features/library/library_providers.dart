@@ -75,10 +75,39 @@ class _Items {
   int get hashCode => Object.hashAll(items);
 }
 
+/// Every riwayah: those of the catalog, and any other on the device. Without a
+/// catalog, what is on the device can still be managed.
+final riwayahsProvider = Provider<AsyncValue<List<ContentItem>>>((ref) {
+  final installed = ref.watch(installedProvider(ContentType.riwayah));
+  final catalog = ref.watch(catalogByTypeProvider(ContentType.riwayah));
+  if (!catalog.hasValue && installed.isEmpty) return catalog;
+
+  final items = catalog.value ?? const [];
+  final ids = {for (final item in items) item.id};
+  return AsyncData([
+    ...items,
+    ...installed.where((item) => !ids.contains(item.id)),
+  ]);
+});
+
+/// The id of the riwayah the user picked. It may not be downloaded yet.
+final chosenRiwayahProvider =
+    NotifierProvider<ChosenRiwayah, String?>(ChosenRiwayah.new);
+
+class ChosenRiwayah extends Notifier<String?> {
+  @override
+  String? build() => SharedPreferencesService.getRiwayah();
+
+  void choose(String id) {
+    state = id;
+    SharedPreferencesService.setRiwayah(id);
+  }
+}
+
 /// The riwayah to read: the chosen one, or any other on the device.
 final activeRiwayahProvider = Provider<ContentItem?>((ref) {
   final riwayahs = ref.watch(installedProvider(ContentType.riwayah));
-  final id = SharedPreferencesService.getRiwayah();
+  final id = ref.watch(chosenRiwayahProvider);
   return riwayahs.where((item) => item.id == id).firstOrNull ??
       riwayahs.firstOrNull;
 });

@@ -7,5 +7,6 @@ enum Routes {
   search,
   tafsir,
   chooseRiwayah,
+  manageRiwayah,
   manageTafsir,
 }
