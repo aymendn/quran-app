@@ -80,16 +80,19 @@ class RouterNotifier extends ChangeNotifier {
           path: 'settings',
           name: Routes.settings.name,
           page: const SettingsScreen(),
+          isCard: true,
           routes: [
             CustomGoRoute(
               path: 'manage-riwayah',
               name: Routes.manageRiwayah.name,
               page: const ManageRiwayahScreen(),
+              isCard: true,
             ),
             CustomGoRoute(
               path: 'manage-tafsir',
               name: Routes.manageTafsir.name,
               page: const ManageTafsirScreen(),
+              isCard: true,
             ),
           ],
         ),

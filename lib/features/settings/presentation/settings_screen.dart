@@ -9,6 +9,7 @@ import 'package:quran_app/features/settings/presentation/appearance/accent_tile.
 import 'package:quran_app/features/settings/presentation/appearance/language_tile.dart';
 import 'package:quran_app/features/settings/presentation/appearance/theme_mode_tile.dart';
 import 'package:quran_app/i18n/strings.g.dart';
+import 'package:quran_app/layout/window_card.dart';
 import 'package:quran_app/router/routes.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -20,6 +21,7 @@ class SettingsScreen extends ConsumerWidget {
 
     return CustomScaffold(
       appBar: AppBar(
+        leading: WindowCard.isUsed(context) ? const CloseButton() : null,
         title: Text(context.t.settings),
       ),
       body: ScrollableColumn(
