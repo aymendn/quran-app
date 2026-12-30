@@ -126,6 +126,17 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override String get previousPage => 'Previous page';
 	@override String get fitPages => 'Whole pages';
 	@override String get fitWidth => 'Larger page';
+	@override late final _Translations$memorize$en memorize = _Translations$memorize$en._(_root);
+	@override String get copyAyah => 'Copy ayah';
+	@override String get shareAyah => 'Share ayah';
+	@override String get copyPageNumber => 'Copy page number';
+	@override String get copied => 'Copied';
+	@override String get removeBookmark => 'Remove bookmark';
+	@override String get fullScreen => 'Full screen';
+	@override String get exitFullScreen => 'Exit full screen';
+	@override late final _Translations$shortcuts$en shortcuts = _Translations$shortcuts$en._(_root);
+	@override late final _Translations$wird$en wird = _Translations$wird$en._(_root);
+	@override late final _Translations$autoTheme$en autoTheme = _Translations$autoTheme$en._(_root);
 	@override String get youAreHere => 'You\'re here';
 	@override String get goToThisPage => 'Go to page';
 	@override String get surah => 'Surah';
@@ -182,6 +193,73 @@ class _Translations$quarterOfHizb$en extends Translations$quarterOfHizb$ar {
 	@override String second({required Object n}) => '¼ of hizb ${n}';
 	@override String third({required Object n}) => '½ of hizb ${n}';
 	@override String fourth({required Object n}) => '¾ of hizb ${n}';
+}
+
+// Path: memorize
+class _Translations$memorize$en extends Translations$memorize$ar {
+	_Translations$memorize$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Memorize';
+	@override String get byVerse => 'Ayah';
+	@override String get byLine => 'Line';
+	@override String get verseHint => 'Tap for the next ayah, hold to pick one';
+	@override String get lineHint => 'Tap for the next line, hold to pick one';
+	@override String get hideLast => 'Hide the last one';
+	@override String get showAll => 'Show the page';
+	@override String get hideAll => 'Hide the page';
+	@override String get stop => 'Stop memorizing';
+}
+
+// Path: shortcuts
+class _Translations$shortcuts$en extends Translations$shortcuts$ar {
+	_Translations$shortcuts$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Keyboard shortcuts';
+	@override String get space => 'Space';
+	@override String get down => 'Down the page, then the next';
+	@override String get up => 'Up the page, then the previous';
+	@override String get close => 'Close, or exit full screen';
+	@override String get startStop => 'Start or stop';
+	@override String get showNext => 'Show the next one';
+}
+
+// Path: wird
+class _Translations$wird$en extends Translations$wird$ar {
+	_Translations$wird$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Daily wird';
+	@override String get off => 'Off';
+	@override String finishIn({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'Finish in 1 day',
+		other: 'Finish in ${n} days',
+	);
+	@override String pagesADay({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '1 page a day',
+		other: '${n} pages a day',
+	);
+	@override String progress({required Object n, required Object goal}) => 'Today: ${n} of ${goal} pages';
+	@override String get done => 'Today\'s wird is done';
+}
+
+// Path: autoTheme
+class _Translations$autoTheme$en extends Translations$autoTheme$ar {
+	_Translations$autoTheme$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Follow the device';
+	@override String get light => 'You are choosing for light mode';
+	@override String get dark => 'You are choosing for dark mode';
 }
 
 // Path: exceptions
@@ -360,6 +438,38 @@ extension on TranslationsEn {
 			'previousPage' => 'Previous page',
 			'fitPages' => 'Whole pages',
 			'fitWidth' => 'Larger page',
+			'memorize.title' => 'Memorize',
+			'memorize.byVerse' => 'Ayah',
+			'memorize.byLine' => 'Line',
+			'memorize.verseHint' => 'Tap for the next ayah, hold to pick one',
+			'memorize.lineHint' => 'Tap for the next line, hold to pick one',
+			'memorize.hideLast' => 'Hide the last one',
+			'memorize.showAll' => 'Show the page',
+			'memorize.hideAll' => 'Hide the page',
+			'memorize.stop' => 'Stop memorizing',
+			'copyAyah' => 'Copy ayah',
+			'shareAyah' => 'Share ayah',
+			'copyPageNumber' => 'Copy page number',
+			'copied' => 'Copied',
+			'removeBookmark' => 'Remove bookmark',
+			'fullScreen' => 'Full screen',
+			'exitFullScreen' => 'Exit full screen',
+			'shortcuts.title' => 'Keyboard shortcuts',
+			'shortcuts.space' => 'Space',
+			'shortcuts.down' => 'Down the page, then the next',
+			'shortcuts.up' => 'Up the page, then the previous',
+			'shortcuts.close' => 'Close, or exit full screen',
+			'shortcuts.startStop' => 'Start or stop',
+			'shortcuts.showNext' => 'Show the next one',
+			'wird.title' => 'Daily wird',
+			'wird.off' => 'Off',
+			'wird.finishIn' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Finish in 1 day', other: 'Finish in ${n} days', ), 
+			'wird.pagesADay' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 page a day', other: '${n} pages a day', ), 
+			'wird.progress' => ({required Object n, required Object goal}) => 'Today: ${n} of ${goal} pages',
+			'wird.done' => 'Today\'s wird is done',
+			'autoTheme.title' => 'Follow the device',
+			'autoTheme.light' => 'You are choosing for light mode',
+			'autoTheme.dark' => 'You are choosing for dark mode',
 			'youAreHere' => 'You\'re here',
 			'goToThisPage' => 'Go to page',
 			'surah' => 'Surah',

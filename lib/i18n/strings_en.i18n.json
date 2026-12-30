@@ -104,6 +104,52 @@
    "previousPage": "Previous page",
    "fitPages": "Whole pages",
    "fitWidth": "Larger page",
+   "memorize": {
+      "title": "Memorize",
+      "byVerse": "Ayah",
+      "byLine": "Line",
+      "verseHint": "Tap for the next ayah, hold to pick one",
+      "lineHint": "Tap for the next line, hold to pick one",
+      "hideLast": "Hide the last one",
+      "showAll": "Show the page",
+      "hideAll": "Hide the page",
+      "stop": "Stop memorizing"
+   },
+   "copyAyah": "Copy ayah",
+   "shareAyah": "Share ayah",
+   "copyPageNumber": "Copy page number",
+   "copied": "Copied",
+   "removeBookmark": "Remove bookmark",
+   "fullScreen": "Full screen",
+   "exitFullScreen": "Exit full screen",
+   "shortcuts": {
+      "title": "Keyboard shortcuts",
+      "space": "Space",
+      "down": "Down the page, then the next",
+      "up": "Up the page, then the previous",
+      "close": "Close, or exit full screen",
+      "startStop": "Start or stop",
+      "showNext": "Show the next one"
+   },
+   "wird": {
+      "title": "Daily wird",
+      "off": "Off",
+      "finishIn": {
+         "one": "Finish in 1 day",
+         "other": "Finish in $n days"
+      },
+      "pagesADay": {
+         "one": "1 page a day",
+         "other": "$n pages a day"
+      },
+      "progress": "Today: $n of $goal pages",
+      "done": "Today's wird is done"
+   },
+   "autoTheme": {
+      "title": "Follow the device",
+      "light": "You are choosing for light mode",
+      "dark": "You are choosing for dark mode"
+   },
    "youAreHere": "You're here",
    "goToThisPage": "Go to page",
    "surah": "Surah",

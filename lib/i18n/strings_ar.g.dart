@@ -300,6 +300,33 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// ar: 'صفحة أكبر'
 	String get fitWidth => 'صفحة أكبر';
 
+	late final Translations$memorize$ar memorize = Translations$memorize$ar.internal(_root);
+
+	/// ar: 'نسخ الآية'
+	String get copyAyah => 'نسخ الآية';
+
+	/// ar: 'مشاركة الآية'
+	String get shareAyah => 'مشاركة الآية';
+
+	/// ar: 'نسخ رقم الصفحة'
+	String get copyPageNumber => 'نسخ رقم الصفحة';
+
+	/// ar: 'تم النسخ'
+	String get copied => 'تم النسخ';
+
+	/// ar: 'إزالة العلامة'
+	String get removeBookmark => 'إزالة العلامة';
+
+	/// ar: 'ملء الشاشة'
+	String get fullScreen => 'ملء الشاشة';
+
+	/// ar: 'الخروج من ملء الشاشة'
+	String get exitFullScreen => 'الخروج من ملء الشاشة';
+
+	late final Translations$shortcuts$ar shortcuts = Translations$shortcuts$ar.internal(_root);
+	late final Translations$wird$ar wird = Translations$wird$ar.internal(_root);
+	late final Translations$autoTheme$ar autoTheme = Translations$autoTheme$ar.internal(_root);
+
 	/// ar: 'أنت هنا'
 	String get youAreHere => 'أنت هنا';
 
@@ -408,6 +435,127 @@ class Translations$quarterOfHizb$ar {
 
 	/// ar: 'ثلاثة أرباع الحزب $n'
 	String fourth({required Object n}) => 'ثلاثة أرباع الحزب ${n}';
+}
+
+// Path: memorize
+class Translations$memorize$ar {
+	Translations$memorize$ar.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// ar: 'تسميع'
+	String get title => 'تسميع';
+
+	/// ar: 'آية'
+	String get byVerse => 'آية';
+
+	/// ar: 'سطر'
+	String get byLine => 'سطر';
+
+	/// ar: 'اضغط لإظهار الآية التالية، واضغط مطولًا لاختيار آية'
+	String get verseHint => 'اضغط لإظهار الآية التالية، واضغط مطولًا لاختيار آية';
+
+	/// ar: 'اضغط لإظهار السطر التالي، واضغط مطولًا لاختيار سطر'
+	String get lineHint => 'اضغط لإظهار السطر التالي، واضغط مطولًا لاختيار سطر';
+
+	/// ar: 'إخفاء الأخيرة'
+	String get hideLast => 'إخفاء الأخيرة';
+
+	/// ar: 'إظهار الصفحة'
+	String get showAll => 'إظهار الصفحة';
+
+	/// ar: 'إخفاء الصفحة'
+	String get hideAll => 'إخفاء الصفحة';
+
+	/// ar: 'إنهاء التسميع'
+	String get stop => 'إنهاء التسميع';
+}
+
+// Path: shortcuts
+class Translations$shortcuts$ar {
+	Translations$shortcuts$ar.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// ar: 'اختصارات لوحة المفاتيح'
+	String get title => 'اختصارات لوحة المفاتيح';
+
+	/// ar: 'مسافة'
+	String get space => 'مسافة';
+
+	/// ar: 'أسفل الصفحة ثم التالية'
+	String get down => 'أسفل الصفحة ثم التالية';
+
+	/// ar: 'أعلى الصفحة ثم السابقة'
+	String get up => 'أعلى الصفحة ثم السابقة';
+
+	/// ar: 'إغلاق أو الخروج من ملء الشاشة'
+	String get close => 'إغلاق أو الخروج من ملء الشاشة';
+
+	/// ar: 'بدء أو إيقاف'
+	String get startStop => 'بدء أو إيقاف';
+
+	/// ar: 'إظهار التالي'
+	String get showNext => 'إظهار التالي';
+}
+
+// Path: wird
+class Translations$wird$ar {
+	Translations$wird$ar.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// ar: 'الورد اليومي'
+	String get title => 'الورد اليومي';
+
+	/// ar: 'بدون'
+	String get off => 'بدون';
+
+	/// ar: '(one) {ختمة في يوم واحد} (two) {ختمة في يومين} (few) {ختمة في $n أيام} (other) {ختمة في $n يومًا}'
+	String finishIn({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		one: 'ختمة في يوم واحد',
+		two: 'ختمة في يومين',
+		few: 'ختمة في ${n} أيام',
+		other: 'ختمة في ${n} يومًا',
+	);
+
+	/// ar: '(one) {صفحة في اليوم} (two) {صفحتان في اليوم} (few) {$n صفحات في اليوم} (other) {$n صفحة في اليوم}'
+	String pagesADay({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		one: 'صفحة في اليوم',
+		two: 'صفحتان في اليوم',
+		few: '${n} صفحات في اليوم',
+		other: '${n} صفحة في اليوم',
+	);
+
+	/// ar: 'ورد اليوم: $n من $goal'
+	String progress({required Object n, required Object goal}) => 'ورد اليوم: ${n} من ${goal}';
+
+	/// ar: 'أتممت ورد اليوم'
+	String get done => 'أتممت ورد اليوم';
+}
+
+// Path: autoTheme
+class Translations$autoTheme$ar {
+	Translations$autoTheme$ar.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// ar: 'اتباع الجهاز'
+	String get title => 'اتباع الجهاز';
+
+	/// ar: 'تختار الآن للوضع الفاتح'
+	String get light => 'تختار الآن للوضع الفاتح';
+
+	/// ar: 'تختار الآن للوضع الداكن'
+	String get dark => 'تختار الآن للوضع الداكن';
 }
 
 // Path: exceptions
@@ -606,6 +754,38 @@ extension on Translations {
 			'previousPage' => 'الصفحة السابقة',
 			'fitPages' => 'صفحات كاملة',
 			'fitWidth' => 'صفحة أكبر',
+			'memorize.title' => 'تسميع',
+			'memorize.byVerse' => 'آية',
+			'memorize.byLine' => 'سطر',
+			'memorize.verseHint' => 'اضغط لإظهار الآية التالية، واضغط مطولًا لاختيار آية',
+			'memorize.lineHint' => 'اضغط لإظهار السطر التالي، واضغط مطولًا لاختيار سطر',
+			'memorize.hideLast' => 'إخفاء الأخيرة',
+			'memorize.showAll' => 'إظهار الصفحة',
+			'memorize.hideAll' => 'إخفاء الصفحة',
+			'memorize.stop' => 'إنهاء التسميع',
+			'copyAyah' => 'نسخ الآية',
+			'shareAyah' => 'مشاركة الآية',
+			'copyPageNumber' => 'نسخ رقم الصفحة',
+			'copied' => 'تم النسخ',
+			'removeBookmark' => 'إزالة العلامة',
+			'fullScreen' => 'ملء الشاشة',
+			'exitFullScreen' => 'الخروج من ملء الشاشة',
+			'shortcuts.title' => 'اختصارات لوحة المفاتيح',
+			'shortcuts.space' => 'مسافة',
+			'shortcuts.down' => 'أسفل الصفحة ثم التالية',
+			'shortcuts.up' => 'أعلى الصفحة ثم السابقة',
+			'shortcuts.close' => 'إغلاق أو الخروج من ملء الشاشة',
+			'shortcuts.startStop' => 'بدء أو إيقاف',
+			'shortcuts.showNext' => 'إظهار التالي',
+			'wird.title' => 'الورد اليومي',
+			'wird.off' => 'بدون',
+			'wird.finishIn' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'ختمة في يوم واحد', two: 'ختمة في يومين', few: 'ختمة في ${n} أيام', other: 'ختمة في ${n} يومًا', ), 
+			'wird.pagesADay' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'صفحة في اليوم', two: 'صفحتان في اليوم', few: '${n} صفحات في اليوم', other: '${n} صفحة في اليوم', ), 
+			'wird.progress' => ({required Object n, required Object goal}) => 'ورد اليوم: ${n} من ${goal}',
+			'wird.done' => 'أتممت ورد اليوم',
+			'autoTheme.title' => 'اتباع الجهاز',
+			'autoTheme.light' => 'تختار الآن للوضع الفاتح',
+			'autoTheme.dark' => 'تختار الآن للوضع الداكن',
 			'youAreHere' => 'أنت هنا',
 			'goToThisPage' => 'الانتقال إليها',
 			'surah' => 'السورة',
