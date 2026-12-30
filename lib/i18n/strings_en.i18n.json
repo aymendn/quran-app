@@ -35,6 +35,7 @@
    "bookmark": "Bookmark",
    "saved": "Saved",
    "savedHere": "Saved Here",
+   "version": "Version $version",
    "settings": "Settings",
    "themeMode": "Theme Mode",
    "light": "Light",

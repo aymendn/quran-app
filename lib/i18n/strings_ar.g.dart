@@ -134,6 +134,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// ar: 'تم الحفظ هنا'
 	String get savedHere => 'تم الحفظ هنا';
 
+	/// ar: 'الإصدار $version'
+	String version({required Object version}) => 'الإصدار ${version}';
+
 	/// ar: 'الإعدادات'
 	String get settings => 'الإعدادات';
 
@@ -520,6 +523,7 @@ extension on Translations {
 			'bookmark' => 'علامة',
 			'saved' => 'محفوظة',
 			'savedHere' => 'تم الحفظ هنا',
+			'version' => ({required Object version}) => 'الإصدار ${version}',
 			'settings' => 'الإعدادات',
 			'themeMode' => 'المظهر',
 			'light' => 'فاتح',

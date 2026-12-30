@@ -51,10 +51,36 @@ class _BrandLogoState extends State<BrandLogo>
 
   @override
   Widget build(BuildContext context) {
+    return LogoWriting(
+      written: _written,
+      size: widget.size,
+      color: context.colors.logo,
+    );
+  }
+}
+
+/// The logo while it is written, led by an animation from 0 to 1.
+class LogoWriting extends StatelessWidget {
+  const LogoWriting({
+    super.key,
+    required this.written,
+    required this.size,
+    required this.color,
+  });
+
+  /// When the page is there, still empty.
+  static const emptyPage = .12;
+
+  final Animation<double> written;
+  final double size;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
     return RepaintBoundary(
       child: CustomPaint(
-        size: Size.square(widget.size),
-        painter: _WritingPainter(_written, context.colors.logo),
+        size: Size.square(size),
+        painter: _WritingPainter(written, color),
       ),
     );
   }
@@ -67,7 +93,7 @@ class _WritingPainter extends CustomPainter {
   final Color color;
 
   static const _page = Interval(0, .2, curve: Curves.easeOutCubic);
-  static const _letter = Interval(.12, .84, curve: Curves.easeInOutCubic);
+  static const _letter = Interval(LogoWriting.emptyPage, .84, curve: Curves.easeInOutCubic);
   static const _dots = [
     Interval(.7, .89, curve: Curves.easeOutBack),
     Interval(.81, 1, curve: Curves.easeOutBack),

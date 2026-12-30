@@ -70,6 +70,7 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override String get bookmark => 'Bookmark';
 	@override String get saved => 'Saved';
 	@override String get savedHere => 'Saved Here';
+	@override String version({required Object version}) => 'Version ${version}';
 	@override String get settings => 'Settings';
 	@override String get themeMode => 'Theme Mode';
 	@override String get light => 'Light';
@@ -288,6 +289,7 @@ extension on TranslationsEn {
 			'bookmark' => 'Bookmark',
 			'saved' => 'Saved',
 			'savedHere' => 'Saved Here',
+			'version' => ({required Object version}) => 'Version ${version}',
 			'settings' => 'Settings',
 			'themeMode' => 'Theme Mode',
 			'light' => 'Light',

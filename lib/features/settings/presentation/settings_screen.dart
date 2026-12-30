@@ -5,6 +5,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:quran_app/common_widgets/custom_scaffold.dart';
 import 'package:quran_app/common_widgets/scrollable_column.dart';
 import 'package:quran_app/features/library/library_providers.dart';
+import 'package:quran_app/features/settings/presentation/about/app_mark.dart';
 import 'package:quran_app/features/settings/presentation/appearance/accent_tile.dart';
 import 'package:quran_app/features/settings/presentation/appearance/language_tile.dart';
 import 'package:quran_app/features/settings/presentation/appearance/theme_mode_tile.dart';
@@ -25,6 +26,8 @@ class SettingsScreen extends ConsumerWidget {
         title: Text(context.t.settings),
       ),
       body: ScrollableColumn(
+        constraintMinHeight: true,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           const ThemeModeTile(),
           const AccentTile(),
@@ -47,6 +50,11 @@ class SettingsScreen extends ConsumerWidget {
             onTap: () => context.pushNamed(Routes.manageTafsir.name),
             title: Text(context.t.manageTafsir),
             trailing: const Icon(Icons.chevron_right),
+          ),
+          const Spacer(),
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 24),
+            child: AppMark(),
           ),
         ],
       ),
