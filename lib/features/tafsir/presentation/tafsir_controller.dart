@@ -1,8 +1,13 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_app/features/home/data/quran_data.dart';
 import 'package:quran_app/features/home/domain/chapter_model.dart';
 import 'package:quran_app/features/home/presentation/home_controller.dart';
+import 'package:quran_app/features/home/presentation/jump_controller.dart';
+import 'package:quran_app/features/tafsir/presentation/tafsir_provider.dart';
+import 'package:quran_app/utils/constants.dart';
 import 'package:quran_app/utils/quran_utils.dart';
 
 final tafsirControllerProvider =
@@ -13,16 +18,72 @@ final tafsirControllerProvider =
 class TafsirController extends Notifier<TafsirState> {
   late PageController pageController;
 
+  /// How many verses to load on each side of the current one.
+  static const _ahead = 2;
+
+  /// Keeps the verses around the current one loaded, so they show at once.
+  final _loaded = <int, ProviderSubscription<Object?>>{};
+  int _lastRequest = 0;
+
   @override
   TafsirState build() {
-    final currentPage = ref.watch(currentPageProvider);
+    // Not watched: going to another page must not lose the verse being read
+    final currentPage = ref.read(currentPageProvider);
     final startingIndex = QuranUtils.firstVerseInPage(currentPage);
     pageController = PageController(initialPage: startingIndex);
+    ref.onDispose(pageController.dispose);
+    _loadAround(startingIndex);
     return TafsirState(startingIndex);
   }
 
   void onPageChanged(int index) {
     state = TafsirState(index);
+    _loadAround(index);
+  }
+
+  void _loadAround(int index) {
+    final first = max(0, index - _ahead);
+    final last = min(Constants.versesCount - 1, index + _ahead);
+    for (var i = first; i <= last; i++) {
+      _load(i);
+    }
+    _loaded.removeWhere((i, subscription) {
+      final isFar = i < first || i > last;
+      if (isFar) subscription.close();
+      return isFar;
+    });
+  }
+
+  void _load(int index) {
+    _loaded[index] ??= ref.listen(verseTafsirProvider(index), (_, _) {});
+  }
+
+  /// Shows any verse. It is loaded first, unless that takes too long.
+  Future<void> goToVerse(int index) async {
+    final request = ++_lastRequest;
+    if (index == state.index) return;
+    if ((index - state.index).abs() == 1) {
+      return index > state.index ? next() : previous();
+    }
+
+    _load(index);
+    try {
+      await ref
+          .read(verseTafsirProvider(index).future)
+          .timeout(const Duration(milliseconds: 300));
+    } catch (_) {
+      // The page of the verse shows the error, or that it is loading
+    }
+    if (ref.mounted && request == _lastRequest) {
+      pageController.jumpToPage(index);
+    }
+  }
+
+  /// Opens the page of the verse behind the sheet.
+  void goToPage({required String label}) {
+    ref
+        .read(jumpControllerProvider.notifier)
+        .goTo(state.page, label: label, hold: true);
   }
 
   void next() {
@@ -44,6 +105,9 @@ class TafsirState {
   final int index;
 
   TafsirState(this.index);
+
+  /// The page where the verse starts.
+  int get page => QuranUtils.pageOfVerse(index);
 
   (int, int) get chapterVerse {
     return QuranUtils.indexToChapterVerse(index + 1);

@@ -5,6 +5,7 @@ import 'package:quran_app/extensions/screen_utils_extensions.dart';
 import 'package:quran_app/features/tafsir/presentation/tafsir_bottom_sheet_app_bar.dart';
 import 'package:quran_app/features/tafsir/presentation/tafsir_bottom_sheet_bottom_bar.dart';
 import 'package:quran_app/features/tafsir/presentation/tafsir_content.dart';
+import 'package:quran_app/features/tafsir/presentation/tafsir_page_strip.dart';
 
 final scrollControllerProvider = Provider<ScrollController>((ref) {
   return ScrollController();
@@ -29,6 +30,18 @@ class TafsirBottomSheet extends ConsumerWidget {
         Container(
           height: 56.hm,
           constraints: BoxConstraints(maxHeight: 80.hm * bottomSheetOffset),
+          color: context.theme.colorScheme.surface,
+          child: Opacity(
+            opacity: opacity,
+            child: const TafsirBottomSheetAppBar(),
+          ),
+        ),
+        Container(
+          height: TafsirPageStrip.height,
+          constraints: BoxConstraints(
+            maxHeight: TafsirPageStrip.height * 1.4 * bottomSheetOffset,
+          ),
+          clipBehavior: Clip.hardEdge,
           decoration: BoxDecoration(
             color: context.theme.colorScheme.surface,
             border: Border(
@@ -37,9 +50,11 @@ class TafsirBottomSheet extends ConsumerWidget {
               ),
             ),
           ),
-          child: Opacity(
-            opacity: opacity,
-            child: const TafsirBottomSheetAppBar(),
+          child: OverflowBox(
+            alignment: Alignment.topCenter,
+            minHeight: TafsirPageStrip.height,
+            maxHeight: TafsirPageStrip.height,
+            child: Opacity(opacity: opacity, child: const TafsirPageStrip()),
           ),
         ),
         Expanded(
