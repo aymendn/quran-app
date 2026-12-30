@@ -24,6 +24,9 @@ enum PrefsEnum {
   resumeOnLaunch,
   catalog,
   recentSearches,
+  isThemeAuto,
+  lightTheme,
+  darkTheme,
 
   /// Replaced by [installed]
   tafsirList,
@@ -56,8 +59,23 @@ class SharedPreferencesService {
     _prefs.setString(PrefsEnum.theme.name, value);
   }
 
-  // ACCENT COLOR
-  String? getAccent() => _prefs.getString(PrefsEnum.accent.name);
+  bool isThemeAuto() => _prefs.getBool(PrefsEnum.isThemeAuto.name) ?? false;
+
+  void setThemeAuto(bool value) {
+    _prefs.setBool(PrefsEnum.isThemeAuto.name, value);
+  }
+
+  /// The theme for when the device is dark, or light.
+  String? getThemeFor({required bool isDark}) => _prefs.getString(
+        (isDark ? PrefsEnum.darkTheme : PrefsEnum.lightTheme).name,
+      );
+
+  void setThemeFor(String value, {required bool isDark}) {
+    _prefs.setString(
+      (isDark ? PrefsEnum.darkTheme : PrefsEnum.lightTheme).name,
+      value,
+    );
+  }
 
   double? getWarmth() => _prefs.getDouble(PrefsEnum.warmth.name);
 
@@ -79,6 +97,9 @@ class SharedPreferencesService {
   void setBrightness(double value) {
     _prefs.setDouble(PrefsEnum.brightness.name, value);
   }
+
+  // ACCENT COLOR
+  String? getAccent() => _prefs.getString(PrefsEnum.accent.name);
 
   void setAccent(String value) {
     _prefs.setString(PrefsEnum.accent.name, value);

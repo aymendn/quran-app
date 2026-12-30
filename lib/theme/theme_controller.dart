@@ -38,16 +38,75 @@ final themeProvider = NotifierProvider<ThemeController, AppThemeOption>(
 );
 
 class ThemeController extends Notifier<AppThemeOption> {
+  SharedPreferencesService get _prefs => ref.read(sharedPreferencesProvider);
+
   @override
   AppThemeOption build() {
-    final name = ref.read(sharedPreferencesProvider).getTheme();
-    return AppThemeOption.values.asNameMap()[name] ?? AppThemeOption.light;
+    final options = AppThemeOption.values.asNameMap();
+    if (!ref.watch(isThemeAutoProvider)) {
+      return options[_prefs.getTheme()] ?? AppThemeOption.light;
+    }
+    final isDark = ref.watch(deviceBrightnessProvider) == Brightness.dark;
+    return options[_prefs.getThemeFor(isDark: isDark)] ??
+        (isDark ? AppThemeOption.dark : AppThemeOption.light);
   }
 
+  /// While it follows the device, this is only for how the device is now.
   void choose(AppThemeOption option) {
     state = option;
-    ref.read(sharedPreferencesProvider).setTheme(option.name);
+    if (ref.read(isThemeAutoProvider)) {
+      final isDark = ref.read(deviceBrightnessProvider) == Brightness.dark;
+      _prefs.setThemeFor(option.name, isDark: isDark);
+    } else {
+      _prefs.setTheme(option.name);
+    }
   }
+
+  /// Follows the device, or stops at the theme of now.
+  void setAuto(bool isAuto) {
+    if (isAuto) {
+      final isDark = state.brightness == Brightness.dark;
+      _prefs.setThemeFor(state.name, isDark: isDark);
+    } else {
+      _prefs.setTheme(state.name);
+    }
+    ref.read(isThemeAutoProvider.notifier)._set(isAuto);
+  }
+}
+
+/// Whether the theme changes when the device gets light or dark. See
+/// [ThemeController.setAuto].
+final isThemeAutoProvider =
+    NotifierProvider<ThemeAutoController, bool>(ThemeAutoController.new);
+
+class ThemeAutoController extends Notifier<bool> {
+  @override
+  bool build() => ref.read(sharedPreferencesProvider).isThemeAuto();
+
+  void _set(bool isAuto) {
+    ref.read(sharedPreferencesProvider).setThemeAuto(isAuto);
+    state = isAuto;
+  }
+}
+
+/// Whether the device is light or dark.
+final deviceBrightnessProvider =
+    NotifierProvider<DeviceBrightness, Brightness>(DeviceBrightness.new);
+
+class DeviceBrightness extends Notifier<Brightness>
+    with WidgetsBindingObserver {
+  Brightness get _current =>
+      WidgetsBinding.instance.platformDispatcher.platformBrightness;
+
+  @override
+  Brightness build() {
+    WidgetsBinding.instance.addObserver(this);
+    ref.onDispose(() => WidgetsBinding.instance.removeObserver(this));
+    return _current;
+  }
+
+  @override
+  void didChangePlatformBrightness() => state = _current;
 }
 
 /// How yellow the pages of [AppThemeOption.hasYellowPages] are, from 0 to 1.

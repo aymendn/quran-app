@@ -68,7 +68,63 @@ class _ThemeSheet extends ConsumerWidget {
                   ),
           ),
       ],
-      footer: const _BrightnessSetting(),
+      footer: const Column(
+        children: [_AutoSetting(), _BrightnessSetting()],
+      ),
+    );
+  }
+}
+
+/// Changes the theme with the device. Each side keeps its own.
+class _AutoSetting extends ConsumerWidget {
+  const _AutoSetting();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.t.autoTheme;
+    final isAuto = ref.watch(isThemeAutoProvider);
+    final isDeviceDark =
+        isAuto && ref.watch(deviceBrightnessProvider) == Brightness.dark;
+
+    return Column(
+      children: [
+        Divider(
+          height: 17,
+          indent: 12,
+          endIndent: 12,
+          color: context.colors.stroke,
+        ),
+        MergeSemantics(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        t.title,
+                        style: context.theme.listTileTheme.titleTextStyle,
+                      ),
+                      if (isAuto)
+                        Text(
+                          isDeviceDark ? t.dark : t.light,
+                          style: context.theme.listTileTheme.subtitleTextStyle,
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Switch(
+                  value: isAuto,
+                  onChanged: ref.read(themeProvider.notifier).setAuto,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
