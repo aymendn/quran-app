@@ -8,6 +8,8 @@ import 'package:quran_app/features/home/presentation/home_panel.dart';
 import 'package:quran_app/features/home/presentation/widgets/page_slider.dart';
 import 'package:quran_app/features/home/presentation/widgets/reading_bar.dart';
 import 'package:quran_app/features/home/presentation/widgets/saved_place.dart';
+import 'package:quran_app/features/memorize/data/mushaf_lines_provider.dart';
+import 'package:quran_app/features/memorize/presentation/memorize_controller.dart';
 import 'package:quran_app/features/wird/wird_widgets.dart';
 import 'package:quran_app/i18n/strings.g.dart';
 import 'package:quran_app/layout/window_layout.dart';
@@ -68,6 +70,13 @@ class BottomMenuBar extends ConsumerWidget {
                       ref.read(bookmarkControllerProvider.notifier).toggle();
                     },
                   ),
+                  if (ref.watch(hasMushafLinesProvider))
+                    _BarButton(
+                      icon: Symbols.visibility_off_rounded,
+                      label: context.t.memorize.title,
+                      isSlim: isSlim,
+                      onTap: ref.read(memorizeProvider.notifier).start,
+                    ),
                 ].indexed)
                   Expanded(
                     child: BarEntrance(

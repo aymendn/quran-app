@@ -13,6 +13,8 @@ import 'package:quran_app/features/home/presentation/widgets/home_toolbar.dart';
 import 'package:quran_app/features/home/presentation/widgets/jump_notice.dart';
 import 'package:quran_app/features/home/presentation/widgets/top_menu_bar.dart';
 import 'package:quran_app/features/index/presentation/index_screen.dart';
+import 'package:quran_app/features/memorize/presentation/memorize_bar.dart';
+import 'package:quran_app/features/memorize/presentation/memorize_controller.dart';
 import 'package:quran_app/features/tafsir/presentation/tafsir_pane.dart';
 import 'package:quran_app/features/wird/wird_tracker.dart';
 import 'package:quran_app/layout/full_screen.dart';
@@ -135,6 +137,8 @@ class _ReadingArea extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final isMenuOpen =
         ref.watch(homeControllerProvider.select((home) => home.isShowMenu));
+    final isMemorizing =
+        ref.watch(memorizeProvider.select((state) => state.isOn));
     final hasBars = controls == HomeControls.bars;
     final hasToolbar = controls == HomeControls.toolbar;
 
@@ -150,7 +154,9 @@ class _ReadingArea extends ConsumerWidget {
               bottom: false,
               child: MushafReader(
                 key: reader,
-                onTap: hasToolbar
+                onTap: isMemorizing
+                    ? () => reader.currentState?.recite()
+                    : hasToolbar
                     ? null
                     : ref.read(homeControllerProvider.notifier).toggleMenu,
               ),
@@ -167,10 +173,20 @@ class _ReadingArea extends ConsumerWidget {
                 child: SlidingHomeToolbar(onTurn: onTurn),
               ),
             const Positioned(
-              bottom: 16,
+              bottom: 0,
               left: 16,
               right: 16,
-              child: JumpNotice(),
+              child: SafeArea(
+                top: false,
+                minimum: EdgeInsets.only(bottom: 12),
+                child: MemorizeBar(),
+              ),
+            ),
+            Positioned(
+              bottom: isMemorizing ? 16 + MemorizeBar.height : 16,
+              left: 16,
+              right: 16,
+              child: const JumpNotice(),
             ),
           ],
         ),

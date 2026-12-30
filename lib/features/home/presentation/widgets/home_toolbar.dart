@@ -12,6 +12,8 @@ import 'package:quran_app/features/home/presentation/reader/reader_mode.dart';
 import 'package:quran_app/features/home/presentation/widgets/page_facts.dart';
 import 'package:quran_app/features/home/presentation/widgets/saved_place.dart';
 import 'package:quran_app/features/home/presentation/widgets/switch_theme_mode_button.dart';
+import 'package:quran_app/features/memorize/data/mushaf_lines_provider.dart';
+import 'package:quran_app/features/memorize/presentation/memorize_controller.dart';
 import 'package:quran_app/features/wird/wird_widgets.dart';
 import 'package:quran_app/i18n/strings.g.dart';
 import 'package:quran_app/layout/title_bar.dart';
@@ -148,6 +150,7 @@ class HomeToolbar extends ConsumerWidget {
                     onPressed: () => openSearch(context, ref),
                   ),
                   const _PanelButton(HomePanel.tafsir),
+                  if (ref.watch(hasMushafLinesProvider)) const _MemorizeButton(),
                   const _FitButton(),
                   if (isFull) const SwitchThemeModeButton(),
                   _Action(
@@ -342,6 +345,21 @@ class _BookmarkButton extends ConsumerWidget {
       isOn: isSaved,
       onColor: context.colors.accent,
       onPressed: ref.read(bookmarkControllerProvider.notifier).toggle,
+    );
+  }
+}
+
+class _MemorizeButton extends ConsumerWidget {
+  const _MemorizeButton();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return _Action(
+      icon: Symbols.visibility_off_rounded,
+      label: context.t.memorize.title,
+      shortcut: 'R',
+      isOn: ref.watch(memorizeProvider.select((state) => state.isOn)),
+      onPressed: ref.read(memorizeProvider.notifier).toggle,
     );
   }
 }

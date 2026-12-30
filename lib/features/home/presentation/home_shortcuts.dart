@@ -7,6 +7,8 @@ import 'package:quran_app/features/home/presentation/bookmark_controller.dart';
 import 'package:quran_app/features/home/presentation/home_controller.dart';
 import 'package:quran_app/features/home/presentation/home_panel.dart';
 import 'package:quran_app/features/home/presentation/reader/mushaf_reader.dart';
+import 'package:quran_app/features/memorize/data/mushaf_lines_provider.dart';
+import 'package:quran_app/features/memorize/presentation/memorize_controller.dart';
 import 'package:quran_app/layout/full_screen.dart';
 import 'package:quran_app/router/routes.dart';
 
@@ -79,6 +81,18 @@ class _HomeShortcutsState extends ConsumerState<HomeShortcuts> {
     } else if (!_scope.hasPrimaryFocus) {
       // These also press buttons and move through lists
       return KeyEventResult.ignored;
+    } else if (ref.read(memorizeProvider).isOn &&
+        (key == LogicalKeyboardKey.space ||
+            key == LogicalKeyboardKey.arrowDown ||
+            key == LogicalKeyboardKey.arrowUp)) {
+      final isBack =
+          key == LogicalKeyboardKey.arrowUp || keyboard.isShiftPressed;
+      if (isBack) {
+        ref.read(memorizeProvider.notifier).hideLast();
+      } else if (event is KeyDownEvent) {
+        // Holding the key would give everything away
+        reader?.recite();
+      }
     } else if (key == LogicalKeyboardKey.space) {
       reader?.advance(keyboard.isShiftPressed ? -1 : 1);
     } else if (key == LogicalKeyboardKey.arrowDown) {
@@ -101,6 +115,9 @@ class _HomeShortcutsState extends ConsumerState<HomeShortcuts> {
       toggleHomePanel(context, ref, HomePanel.tafsir);
     } else if (key == LogicalKeyboardKey.keyD) {
       ref.read(bookmarkControllerProvider.notifier).toggle();
+    } else if (key == LogicalKeyboardKey.keyR) {
+      if (!ref.read(hasMushafLinesProvider)) return KeyEventResult.ignored;
+      ref.read(memorizeProvider.notifier).toggle();
     } else if (key == LogicalKeyboardKey.comma) {
       context.goNamed(Routes.settings.name);
     } else {
@@ -117,6 +134,8 @@ class _HomeShortcutsState extends ConsumerState<HomeShortcuts> {
       ref.read(homeControllerProvider.notifier).toggleMenu();
     } else if (ref.read(homePanelProvider).panel != null) {
       ref.read(homePanelProvider.notifier).close();
+    } else if (ref.read(memorizeProvider).isOn) {
+      ref.read(memorizeProvider.notifier).stop();
     } else if (ref.read(fullScreenProvider)) {
       ref.read(fullScreenProvider.notifier).toggle();
     } else {

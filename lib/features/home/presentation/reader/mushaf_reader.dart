@@ -11,6 +11,8 @@ import 'package:quran_app/features/home/presentation/reader/page_views.dart';
 import 'package:quran_app/features/home/presentation/reader/reader_mode.dart';
 import 'package:quran_app/features/library/content_item.dart';
 import 'package:quran_app/features/library/library_providers.dart';
+import 'package:quran_app/features/memorize/presentation/memorize_bar.dart';
+import 'package:quran_app/features/memorize/presentation/memorize_controller.dart';
 
 /// The pages of the mushaf. It chooses how to show them from the space it gets,
 /// so it works in any layout.
@@ -150,6 +152,30 @@ class MushafReaderState extends ConsumerState<MushafReader> {
       }
     }
     turn(direction);
+  }
+
+  /// Shows the next hidden part, or turns the page if there is none.
+  void recite() {
+    final next = ref.read(memorizeProvider.notifier).showNext();
+    if (next == null) return turn(1);
+    final scroll = _scrolls[_view];
+    if (_mode != ReaderMode.scroll || scroll == null || !scroll.hasClients) {
+      return;
+    }
+
+    // Keeps it in sight, above the controls
+    final position = scroll.position;
+    final height = position.maxScrollExtent + position.viewportDimension;
+    final room = position.viewportDimension - MemorizeBar.height;
+    final top = next.part.bounds.top * height;
+    final bottom = next.part.bounds.bottom * height;
+    if (top >= position.pixels && bottom <= position.pixels + room) return;
+    final target = min(top - 12, position.maxScrollExtent);
+    unawaited(position.animateTo(
+      max(target, position.minScrollExtent),
+      duration: _turnDuration,
+      curve: Curves.easeOutCubic,
+    ));
   }
 
   /// A mouse wheel only goes up and down, so it turns whole pages.

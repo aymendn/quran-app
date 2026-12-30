@@ -15,6 +15,7 @@ enum PrefsEnum {
   brightness,
   accent,
   pageFit,
+  memorizeUnit,
   panel,
   pageNumber,
   bookmark,
@@ -122,6 +123,13 @@ class SharedPreferencesService {
       return;
     }
     _prefs.setString(PrefsEnum.panel.name, value);
+  }
+
+  // MEMORIZATION
+  String? getMemorizeUnit() => _prefs.getString(PrefsEnum.memorizeUnit.name);
+
+  void setMemorizeUnit(String value) {
+    _prefs.setString(PrefsEnum.memorizeUnit.name, value);
   }
 
   // PAGE NUMBER
