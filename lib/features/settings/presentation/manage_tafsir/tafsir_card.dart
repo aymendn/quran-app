@@ -7,7 +7,7 @@ import 'package:quran_app/extensions/screen_utils_extensions.dart';
 import 'package:quran_app/features/downloads/download.dart';
 import 'package:quran_app/features/downloads/download_actions.dart';
 import 'package:quran_app/features/downloads/download_manager.dart';
-import 'package:quran_app/features/downloads/download_status_text.dart';
+import 'package:quran_app/features/downloads/download_progress.dart';
 import 'package:quran_app/features/library/content_item.dart';
 
 class TafsirCard extends ConsumerWidget {
@@ -20,8 +20,8 @@ class TafsirCard extends ConsumerWidget {
     final download = ref.watch(downloadProvider(tafsir.id));
     final downloads = ref.read(downloadsProvider.notifier);
     final isInstalled = download.isInstalled;
-    final hasFailed = download.status == DownloadStatus.failed;
-    final isBusy = download.status.isActive || hasFailed;
+    final isBusy = download.status.isActive ||
+        download.status == DownloadStatus.failed;
 
     void onDelete() {
       context.customWidgetDialog(
@@ -51,22 +51,7 @@ class TafsirCard extends ConsumerWidget {
           : () => downloads.start(tafsir.toDownload()),
       title: Text(tafsir.name.displayText(context)),
       subtitle: isBusy
-          ? Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  download.displayText(context),
-                  style: hasFailed
-                      ? TextStyle(color: context.colors.error)
-                      : null,
-                ),
-                8.gapH,
-                LinearProgressIndicator(
-                  value: download.barValue,
-                  color: hasFailed ? context.colors.error : null,
-                ),
-              ],
-            )
+          ? DownloadProgress(download)
           : Text(tafsir.description.displayText(context)),
       trailing: switch (download) {
         _ when isBusy => DownloadActions(tafsir.id),
