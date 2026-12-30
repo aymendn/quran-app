@@ -149,8 +149,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// ar: 'ورقي'
 	String get sepia => 'ورقي';
 
+	/// ar: 'داكن بصفحات ورقية'
+	String get darkSepiaPages => 'داكن بصفحات ورقية';
+
 	/// ar: 'داكن بصفحات بيضاء'
 	String get darkWhitePages => 'داكن بصفحات بيضاء';
+
+	/// ar: 'داكن هادئ'
+	String get softDark => 'داكن هادئ';
 
 	/// ar: 'داكن'
 	String get dark => 'داكن';
@@ -540,7 +546,9 @@ extension on Translations {
 			'themeMode' => 'المظهر',
 			'light' => 'فاتح',
 			'sepia' => 'ورقي',
+			'darkSepiaPages' => 'داكن بصفحات ورقية',
 			'darkWhitePages' => 'داكن بصفحات بيضاء',
+			'softDark' => 'داكن هادئ',
 			'dark' => 'داكن',
 			'warmth' => 'درجة الاصفرار',
 			'brightness' => 'السطوع',

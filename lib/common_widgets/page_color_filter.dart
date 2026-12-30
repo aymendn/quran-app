@@ -11,12 +11,16 @@ class PageColorFilter extends StatelessWidget {
   final Widget child;
 
   /// Swaps light and dark but keeps the hues, as tajweed colors have meaning.
-  static const _inverted = ColorFilter.matrix([
-    0.574, -1.430, -0.144, 0, 255, // Red
-    -0.426, -0.430, -0.144, 0, 255, // Green
-    -0.426, -1.430, 0.856, 0, 255, // Blue
-    0, 0, 0, 1.2, 0, // Alpha
-  ]);
+  /// White becomes [paper], and black becomes white.
+  static ColorFilter _inverted(Color paper) {
+    final (r, g, b) = (1 - paper.r, 1 - paper.g, 1 - paper.b);
+    return ColorFilter.matrix([
+      0.574 * r, -1.430 * r, -0.144 * r, 0, 255, // Red
+      -0.426 * g, -0.430 * g, -0.144 * g, 0, 255, // Green
+      -0.426 * b, -1.430 * b, 0.856 * b, 0, 255, // Blue
+      0, 0, 0, 1.2, 0, // Alpha
+    ]);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +32,7 @@ class PageColorFilter extends StatelessWidget {
 
     return ColorFiltered(
       colorFilter: colors.invertsQuranPage
-          ? _inverted
+          ? _inverted(paper)
           // White becomes the paper, and the ink stays dark
           : ColorFilter.mode(paper, BlendMode.modulate),
       child: child,

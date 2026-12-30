@@ -179,6 +179,26 @@ class AppColors extends ThemeExtension<AppColors> {
     invertsQuranPage: false,
   );
 
+  /// [dark], but far from black, with less contrast.
+  static final softDark = dark.copyWith(
+    surface: const Color(0xFF222222),
+    surfaceContainer: const Color(0xFF2E2E2E),
+    textSecondary: const Color(0xFFB3B3B3),
+    label: const Color(0xFF9E9E9E),
+    stroke: const Color(0xFF383838),
+    strokeDarker: const Color(0xFF505050),
+    menu: const Color(0xFF2A2A2A),
+    overlay: const Color(0xFA303030),
+    quranPageBackground: const Color(0xFF222222),
+  );
+
+  /// [softDark] around the pages of [AppColors.paper].
+  factory AppColors.darkPaper(double warmth) => softDark.copyWith(
+        quranPageBackground: AppColors.paper(warmth).quranPageBackground,
+        quranPageAccent: sepia.quranPageAccent,
+        invertsQuranPage: false,
+      );
+
   /// The main button of a screen.
   final Color primary;
   final Color onPrimary;
@@ -223,6 +243,7 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? strokeDarker,
     Color? error,
     Color? menu,
+    Color? overlay,
     Color? quranPageBackground,
     Color? quranPageAccent,
     bool? invertsQuranPage,
@@ -241,7 +262,7 @@ class AppColors extends ThemeExtension<AppColors> {
         strokeDarker: strokeDarker ?? this.strokeDarker,
         error: error ?? this.error,
         menu: menu ?? this.menu,
-        overlay: overlay,
+        overlay: overlay ?? this.overlay,
         onOverlay: onOverlay,
         quranPageBackground: quranPageBackground ?? this.quranPageBackground,
         quranPageAccent: quranPageAccent ?? this.quranPageAccent,

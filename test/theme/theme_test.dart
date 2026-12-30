@@ -61,7 +61,15 @@ void main() {
         BlendMode.modulate,
       ),
     );
+    expect(
+      await filter(AppThemeOption.darkSepiaPages),
+      await filter(AppThemeOption.sepia),
+    );
     expect(await filter(AppThemeOption.dark), isNotNull);
+    expect(
+      await filter(AppThemeOption.softDark),
+      isNot(await filter(AppThemeOption.dark)),
+    );
   });
 
   test('text is readable, and marks can be seen on the page', () {

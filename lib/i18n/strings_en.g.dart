@@ -75,7 +75,9 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override String get themeMode => 'Theme Mode';
 	@override String get light => 'Light';
 	@override String get sepia => 'Sepia';
+	@override String get darkSepiaPages => 'Dark, Sepia Pages';
 	@override String get darkWhitePages => 'Dark, White Pages';
+	@override String get softDark => 'Soft Dark';
 	@override String get dark => 'Dark';
 	@override String get warmth => 'Warmth';
 	@override String get brightness => 'Brightness';
@@ -298,7 +300,9 @@ extension on TranslationsEn {
 			'themeMode' => 'Theme Mode',
 			'light' => 'Light',
 			'sepia' => 'Sepia',
+			'darkSepiaPages' => 'Dark, Sepia Pages',
 			'darkWhitePages' => 'Dark, White Pages',
+			'softDark' => 'Soft Dark',
 			'dark' => 'Dark',
 			'warmth' => 'Warmth',
 			'brightness' => 'Brightness',

@@ -179,11 +179,11 @@ class _OptionTile<T> extends StatelessWidget {
                   onTap: onTap,
                   borderRadius: radius,
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(minHeight: 56),
+                    constraints: const BoxConstraints(minHeight: 48),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 14,
-                        vertical: 8,
+                        vertical: 6,
                       ),
                       child: Row(
                         children: [
@@ -256,7 +256,14 @@ class Expandable extends StatelessWidget {
 
 /// Opens [sheet], usually a widget that builds an [OptionsSheet]. A popover
 /// opens at the widget of [context].
-Future<void> showOptionsSheet(BuildContext context, Widget sheet) {
+///
+/// With [isPreviewed], a bottom sheet leaves enough of the screen behind in
+/// sight to see what an option does.
+Future<void> showOptionsSheet(
+  BuildContext context,
+  Widget sheet, {
+  bool isPreviewed = false,
+}) {
   if (!WindowLayout.of(context).isCompact) {
     return showPopover(
       context,
@@ -273,7 +280,12 @@ Future<void> showOptionsSheet(BuildContext context, Widget sheet) {
     barrierColor: Colors.transparent,
     elevation: 16,
     useSafeArea: true,
-    constraints: const BoxConstraints(maxWidth: 520),
+    constraints: BoxConstraints(
+      maxWidth: 520,
+      maxHeight: isPreviewed
+          ? MediaQuery.sizeOf(context).height * .65
+          : double.infinity,
+    ),
     sheetAnimationStyle: isStill
         ? AnimationStyle.noAnimation
         : AnimationStyle(

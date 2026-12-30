@@ -8,23 +8,29 @@ import 'package:quran_app/theme/colors.dart';
 enum AppThemeOption {
   light(Brightness.light),
   sepia(Brightness.light),
+  darkSepiaPages(Brightness.dark),
   darkWhitePages(Brightness.dark),
+  softDark(Brightness.dark),
   dark(Brightness.dark);
 
   const AppThemeOption(this.brightness);
 
   final Brightness brightness;
 
-  AppColors get colors => switch (this) {
+  /// Whether the pages are yellow, as much as [warmthProvider] says.
+  bool get hasYellowPages => this == sepia || this == darkSepiaPages;
+
+  AppColors get colors => colorsWith(warmth: AppColors.defaultWarmth);
+
+  /// [warmth] is for the themes that have [hasYellowPages].
+  AppColors colorsWith({required double warmth}) => switch (this) {
         light => AppColors.light,
-        sepia => AppColors.sepia,
+        sepia => AppColors.paper(warmth),
+        darkSepiaPages => AppColors.darkPaper(warmth),
         darkWhitePages => AppColors.darkWhitePages,
+        softDark => AppColors.softDark,
         dark => AppColors.dark,
       };
-
-  /// [colors], with the paper as yellow as the user wants it.
-  AppColors colorsWith({required double warmth}) =>
-      this == sepia ? AppColors.paper(warmth) : colors;
 }
 
 final themeProvider = NotifierProvider<ThemeController, AppThemeOption>(
@@ -44,7 +50,7 @@ class ThemeController extends Notifier<AppThemeOption> {
   }
 }
 
-/// How yellow the paper of [AppThemeOption.sepia] is, from 0 to 1.
+/// How yellow the pages of [AppThemeOption.hasYellowPages] are, from 0 to 1.
 final warmthProvider =
     NotifierProvider<WarmthController, double>(WarmthController.new);
 

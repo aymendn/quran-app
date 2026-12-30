@@ -28,12 +28,14 @@ class ThemeModeTile extends ConsumerWidget {
 }
 
 Future<void> showThemeSheet(BuildContext context) =>
-    showOptionsSheet(context, const _ThemeSheet());
+    showOptionsSheet(context, const _ThemeSheet(), isPreviewed: true);
 
 String _name(BuildContext context, AppThemeOption option) => switch (option) {
       AppThemeOption.light => context.t.light,
       AppThemeOption.sepia => context.t.sepia,
+      AppThemeOption.darkSepiaPages => context.t.darkSepiaPages,
       AppThemeOption.darkWhitePages => context.t.darkWhitePages,
+      AppThemeOption.softDark => context.t.softDark,
       AppThemeOption.dark => context.t.dark,
     };
 
@@ -55,7 +57,7 @@ class _ThemeSheet extends ConsumerWidget {
             value: option,
             title: _name(context, option),
             leading: _Preview(option.colorsWith(warmth: warmth)),
-            detail: option != AppThemeOption.sepia
+            detail: !option.hasYellowPages
                 ? null
                 : _LevelSlider(
                     label: context.t.warmth,

@@ -149,6 +149,19 @@ void main() {
     final next = ProviderContainer();
     addTearDown(next.dispose);
     expect(next.read(warmthProvider), 1);
+
+    // The dark app has the same pages
+    final yellow = paper();
+    await tester.tap(find.text('Dark, Sepia Pages'));
+    await tester.pumpAndSettle();
+    expect(paper(), yellow);
+    expect(
+      Theme.of(tester.element(find.text('open'))).brightness,
+      Brightness.dark,
+    );
+    await tester.drag(find.byType(Slider), const Offset(-300, 0));
+    await tester.pumpAndSettle();
+    expect(container.read(warmthProvider), 0);
   });
 
   testWidgets('the brightness is of the device, or custom', (tester) async {
