@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:quran_app/app.dart';
 import 'package:quran_app/features/downloads/download_manager.dart';
 import 'package:quran_app/i18n/strings.g.dart';
+import 'package:quran_app/layout/full_screen.dart';
 import 'package:quran_app/providers/shared_preferences_provider.dart';
 import 'package:quran_app/theme/accent_controller.dart';
 import 'package:quran_app/utils/io.dart';
@@ -38,6 +39,9 @@ Future<void> main() async {
 
   // * Read the colors of the device
   await container.read(systemAccentProvider.notifier).load();
+
+  // * Follow the full screen of the window
+  container.read(fullScreenProvider);
 
   // * Restore unfinished downloads
   await container.read(downloadsProvider.notifier).init();

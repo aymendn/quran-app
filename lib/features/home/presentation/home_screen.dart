@@ -8,11 +8,14 @@ import 'package:quran_app/features/home/presentation/home_panel.dart';
 import 'package:quran_app/features/home/presentation/home_shortcuts.dart';
 import 'package:quran_app/features/home/presentation/reader/mushaf_reader.dart';
 import 'package:quran_app/features/home/presentation/widgets/bottom_menu_bar.dart';
+import 'package:quran_app/features/home/presentation/widgets/full_screen_toolbar.dart';
 import 'package:quran_app/features/home/presentation/widgets/home_toolbar.dart';
 import 'package:quran_app/features/home/presentation/widgets/jump_notice.dart';
 import 'package:quran_app/features/home/presentation/widgets/top_menu_bar.dart';
 import 'package:quran_app/features/index/presentation/index_screen.dart';
 import 'package:quran_app/features/tafsir/presentation/tafsir_pane.dart';
+import 'package:quran_app/layout/full_screen.dart';
+import 'package:quran_app/layout/keep_awake.dart';
 import 'package:quran_app/layout/pane_host.dart';
 import 'package:quran_app/layout/window_layout.dart';
 
@@ -50,6 +53,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final layout = WindowLayout.of(context);
     final controls = HomeControls.of(context, ref);
     final hasToolbar = controls == HomeControls.toolbar;
+    final isFullScreen = hasToolbar && ref.watch(fullScreenProvider);
     if (hasToolbar && ref.read(homeControllerProvider).isShowMenu) {
       // Nothing is left to open with a tap
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -71,34 +75,40 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         resizeToAvoidBottomInset: false,
         body: HomeShortcuts(
           reader: _reader,
-          child: Column(
-            children: [
-              if (hasToolbar) HomeToolbar(onTurn: _turn),
-              Expanded(
-                // The panel keeps its state when the toolbar comes or goes
-                key: const ValueKey('content'),
-                child: MediaQuery.removePadding(
-                  context: context,
-                  removeTop: hasToolbar,
-                  child: PaneHost(
-                    isDocked: layout.canDock,
-                    onClose: closePanel,
-                    pane: !isPanelOpen
-                        ? null
-                        : switch (panel) {
-                            HomePanel.contents =>
-                              IndexScreen(searches: searches),
-                            HomePanel.tafsir => const TafsirPane(),
-                          },
-                    body: _ReadingArea(
-                      reader: _reader,
-                      controls: controls,
+          child: KeepAwake(
+            child: Column(
+              children: [
+                if (hasToolbar && !isFullScreen) HomeToolbar(onTurn: _turn),
+                Expanded(
+                  // The panel keeps its state when the toolbar comes or goes
+                  key: const ValueKey('content'),
+                  child: MediaQuery.removePadding(
+                    context: context,
+                    removeTop: hasToolbar,
+                    child: FullScreenToolbar(
+                      isFullScreen: isFullScreen,
                       onTurn: _turn,
+                      child: PaneHost(
+                        isDocked: layout.canDock,
+                        onClose: closePanel,
+                        pane: !isPanelOpen
+                            ? null
+                            : switch (panel) {
+                                HomePanel.contents =>
+                                  IndexScreen(searches: searches),
+                                HomePanel.tafsir => const TafsirPane(),
+                              },
+                        body: _ReadingArea(
+                          reader: _reader,
+                          controls: controls,
+                          onTurn: _turn,
+                        ),
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

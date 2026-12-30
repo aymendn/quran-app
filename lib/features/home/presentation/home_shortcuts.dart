@@ -7,6 +7,7 @@ import 'package:quran_app/features/home/presentation/bookmark_controller.dart';
 import 'package:quran_app/features/home/presentation/home_controller.dart';
 import 'package:quran_app/features/home/presentation/home_panel.dart';
 import 'package:quran_app/features/home/presentation/reader/mushaf_reader.dart';
+import 'package:quran_app/layout/full_screen.dart';
 import 'package:quran_app/router/routes.dart';
 
 /// The keyboard on the reading screen. The left arrow is always the next page.
@@ -43,6 +44,14 @@ class _HomeShortcutsState extends ConsumerState<HomeShortcuts> {
     final key = event.logicalKey;
 
     final isMac = defaultTargetPlatform == TargetPlatform.macOS;
+    // On a Mac, this is the job of the menu bar
+    if (isMac && keyboard.isMetaPressed && keyboard.isControlPressed) {
+      return KeyEventResult.ignored;
+    }
+    if (!isMac && key == LogicalKeyboardKey.f11) {
+      if (event is KeyDownEvent) ref.read(fullScreenProvider.notifier).toggle();
+      return KeyEventResult.handled;
+    }
     final isCommand =
         isMac ? keyboard.isMetaPressed : keyboard.isControlPressed;
     if (isCommand) {
@@ -108,6 +117,8 @@ class _HomeShortcutsState extends ConsumerState<HomeShortcuts> {
       ref.read(homeControllerProvider.notifier).toggleMenu();
     } else if (ref.read(homePanelProvider).panel != null) {
       ref.read(homePanelProvider.notifier).close();
+    } else if (ref.read(fullScreenProvider)) {
+      ref.read(fullScreenProvider.notifier).toggle();
     } else {
       return KeyEventResult.ignored;
     }
