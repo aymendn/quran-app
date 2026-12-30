@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:quran_app/enums/revelation_enum.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
-import 'package:quran_app/i18n/strings.g.dart';
 
 class ChapterModel {
   final int id;
   final String englishName;
+
+  /// In plain Latin letters, to search it.
+  final String simpleName;
   final String arabicName;
   final String englishNameTranslation;
   final int numberOfAyahs;
@@ -17,6 +19,7 @@ class ChapterModel {
   ChapterModel({
     required this.id,
     required this.englishName,
+    required this.simpleName,
     required this.arabicName,
     required this.englishNameTranslation,
     required this.numberOfAyahs,
@@ -40,14 +43,11 @@ class ChapterModel {
     return RevelationEnum.fromArabicString(revelationType);
   }
 
-  String dataFormatted(BuildContext context) {
-    return '${context.t.page} $firstPage - ${revelationEnum.text(context)} - ${context.t.verseCount(n: numberOfAyahs)}';
-  }
-
   factory ChapterModel.fromJson(Map<String, dynamic> json) {
     return ChapterModel(
       id: json['id'],
       englishName: json['name_complex'],
+      simpleName: json['name_simple'],
       arabicName: json['name_arabic'],
       englishNameTranslation: json['translated_name']['name'],
       numberOfAyahs: json['verses_count'],
