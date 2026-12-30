@@ -7,6 +7,7 @@ import 'package:quran_app/i18n/strings.g.dart';
 import 'package:quran_app/layout/title_bar.dart';
 import 'package:quran_app/router/app_router.dart';
 import 'package:quran_app/theme/accent_controller.dart';
+import 'package:quran_app/theme/brightness_controller.dart';
 import 'package:quran_app/theme/theme.dart';
 import 'package:quran_app/theme/theme_controller.dart';
 
@@ -18,6 +19,7 @@ class QuranApp extends HookConsumerWidget {
     final router = ref.watch(goRouterProvider);
     final theme = ref.watch(themeProvider);
     final accent = ref.watch(accentColorsProvider);
+    final warmth = ref.watch(warmthProvider);
 
     ref.listen(
       currentRouteProvider,
@@ -32,9 +34,9 @@ class QuranApp extends HookConsumerWidget {
       supportedLocales: AppLocaleUtils.supportedLocales,
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.build(theme, accent),
+      theme: AppTheme.build(theme, accent, warmth: warmth),
       builder: (_, child) => TitleBarHost(
-        child: LaunchReveal(child: child!),
+        child: AppDimmer(child: LaunchReveal(child: child!)),
       ),
     );
   }

@@ -11,10 +11,14 @@ abstract final class AppTheme {
 
   static BorderRadius get buttonBorderRadius => BorderRadius.circular(8);
 
-  static ThemeData build(AppThemeOption option, AccentColors accent) {
+  static ThemeData build(
+    AppThemeOption option,
+    AccentColors accent, {
+    double warmth = AppColors.defaultWarmth,
+  }) {
     final brightness = option.brightness;
     final isDark = brightness == Brightness.dark;
-    final base = option.colors;
+    final base = option.colorsWith(warmth: warmth);
     final colors = base.copyWith(
       primary: isDark ? null : accent.light,
       accent: isDark ? accent.dark : accent.light,
@@ -121,6 +125,7 @@ abstract final class AppTheme {
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: colors.menu,
         surfaceTintColor: Colors.transparent,
+        shadowColor: Colors.black54,
         dragHandleColor: colors.strokeDarker,
         dragHandleSize: const Size(36, 4),
         shape: const RoundedRectangleBorder(

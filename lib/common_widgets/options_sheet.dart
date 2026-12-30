@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:quran_app/common_widgets/popover.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
 import 'package:quran_app/layout/window_layout.dart';
 
@@ -10,6 +11,7 @@ class SheetOption<T> {
     required this.title,
     this.subtitle,
     this.leading,
+    this.detail,
   });
 
   final T value;
@@ -18,10 +20,14 @@ class SheetOption<T> {
 
   /// An icon or a color sample, for example.
   final Widget? leading;
+
+  /// Adjusts this option. Only shown while it is selected.
+  final Widget? detail;
 }
 
-/// A bottom sheet to pick one of a few options, or a small dialog on a large
-/// window. A tap applies the option at once: there is nothing to confirm.
+/// A bottom sheet to pick one of a few options, or a popover where there is room
+/// beside it. What is behind stays clear, to see what an option does. A tap
+/// applies the option at once: there is nothing to confirm.
 ///
 /// Wrap it in a widget that watches the current value, and open that:
 ///
@@ -45,6 +51,7 @@ class OptionsSheet<T> extends StatefulWidget {
     required this.selected,
     required this.onSelected,
     this.closeOnSelect = true,
+    this.footer,
   });
 
   final String title;
@@ -54,6 +61,9 @@ class OptionsSheet<T> extends StatefulWidget {
 
   /// Turn it off when people will want to try several options.
   final bool closeOnSelect;
+
+  /// More settings, below the options.
+  final Widget? footer;
 
   @override
   State<OptionsSheet<T>> createState() => _OptionsSheetState<T>();
@@ -118,6 +128,7 @@ class _OptionsSheetState<T> extends State<OptionsSheet<T>> {
                           duration: 320.ms,
                           curve: Curves.easeOutCubic,
                         ),
+                  ?widget.footer,
                 ],
               ),
             ),
@@ -161,53 +172,64 @@ class _OptionTile<T> extends StatelessWidget {
           ),
           child: Material(
             type: MaterialType.transparency,
-            child: InkWell(
-              onTap: onTap,
-              borderRadius: radius,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 56),
-                child: Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                  child: Row(
-                    children: [
-                      if (option.leading case final leading?) ...[
-                        leading,
-                        const SizedBox(width: 14),
-                      ],
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              option.title,
-                              style: context.theme.listTileTheme.titleTextStyle,
-                            ),
-                            if (option.subtitle case final subtitle?)
-                              Text(
-                                subtitle,
-                                style: context
-                                    .theme.listTileTheme.subtitleTextStyle,
-                              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                InkWell(
+                  onTap: onTap,
+                  borderRadius: radius,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 56),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 8,
+                      ),
+                      child: Row(
+                        children: [
+                          if (option.leading case final leading?) ...[
+                            leading,
+                            const SizedBox(width: 14),
                           ],
-                        ),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  option.title,
+                                  style: context
+                                      .theme.listTileTheme.titleTextStyle,
+                                ),
+                                if (option.subtitle case final subtitle?)
+                                  Text(
+                                    subtitle,
+                                    style: context
+                                        .theme.listTileTheme.subtitleTextStyle,
+                                  ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          AnimatedScale(
+                            scale: isSelected ? 1 : 0,
+                            duration: 260.ms,
+                            curve: isSelected
+                                ? Curves.easeOutBack
+                                : Curves.easeInCubic,
+                            child: Icon(
+                              Icons.check_circle_rounded,
+                              color: colors.accent,
+                              size: 24,
+                            ),
+                          ),
+                        ],
                       ),
-                      const SizedBox(width: 12),
-                      AnimatedScale(
-                        scale: isSelected ? 1 : 0,
-                        duration: 260.ms,
-                        curve:
-                            isSelected ? Curves.easeOutBack : Curves.easeInCubic,
-                        child: Icon(
-                          Icons.check_circle_rounded,
-                          color: colors.accent,
-                          size: 24,
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
-              ),
+                if (option.detail case final detail?)
+                  Expandable(isOpen: isSelected, child: detail),
+              ],
             ),
           ),
         ),
@@ -216,21 +238,29 @@ class _OptionTile<T> extends StatelessWidget {
   }
 }
 
-/// Opens [sheet], usually a widget that builds an [OptionsSheet].
+/// Shows [child] or takes no space.
+class Expandable extends StatelessWidget {
+  const Expandable({super.key, required this.isOpen, required this.child});
+
+  final bool isOpen;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => AnimatedSize(
+        duration: MediaQuery.disableAnimationsOf(context) ? 1.ms : 220.ms,
+        curve: Curves.easeOutCubic,
+        alignment: Alignment.topCenter,
+        child: isOpen ? child : const SizedBox(width: double.infinity),
+      );
+}
+
+/// Opens [sheet], usually a widget that builds an [OptionsSheet]. A popover
+/// opens at the widget of [context].
 Future<void> showOptionsSheet(BuildContext context, Widget sheet) {
-  if (WindowLayout.of(context).isLarge) {
-    return showDialog<void>(
-      context: context,
-      builder: (context) => Dialog(
-        backgroundColor: context.colors.menu,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 400),
-          child: Padding(
-            padding: const EdgeInsets.only(top: 20),
-            child: sheet,
-          ),
-        ),
-      ),
+  if (!WindowLayout.of(context).isCompact) {
+    return showPopover(
+      context,
+      child: Padding(padding: const EdgeInsets.only(top: 16), child: sheet),
     );
   }
 
@@ -240,6 +270,8 @@ Future<void> showOptionsSheet(BuildContext context, Widget sheet) {
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
+    barrierColor: Colors.transparent,
+    elevation: 16,
     useSafeArea: true,
     constraints: const BoxConstraints(maxWidth: 520),
     sheetAnimationStyle: isStill

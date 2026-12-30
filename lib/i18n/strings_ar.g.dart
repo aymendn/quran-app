@@ -155,6 +155,18 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// ar: 'داكن'
 	String get dark => 'داكن';
 
+	/// ar: 'درجة الاصفرار'
+	String get warmth => 'درجة الاصفرار';
+
+	/// ar: 'السطوع'
+	String get brightness => 'السطوع';
+
+	/// ar: 'تلقائي'
+	String get auto => 'تلقائي';
+
+	/// ar: 'مخصص'
+	String get custom => 'مخصص';
+
 	/// ar: 'اللون'
 	String get color => 'اللون';
 
@@ -530,6 +542,10 @@ extension on Translations {
 			'sepia' => 'ورقي',
 			'darkWhitePages' => 'داكن بصفحات بيضاء',
 			'dark' => 'داكن',
+			'warmth' => 'درجة الاصفرار',
+			'brightness' => 'السطوع',
+			'auto' => 'تلقائي',
+			'custom' => 'مخصص',
 			'color' => 'اللون',
 			'colors.emerald' => 'زمردي',
 			'colors.emeraldHint' => 'اللون الأصلي',

@@ -21,6 +21,10 @@ enum AppThemeOption {
         darkWhitePages => AppColors.darkWhitePages,
         dark => AppColors.dark,
       };
+
+  /// [colors], with the paper as yellow as the user wants it.
+  AppColors colorsWith({required double warmth}) =>
+      this == sepia ? AppColors.paper(warmth) : colors;
 }
 
 final themeProvider = NotifierProvider<ThemeController, AppThemeOption>(
@@ -37,5 +41,22 @@ class ThemeController extends Notifier<AppThemeOption> {
   void choose(AppThemeOption option) {
     state = option;
     ref.read(sharedPreferencesProvider).setTheme(option.name);
+  }
+}
+
+/// How yellow the paper of [AppThemeOption.sepia] is, from 0 to 1.
+final warmthProvider =
+    NotifierProvider<WarmthController, double>(WarmthController.new);
+
+class WarmthController extends Notifier<double> {
+  @override
+  double build() =>
+      (ref.read(sharedPreferencesProvider).getWarmth() ??
+              AppColors.defaultWarmth)
+          .clamp(0.0, 1.0);
+
+  void set(double warmth) {
+    state = warmth.clamp(0.0, 1.0);
+    ref.read(sharedPreferencesProvider).setWarmth(state);
   }
 }

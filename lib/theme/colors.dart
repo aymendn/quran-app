@@ -118,6 +118,38 @@ class AppColors extends ThemeExtension<AppColors> {
     quranPageAccent: emerald,
   );
 
+  /// [sepia] when it is the least and the most yellow.
+  static final _palePaper = sepia.copyWith(
+    surface: const Color(0xFFFDFBF5),
+    surfaceContainer: const Color(0xFFF5F1E7),
+    stroke: const Color(0xFFECE7DB),
+    strokeDarker: const Color(0xFFD3CCBC),
+    menu: const Color(0xFFFDFBF5),
+    quranPageBackground: const Color(0xFFFDFAF2),
+  );
+  static final _yellowPaper = sepia.copyWith(
+    surface: const Color(0xFFF1E0BB),
+    surfaceContainer: const Color(0xFFE5D1A5),
+    textSecondary: const Color(0xFF4F4533),
+    label: const Color(0xFF5C503C),
+    stroke: const Color(0xFFD9C498),
+    strokeDarker: const Color(0xFFBFA878),
+    error: const Color(0xFFA02A1A),
+    menu: const Color(0xFFF1E0BB),
+    quranPageBackground: const Color(0xFFEFDAAF),
+  );
+
+  /// The one that gives [sepia] itself.
+  static const defaultWarmth = .5;
+
+  /// [sepia], from almost white at 0 to very yellow at 1.
+  factory AppColors.paper(double warmth) => warmth < defaultWarmth
+      ? _palePaper.lerp(sepia, warmth / defaultWarmth)
+      : sepia.lerp(
+          _yellowPaper,
+          (warmth - defaultWarmth) / (1 - defaultWarmth),
+        );
+
   /// The main button stays white here, whatever the accent.
   static const dark = AppColors(
     primary: Color(0xFFEDEDED),
@@ -183,6 +215,14 @@ class AppColors extends ThemeExtension<AppColors> {
   AppColors copyWith({
     Color? primary,
     Color? accent,
+    Color? surface,
+    Color? surfaceContainer,
+    Color? textSecondary,
+    Color? label,
+    Color? stroke,
+    Color? strokeDarker,
+    Color? error,
+    Color? menu,
     Color? quranPageBackground,
     Color? quranPageAccent,
     bool? invertsQuranPage,
@@ -192,15 +232,15 @@ class AppColors extends ThemeExtension<AppColors> {
         onPrimary: onPrimary,
         accent: accent ?? this.accent,
         logo: logo,
-        surface: surface,
-        surfaceContainer: surfaceContainer,
+        surface: surface ?? this.surface,
+        surfaceContainer: surfaceContainer ?? this.surfaceContainer,
         textPrimary: textPrimary,
-        textSecondary: textSecondary,
-        label: label,
-        stroke: stroke,
-        strokeDarker: strokeDarker,
-        error: error,
-        menu: menu,
+        textSecondary: textSecondary ?? this.textSecondary,
+        label: label ?? this.label,
+        stroke: stroke ?? this.stroke,
+        strokeDarker: strokeDarker ?? this.strokeDarker,
+        error: error ?? this.error,
+        menu: menu ?? this.menu,
         overlay: overlay,
         onOverlay: onOverlay,
         quranPageBackground: quranPageBackground ?? this.quranPageBackground,

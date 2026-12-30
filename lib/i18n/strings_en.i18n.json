@@ -42,6 +42,10 @@
    "sepia": "Sepia",
    "darkWhitePages": "Dark, White Pages",
    "dark": "Dark",
+   "warmth": "Warmth",
+   "brightness": "Brightness",
+   "auto": "Auto",
+   "custom": "Custom",
    "color": "Color",
    "colors": {
       "emerald": "Emerald",

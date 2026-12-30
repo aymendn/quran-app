@@ -42,6 +42,10 @@
    "sepia": "ورقي",
    "darkWhitePages": "داكن بصفحات بيضاء",
    "dark": "داكن",
+   "warmth": "درجة الاصفرار",
+   "brightness": "السطوع",
+   "auto": "تلقائي",
+   "custom": "مخصص",
    "color": "اللون",
    "colors": {
       "emerald": "زمردي",

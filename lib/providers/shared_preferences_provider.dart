@@ -10,6 +10,9 @@ enum PrefsEnum {
 
   /// Replaced by [theme]
   isDarkMode,
+  warmth,
+  isBrightnessAuto,
+  brightness,
   accent,
   pageFit,
   panel,
@@ -55,6 +58,27 @@ class SharedPreferencesService {
 
   // ACCENT COLOR
   String? getAccent() => _prefs.getString(PrefsEnum.accent.name);
+
+  double? getWarmth() => _prefs.getDouble(PrefsEnum.warmth.name);
+
+  void setWarmth(double value) {
+    _prefs.setDouble(PrefsEnum.warmth.name, value);
+  }
+
+  // BRIGHTNESS
+  bool isBrightnessAuto() =>
+      _prefs.getBool(PrefsEnum.isBrightnessAuto.name) ?? true;
+
+  // ignore: avoid_positional_boolean_parameters
+  void setBrightnessAuto(bool value) {
+    _prefs.setBool(PrefsEnum.isBrightnessAuto.name, value);
+  }
+
+  double? getBrightness() => _prefs.getDouble(PrefsEnum.brightness.name);
+
+  void setBrightness(double value) {
+    _prefs.setDouble(PrefsEnum.brightness.name, value);
+  }
 
   void setAccent(String value) {
     _prefs.setString(PrefsEnum.accent.name, value);
