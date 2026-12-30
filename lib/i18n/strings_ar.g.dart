@@ -3,246 +3,377 @@
 ///
 // coverage:ignore-file
 // ignore_for_file: type=lint, unused_import
+// dart format off
 
-import 'package:flutter/widgets.dart';
-import 'package:intl/intl.dart';
-import 'package:slang/generated.dart';
-import 'strings.g.dart';
+part of 'strings.g.dart';
 
 // Path: <root>
-class TranslationsAr implements Translations {
+typedef TranslationsAr = Translations; // ignore: unused_element
+class Translations with BaseTranslations<AppLocale, Translations> {
+	/// Returns the current translations of the given [context].
+	///
+	/// Usage:
+	/// final t = Translations.of(context);
+	static Translations of(BuildContext context) => InheritedLocaleData.of<AppLocale, Translations>(context).translations;
+
 	/// You can call this constructor and build your own translation instance of this locale.
 	/// Constructing via the enum [AppLocale.build] is preferred.
-	TranslationsAr({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
+	Translations({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
 		: assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
-		  $meta = meta ?? TranslationMetadata(
+		  _meta = meta ?? TranslationMetadata(
 		    locale: AppLocale.ar,
 		    overrides: overrides ?? {},
 		    cardinalResolver: cardinalResolver,
 		    ordinalResolver: ordinalResolver,
 		  ) {
-		$meta.setFlatMapFunction(_flatMapFunction);
+		_meta.setFlatMapFunction(_flatMapFunction);
 	}
 
 	/// Metadata for the translations of <ar>.
-	@override final TranslationMetadata<AppLocale, Translations> $meta;
+	final TranslationMetadata<AppLocale, Translations> _meta;
+	@override TranslationMetadata<AppLocale, Translations> get $meta => _meta;
 
 	/// Access flat map
-	@override dynamic operator[](String key) => $meta.getTranslation(key);
+	dynamic operator[](String key) => _meta.getTranslation(key);
 
-	late final TranslationsAr _root = this; // ignore: unused_field
+	late final Translations _root = this; // ignore: unused_field
 
-	@override 
-	TranslationsAr $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsAr(meta: meta ?? this.$meta);
+	Translations $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => Translations(meta: meta ?? this.$meta);
 
 	// Translations
-	@override String get languageCode => 'ar';
-	@override String get next => 'التالي';
-	@override String get medinan => 'مدنية';
-	@override String get meccan => 'مكية';
-	@override String get tafsir => 'التفسير';
-	@override String get manageTafsir => 'إدارة التفاسير';
-	@override String get noTafsir => 'لا يوجد تفسيرات محملة بعد، يرجى إضافة تفسير من صفحة التفسير';
-	@override String get chooseRiwayah => 'اختر رواية';
-	@override String get highQuality => 'جودة عالية';
-	@override String get lowQuality => 'جودة منخفضة';
-	@override String get confirmDelete => 'تأكيد الحذف';
-	@override String get confirmDeleteMessage => 'هل أنت متأكد أنك تريد حذف هذا العنصر؟';
-	@override String get downloading => 'جارٍ التحميل';
-	@override String get downloadingErrorMessage => 'حدث خطأ أثناء التحميل';
-	@override String get index => 'الفهرس';
-	@override String get bookmark => 'علامة';
-	@override String get saveBookmark => 'حفظ العلامة هنا';
-	@override String get goToBookmark => 'الذهاب إلى العلامة';
-	@override String get savedHere => 'تم الحفظ هنا';
-	@override String get savedInPage => 'تم الحفظ في الصفحة';
-	@override String get settings => 'الإعدادات';
-	@override String get themeMode => 'المظهر';
-	@override String get chooseThemeMode => 'اختيار المظهر';
-	@override String get light => 'فاتح';
-	@override String get dark => 'داكن';
-	@override String get language => 'اللغة';
-	@override String get languageOtherLanguage => 'Language';
-	@override String get chooseLanguage => 'اختر اللغة';
-	@override String get arabic => 'العربية';
-	@override String get arabicOtherLanguage => 'Arabic';
-	@override String get english => 'الإنجليزية';
-	@override String get englishOtherLanguage => 'English';
-	@override String get downloadRequired => 'التنزيل مطلوب';
-	@override String get fileDownloadMessage => 'يجب تنزيل بعض الملفات قبل استخدام هذا التطبيق.';
-	@override String get download => 'تنزيل';
-	@override String get fileSize => 'حجم الملف';
-	@override String get save => 'حفظ';
-	@override String get cancel => 'إلغاء';
-	@override String get chapter => 'السورة';
-	@override String get chapters => 'السور';
-	@override String get quarters => 'الأرباع';
-	@override String get comingSoon => 'قريبًا!';
-	@override String get comingSoonMessage => 'هذه الميزة لم يتم تنفيذها بعد. سيتم إضافتها في التحديث القادم.';
-	@override String get search => 'بحث';
-	@override String get page => 'الصفحة';
-	@override String get juz => 'الجزء';
-	@override String get surah => 'السورة';
-	@override String get ayah => 'الآية';
-	@override String get verse => 'الآية';
-	@override String get verses => 'الآيات';
-	@override String verseCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+
+	/// ar: 'ar'
+	String get languageCode => 'ar';
+
+	/// ar: 'التالي'
+	String get next => 'التالي';
+
+	/// ar: 'مدنية'
+	String get medinan => 'مدنية';
+
+	/// ar: 'مكية'
+	String get meccan => 'مكية';
+
+	/// ar: 'التفسير'
+	String get tafsir => 'التفسير';
+
+	/// ar: 'إدارة التفاسير'
+	String get manageTafsir => 'إدارة التفاسير';
+
+	/// ar: 'لا يوجد تفسيرات محملة بعد، يرجى إضافة تفسير من صفحة التفسير'
+	String get noTafsir => 'لا يوجد تفسيرات محملة بعد، يرجى إضافة تفسير من صفحة التفسير';
+
+	/// ar: 'اختر رواية'
+	String get chooseRiwayah => 'اختر رواية';
+
+	/// ar: 'جودة عالية'
+	String get highQuality => 'جودة عالية';
+
+	/// ar: 'جودة منخفضة'
+	String get lowQuality => 'جودة منخفضة';
+
+	/// ar: 'تأكيد الحذف'
+	String get confirmDelete => 'تأكيد الحذف';
+
+	/// ar: 'هل أنت متأكد أنك تريد حذف هذا العنصر؟'
+	String get confirmDeleteMessage => 'هل أنت متأكد أنك تريد حذف هذا العنصر؟';
+
+	/// ar: 'جارٍ التحميل'
+	String get downloading => 'جارٍ التحميل';
+
+	/// ar: 'حدث خطأ أثناء التحميل'
+	String get downloadingErrorMessage => 'حدث خطأ أثناء التحميل';
+
+	/// ar: 'الفهرس'
+	String get index => 'الفهرس';
+
+	/// ar: 'علامة'
+	String get bookmark => 'علامة';
+
+	/// ar: 'حفظ العلامة هنا'
+	String get saveBookmark => 'حفظ العلامة هنا';
+
+	/// ar: 'الذهاب إلى العلامة'
+	String get goToBookmark => 'الذهاب إلى العلامة';
+
+	/// ar: 'تم الحفظ هنا'
+	String get savedHere => 'تم الحفظ هنا';
+
+	/// ar: 'تم الحفظ في الصفحة'
+	String get savedInPage => 'تم الحفظ في الصفحة';
+
+	/// ar: 'الإعدادات'
+	String get settings => 'الإعدادات';
+
+	/// ar: 'المظهر'
+	String get themeMode => 'المظهر';
+
+	/// ar: 'اختيار المظهر'
+	String get chooseThemeMode => 'اختيار المظهر';
+
+	/// ar: 'فاتح'
+	String get light => 'فاتح';
+
+	/// ar: 'داكن'
+	String get dark => 'داكن';
+
+	/// ar: 'اللغة'
+	String get language => 'اللغة';
+
+	/// ar: 'Language'
+	String get languageOtherLanguage => 'Language';
+
+	/// ar: 'اختر اللغة'
+	String get chooseLanguage => 'اختر اللغة';
+
+	/// ar: 'العربية'
+	String get arabic => 'العربية';
+
+	/// ar: 'Arabic'
+	String get arabicOtherLanguage => 'Arabic';
+
+	/// ar: 'الإنجليزية'
+	String get english => 'الإنجليزية';
+
+	/// ar: 'English'
+	String get englishOtherLanguage => 'English';
+
+	/// ar: 'التنزيل مطلوب'
+	String get downloadRequired => 'التنزيل مطلوب';
+
+	/// ar: 'يجب تنزيل بعض الملفات قبل استخدام هذا التطبيق.'
+	String get fileDownloadMessage => 'يجب تنزيل بعض الملفات قبل استخدام هذا التطبيق.';
+
+	/// ar: 'تنزيل'
+	String get download => 'تنزيل';
+
+	/// ar: 'حجم الملف'
+	String get fileSize => 'حجم الملف';
+
+	/// ar: 'حفظ'
+	String get save => 'حفظ';
+
+	/// ar: 'إلغاء'
+	String get cancel => 'إلغاء';
+
+	/// ar: 'السورة'
+	String get chapter => 'السورة';
+
+	/// ar: 'السور'
+	String get chapters => 'السور';
+
+	/// ar: 'الأرباع'
+	String get quarters => 'الأرباع';
+
+	/// ar: 'قريبًا!'
+	String get comingSoon => 'قريبًا!';
+
+	/// ar: 'هذه الميزة لم يتم تنفيذها بعد. سيتم إضافتها في التحديث القادم.'
+	String get comingSoonMessage => 'هذه الميزة لم يتم تنفيذها بعد. سيتم إضافتها في التحديث القادم.';
+
+	/// ar: 'بحث'
+	String get search => 'بحث';
+
+	/// ar: 'الصفحة'
+	String get page => 'الصفحة';
+
+	/// ar: 'الجزء'
+	String get juz => 'الجزء';
+
+	/// ar: 'السورة'
+	String get surah => 'السورة';
+
+	/// ar: 'الآية'
+	String get ayah => 'الآية';
+
+	/// ar: 'الآية'
+	String get verse => 'الآية';
+
+	/// ar: 'الآيات'
+	String get verses => 'الآيات';
+
+	/// ar: '(one) {آية واحدة} (two) {آيتان} (few) {$n آيات} (other) {$n آية}'
+	String verseCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
 		one: 'آية واحدة',
 		two: 'آيتان',
 		few: '${n} آيات',
 		other: '${n} آية',
 	);
-	@override String get word => 'الكلمة';
-	@override String get retry => 'إعادة المحاولة';
-	@override String get downloadWaitingMessage => 'استثمر دقائق الانتظار بالذكر و الاستغفار';
-	@override late final _TranslationsExceptionsAr exceptions = _TranslationsExceptionsAr._(_root);
+
+	/// ar: 'الكلمة'
+	String get word => 'الكلمة';
+
+	/// ar: 'إعادة المحاولة'
+	String get retry => 'إعادة المحاولة';
+
+	/// ar: 'استثمر دقائق الانتظار بالذكر و الاستغفار'
+	String get downloadWaitingMessage => 'استثمر دقائق الانتظار بالذكر و الاستغفار';
+
+	late final Translations$exceptions$ar exceptions = Translations$exceptions$ar.internal(_root);
 }
 
 // Path: exceptions
-class _TranslationsExceptionsAr implements TranslationsExceptionsEn {
-	_TranslationsExceptionsAr._(this._root);
+class Translations$exceptions$ar {
+	Translations$exceptions$ar.internal(this._root);
 
-	final TranslationsAr _root; // ignore: unused_field
+	final Translations _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsExceptionsNetworkAr network = _TranslationsExceptionsNetworkAr._(_root);
-	@override late final _TranslationsExceptionsTimeoutAr timeout = _TranslationsExceptionsTimeoutAr._(_root);
-	@override late final _TranslationsExceptionsServerAr server = _TranslationsExceptionsServerAr._(_root);
-	@override late final _TranslationsExceptionsUnknownAr unknown = _TranslationsExceptionsUnknownAr._(_root);
-	@override late final _TranslationsExceptionsCustomAr custom = _TranslationsExceptionsCustomAr._(_root);
+	late final Translations$exceptions$network$ar network = Translations$exceptions$network$ar.internal(_root);
+	late final Translations$exceptions$timeout$ar timeout = Translations$exceptions$timeout$ar.internal(_root);
+	late final Translations$exceptions$server$ar server = Translations$exceptions$server$ar.internal(_root);
+	late final Translations$exceptions$unknown$ar unknown = Translations$exceptions$unknown$ar.internal(_root);
+	late final Translations$exceptions$custom$ar custom = Translations$exceptions$custom$ar.internal(_root);
 }
 
 // Path: exceptions.network
-class _TranslationsExceptionsNetworkAr implements TranslationsExceptionsNetworkEn {
-	_TranslationsExceptionsNetworkAr._(this._root);
+class Translations$exceptions$network$ar {
+	Translations$exceptions$network$ar.internal(this._root);
 
-	final TranslationsAr _root; // ignore: unused_field
+	final Translations _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'خطأ في الشبكة';
-	@override String get message => 'يرجى التحقق من اتصال الإنترنت.';
+
+	/// ar: 'خطأ في الشبكة'
+	String get title => 'خطأ في الشبكة';
+
+	/// ar: 'يرجى التحقق من اتصال الإنترنت.'
+	String get message => 'يرجى التحقق من اتصال الإنترنت.';
 }
 
 // Path: exceptions.timeout
-class _TranslationsExceptionsTimeoutAr implements TranslationsExceptionsTimeoutEn {
-	_TranslationsExceptionsTimeoutAr._(this._root);
+class Translations$exceptions$timeout$ar {
+	Translations$exceptions$timeout$ar.internal(this._root);
 
-	final TranslationsAr _root; // ignore: unused_field
+	final Translations _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'اتصال بطيء بالإنترنت';
-	@override String get message => 'يرجى التحقق من اتصال الإنترنت.';
+
+	/// ar: 'اتصال بطيء بالإنترنت'
+	String get title => 'اتصال بطيء بالإنترنت';
+
+	/// ar: 'يرجى التحقق من اتصال الإنترنت.'
+	String get message => 'يرجى التحقق من اتصال الإنترنت.';
 }
 
 // Path: exceptions.server
-class _TranslationsExceptionsServerAr implements TranslationsExceptionsServerEn {
-	_TranslationsExceptionsServerAr._(this._root);
+class Translations$exceptions$server$ar {
+	Translations$exceptions$server$ar.internal(this._root);
 
-	final TranslationsAr _root; // ignore: unused_field
+	final Translations _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'خطأ في الخادم';
-	@override String get message => 'حدث خطأ في الخادم.';
+
+	/// ar: 'خطأ في الخادم'
+	String get title => 'خطأ في الخادم';
+
+	/// ar: 'حدث خطأ في الخادم.'
+	String get message => 'حدث خطأ في الخادم.';
 }
 
 // Path: exceptions.unknown
-class _TranslationsExceptionsUnknownAr implements TranslationsExceptionsUnknownEn {
-	_TranslationsExceptionsUnknownAr._(this._root);
+class Translations$exceptions$unknown$ar {
+	Translations$exceptions$unknown$ar.internal(this._root);
 
-	final TranslationsAr _root; // ignore: unused_field
+	final Translations _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'خطأ غير معروف';
-	@override String get message => 'حدث خطأ غير معروف.';
+
+	/// ar: 'خطأ غير معروف'
+	String get title => 'خطأ غير معروف';
+
+	/// ar: 'حدث خطأ غير معروف.'
+	String get message => 'حدث خطأ غير معروف.';
 }
 
 // Path: exceptions.custom
-class _TranslationsExceptionsCustomAr implements TranslationsExceptionsCustomEn {
-	_TranslationsExceptionsCustomAr._(this._root);
+class Translations$exceptions$custom$ar {
+	Translations$exceptions$custom$ar.internal(this._root);
 
-	final TranslationsAr _root; // ignore: unused_field
+	final Translations _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'خطأ';
-	@override String get message => 'حدث خطأ.';
+
+	/// ar: 'خطأ'
+	String get title => 'خطأ';
+
+	/// ar: 'حدث خطأ.'
+	String get message => 'حدث خطأ.';
 }
 
-/// Flat map(s) containing all translations.
+/// The flat map containing all translations for locale <ar>.
 /// Only for edge cases! For simple maps, use the map function of this library.
-extension on TranslationsAr {
+///
+/// The Dart AOT compiler has issues with very large switch statements,
+/// so the map is split into smaller functions (512 entries each).
+extension on Translations {
 	dynamic _flatMapFunction(String path) {
-		switch (path) {
-			case 'languageCode': return 'ar';
-			case 'next': return 'التالي';
-			case 'medinan': return 'مدنية';
-			case 'meccan': return 'مكية';
-			case 'tafsir': return 'التفسير';
-			case 'manageTafsir': return 'إدارة التفاسير';
-			case 'noTafsir': return 'لا يوجد تفسيرات محملة بعد، يرجى إضافة تفسير من صفحة التفسير';
-			case 'chooseRiwayah': return 'اختر رواية';
-			case 'highQuality': return 'جودة عالية';
-			case 'lowQuality': return 'جودة منخفضة';
-			case 'confirmDelete': return 'تأكيد الحذف';
-			case 'confirmDeleteMessage': return 'هل أنت متأكد أنك تريد حذف هذا العنصر؟';
-			case 'downloading': return 'جارٍ التحميل';
-			case 'downloadingErrorMessage': return 'حدث خطأ أثناء التحميل';
-			case 'index': return 'الفهرس';
-			case 'bookmark': return 'علامة';
-			case 'saveBookmark': return 'حفظ العلامة هنا';
-			case 'goToBookmark': return 'الذهاب إلى العلامة';
-			case 'savedHere': return 'تم الحفظ هنا';
-			case 'savedInPage': return 'تم الحفظ في الصفحة';
-			case 'settings': return 'الإعدادات';
-			case 'themeMode': return 'المظهر';
-			case 'chooseThemeMode': return 'اختيار المظهر';
-			case 'light': return 'فاتح';
-			case 'dark': return 'داكن';
-			case 'language': return 'اللغة';
-			case 'languageOtherLanguage': return 'Language';
-			case 'chooseLanguage': return 'اختر اللغة';
-			case 'arabic': return 'العربية';
-			case 'arabicOtherLanguage': return 'Arabic';
-			case 'english': return 'الإنجليزية';
-			case 'englishOtherLanguage': return 'English';
-			case 'downloadRequired': return 'التنزيل مطلوب';
-			case 'fileDownloadMessage': return 'يجب تنزيل بعض الملفات قبل استخدام هذا التطبيق.';
-			case 'download': return 'تنزيل';
-			case 'fileSize': return 'حجم الملف';
-			case 'save': return 'حفظ';
-			case 'cancel': return 'إلغاء';
-			case 'chapter': return 'السورة';
-			case 'chapters': return 'السور';
-			case 'quarters': return 'الأرباع';
-			case 'comingSoon': return 'قريبًا!';
-			case 'comingSoonMessage': return 'هذه الميزة لم يتم تنفيذها بعد. سيتم إضافتها في التحديث القادم.';
-			case 'search': return 'بحث';
-			case 'page': return 'الصفحة';
-			case 'juz': return 'الجزء';
-			case 'surah': return 'السورة';
-			case 'ayah': return 'الآية';
-			case 'verse': return 'الآية';
-			case 'verses': return 'الآيات';
-			case 'verseCount': return ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
-				one: 'آية واحدة',
-				two: 'آيتان',
-				few: '${n} آيات',
-				other: '${n} آية',
-			);
-			case 'word': return 'الكلمة';
-			case 'retry': return 'إعادة المحاولة';
-			case 'downloadWaitingMessage': return 'استثمر دقائق الانتظار بالذكر و الاستغفار';
-			case 'exceptions.network.title': return 'خطأ في الشبكة';
-			case 'exceptions.network.message': return 'يرجى التحقق من اتصال الإنترنت.';
-			case 'exceptions.timeout.title': return 'اتصال بطيء بالإنترنت';
-			case 'exceptions.timeout.message': return 'يرجى التحقق من اتصال الإنترنت.';
-			case 'exceptions.server.title': return 'خطأ في الخادم';
-			case 'exceptions.server.message': return 'حدث خطأ في الخادم.';
-			case 'exceptions.unknown.title': return 'خطأ غير معروف';
-			case 'exceptions.unknown.message': return 'حدث خطأ غير معروف.';
-			case 'exceptions.custom.title': return 'خطأ';
-			case 'exceptions.custom.message': return 'حدث خطأ.';
-			default: return null;
-		}
+		return switch (path) {
+			'languageCode' => 'ar',
+			'next' => 'التالي',
+			'medinan' => 'مدنية',
+			'meccan' => 'مكية',
+			'tafsir' => 'التفسير',
+			'manageTafsir' => 'إدارة التفاسير',
+			'noTafsir' => 'لا يوجد تفسيرات محملة بعد، يرجى إضافة تفسير من صفحة التفسير',
+			'chooseRiwayah' => 'اختر رواية',
+			'highQuality' => 'جودة عالية',
+			'lowQuality' => 'جودة منخفضة',
+			'confirmDelete' => 'تأكيد الحذف',
+			'confirmDeleteMessage' => 'هل أنت متأكد أنك تريد حذف هذا العنصر؟',
+			'downloading' => 'جارٍ التحميل',
+			'downloadingErrorMessage' => 'حدث خطأ أثناء التحميل',
+			'index' => 'الفهرس',
+			'bookmark' => 'علامة',
+			'saveBookmark' => 'حفظ العلامة هنا',
+			'goToBookmark' => 'الذهاب إلى العلامة',
+			'savedHere' => 'تم الحفظ هنا',
+			'savedInPage' => 'تم الحفظ في الصفحة',
+			'settings' => 'الإعدادات',
+			'themeMode' => 'المظهر',
+			'chooseThemeMode' => 'اختيار المظهر',
+			'light' => 'فاتح',
+			'dark' => 'داكن',
+			'language' => 'اللغة',
+			'languageOtherLanguage' => 'Language',
+			'chooseLanguage' => 'اختر اللغة',
+			'arabic' => 'العربية',
+			'arabicOtherLanguage' => 'Arabic',
+			'english' => 'الإنجليزية',
+			'englishOtherLanguage' => 'English',
+			'downloadRequired' => 'التنزيل مطلوب',
+			'fileDownloadMessage' => 'يجب تنزيل بعض الملفات قبل استخدام هذا التطبيق.',
+			'download' => 'تنزيل',
+			'fileSize' => 'حجم الملف',
+			'save' => 'حفظ',
+			'cancel' => 'إلغاء',
+			'chapter' => 'السورة',
+			'chapters' => 'السور',
+			'quarters' => 'الأرباع',
+			'comingSoon' => 'قريبًا!',
+			'comingSoonMessage' => 'هذه الميزة لم يتم تنفيذها بعد. سيتم إضافتها في التحديث القادم.',
+			'search' => 'بحث',
+			'page' => 'الصفحة',
+			'juz' => 'الجزء',
+			'surah' => 'السورة',
+			'ayah' => 'الآية',
+			'verse' => 'الآية',
+			'verses' => 'الآيات',
+			'verseCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'آية واحدة', two: 'آيتان', few: '${n} آيات', other: '${n} آية', ), 
+			'word' => 'الكلمة',
+			'retry' => 'إعادة المحاولة',
+			'downloadWaitingMessage' => 'استثمر دقائق الانتظار بالذكر و الاستغفار',
+			'exceptions.network.title' => 'خطأ في الشبكة',
+			'exceptions.network.message' => 'يرجى التحقق من اتصال الإنترنت.',
+			'exceptions.timeout.title' => 'اتصال بطيء بالإنترنت',
+			'exceptions.timeout.message' => 'يرجى التحقق من اتصال الإنترنت.',
+			'exceptions.server.title' => 'خطأ في الخادم',
+			'exceptions.server.message' => 'حدث خطأ في الخادم.',
+			'exceptions.unknown.title' => 'خطأ غير معروف',
+			'exceptions.unknown.message' => 'حدث خطأ غير معروف.',
+			'exceptions.custom.title' => 'خطأ',
+			'exceptions.custom.message' => 'حدث خطأ.',
+			_ => null,
+		};
 	}
 }
-
