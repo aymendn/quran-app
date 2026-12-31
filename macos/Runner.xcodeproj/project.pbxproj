@@ -410,7 +410,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.quranApp.RunnerTests;
+				PRODUCT_BUNDLE_IDENTIFIER = net.quranread.quran.RunnerTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/quran_app.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/quran_app";
@@ -424,7 +424,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.quranApp.RunnerTests;
+				PRODUCT_BUNDLE_IDENTIFIER = net.quranread.quran.RunnerTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/quran_app.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/quran_app";
@@ -438,7 +438,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.quranApp.RunnerTests;
+				PRODUCT_BUNDLE_IDENTIFIER = net.quranread.quran.RunnerTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/quran_app.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/quran_app";

@@ -112,8 +112,8 @@ jobs:
           flutter build linux --release --no-pub
           bundle=build/linux/x64/release/bundle
           ln -s quran_app "$bundle/AppRun"
-          cp linux/com.example.quran_app.desktop "$bundle/"
-          cp linux/icons/512.png "$bundle/com.example.quran_app.png"
+          cp linux/net.quranread.quran.desktop "$bundle/"
+          cp linux/icons/512.png "$bundle/net.quranread.quran.png"
           curl -fsSL --retry 3 -o appimagetool https://github.com/AppImage/appimagetool/releases/download/1.9.1/appimagetool-x86_64.AppImage
           echo 'ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0  appimagetool' | sha256sum -c -
           chmod +x appimagetool

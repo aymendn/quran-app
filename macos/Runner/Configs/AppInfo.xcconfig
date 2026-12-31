@@ -8,7 +8,7 @@
 PRODUCT_NAME = quran_app
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.example.quranApp
+PRODUCT_BUNDLE_IDENTIFIER = net.quranread.quran
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2024 com.example. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2024 quranread.net. All rights reserved.
