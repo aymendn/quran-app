@@ -30,9 +30,9 @@
   unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
 }
 
-/* The colors of the app, from lib/theme/colors.dart */
+/* The colors of the app, from lib/theme/colors.dart. Light until a dark theme is picked. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --emerald: #0d3d32;
   --ivory: #f2ecd9;
   --surface: #fff;
@@ -47,18 +47,17 @@
   --between: clamp(10rem, 30vh, 20rem);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --surface: #0e0e0e;
-    --ink: #ededed;
-    --ink-soft: #a6a6a6;
-    --stroke: #262626;
-    --stroke-strong: #3d3d3d;
-    --logo: var(--ivory);
-    --button: #ededed;
-    --on-button: #111;
-    --shade: rgb(0 0 0 / 0.8);
-  }
+:root[data-dark] {
+  color-scheme: dark;
+  --surface: #0e0e0e;
+  --ink: #ededed;
+  --ink-soft: #a6a6a6;
+  --stroke: #262626;
+  --stroke-strong: #3d3d3d;
+  --logo: var(--ivory);
+  --button: #ededed;
+  --on-button: #111;
+  --shade: rgb(0 0 0 / 0.8);
 }
 
 * {
@@ -82,6 +81,7 @@ body {
   color: var(--ink);
   font: 400 1.125rem/1.6 'Google Sans', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s;
 }
 
 h1,

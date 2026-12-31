@@ -14,6 +14,7 @@ export const text = {
     download: 'Download',
     downloadFor: 'Download for',
     theme: 'Theme of the app',
+    darkMode: 'Switch between light and dark',
     reader: {
       title: 'Tafsir beside the page',
       body: 'Choose an ayah and its commentary opens next to the Mushaf, so you never lose your place.',
@@ -50,6 +51,7 @@ export const text = {
     download: 'تنزيل',
     downloadFor: 'تنزيل لنظام',
     theme: 'مظهر التطبيق',
+    darkMode: 'التبديل بين الفاتح والداكن',
     reader: {
       title: 'التفسير بجانب الصفحة',
       body: 'اختر آية ليظهر تفسيرها بجوار المصحف، دون أن تفقد موضعك.',

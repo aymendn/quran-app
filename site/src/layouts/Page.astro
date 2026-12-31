@@ -24,9 +24,16 @@ const image = url(`/og-${lang}.png`);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" />
+    <script is:inline>
+      // Before anything is drawn, or a dark page would open with a white flash
+      try {
+        if (/dark/i.test(localStorage.getItem('theme'))) {
+          document.documentElement.dataset.dark = '';
+          document.querySelector('[name=theme-color]').content = '#0e0e0e';
+        }
+      } catch {}
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={lang === 'ar' ? arabic : latin} as="font" type="font/woff2" crossorigin />

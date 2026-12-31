@@ -30,6 +30,15 @@ const about = {
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(about)} />
 
   <header>
+    <button class="dark-mode" type="button" aria-label={t.darkMode} title={t.darkMode}>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" />
+        <g class="sun">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" />
+        </g>
+      </svg>
+    </button>
     <a href={t.other.path} lang={t.other.lang} hreflang={t.other.lang}>{t.other.label}</a>
   </header>
 
@@ -75,8 +84,37 @@ const about = {
     position: absolute;
     inset: 0 0 auto;
     display: flex;
+    align-items: center;
     justify-content: flex-end;
+    gap: 0.75rem;
     padding: 1.25rem 1.5rem;
+  }
+
+  .dark-mode {
+    display: grid;
+    padding: 0.7rem;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+
+  .dark-mode:hover {
+    color: var(--ink);
+  }
+
+  .dark-mode svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  :global(:root:not([data-dark])) .sun,
+  :global(:root[data-dark]) .moon {
+    display: none;
   }
 
   header a {
