@@ -2,6 +2,7 @@
   "name": "quran-site",
   "type": "module",
   "private": true,
+  "packageManager": "pnpm@12.21.0",
   "engines": {
     "node": ">=22.12.0"
   },
