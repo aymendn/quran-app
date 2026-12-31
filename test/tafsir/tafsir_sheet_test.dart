@@ -11,6 +11,7 @@ import 'package:quran_app/features/home/presentation/home_controller.dart';
 import 'package:quran_app/features/home/presentation/jump_controller.dart';
 import 'package:quran_app/features/library/content_item.dart';
 import 'package:quran_app/features/library/library_providers.dart';
+import 'package:quran_app/features/tafsir/presentation/single_tafsir_section.dart';
 import 'package:quran_app/features/tafsir/presentation/tafsir_bottom_sheet.dart';
 import 'package:quran_app/features/tafsir/presentation/tafsir_controller.dart';
 import 'package:quran_app/features/tafsir/presentation/tafsir_page_strip.dart';
@@ -115,6 +116,29 @@ void main() {
       next = verses.last + 1;
     }
     expect(next, 6236);
+  });
+
+  testWidgets('writes the tafsir right to left in English', (tester) async {
+    LocaleSettings.setLocaleSync(AppLocale.en);
+    const text = '﴿هو الذي يصوركم﴾ من كامل الخلق.';
+    final tafsir = ContentItem.fromJson(const {
+      'id': 'tafsir.sa3dy',
+      'type': 'tafsir',
+      'version': 1,
+      'name': {'arabic': 'تفسير السعدي', 'english': "Tafsir Al-Sa'di"},
+    });
+    await tester.pumpWidget(
+      TranslationProvider(
+        child: MaterialApp(
+          theme: AppTheme.build(AppThemeOption.light, AccentColors.emerald),
+          home: Scaffold(body: SingleTafsirSection(tafsir, text)),
+        ),
+      ),
+    );
+    expect(
+      tester.widget<Text>(find.text(text)).textDirection,
+      TextDirection.rtl,
+    );
   });
 
   for (final locale in AppLocale.values) {

@@ -34,6 +34,8 @@ class SingleTafsirSection extends StatelessWidget {
           ),
           child: Text(
             text,
+            // Always in Arabic, whatever the language of the app
+            textDirection: TextDirection.rtl,
             style: context.textTheme.bodyMedium?.copyWith(
               height: 1.5,
               fontSize: 18,
