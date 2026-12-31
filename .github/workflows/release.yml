@@ -55,7 +55,7 @@ jobs:
           - platform: linux
             runner: ubuntu-22.04
           - platform: macos
-            runner: macos-15
+            runner: macos-26
     runs-on: ${{ matrix.runner }}
     env:
       VERSION: ${{ needs.prepare.outputs.version }}
@@ -96,7 +96,7 @@ jobs:
           trap 'rm -f "$RELEASE_KEYSTORE"' EXIT
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RELEASE_KEYSTORE"
           unset ANDROID_KEYSTORE_BASE64
-          flutter build apk --release --no-pub
+          flutter build apk --release
           cp build/app/outputs/flutter-apk/app-release.apk "dist/Quran-$VERSION-android.apk"
 
       - name: Build Windows ZIP
@@ -122,7 +122,7 @@ jobs:
       - name: Build macOS DMG
         if: matrix.platform == 'macos'
         run: |
-          flutter build macos --release --no-pub
+          flutter build macos --release
           mkdir dmg
           ditto build/macos/Build/Products/Release/quran_app.app dmg/Quran.app
           ln -s /Applications dmg/Applications
