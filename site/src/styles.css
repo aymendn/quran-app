@@ -1,0 +1,134 @@
+@font-face {
+  font-family: 'Google Sans';
+  src: url('./assets/fonts/google-sans-Regular-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-017F, U+02BB-02BF, U+2010-2026;
+}
+
+@font-face {
+  font-family: 'Google Sans';
+  src: url('./assets/fonts/google-sans-Medium-latin.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-017F, U+02BB-02BF, U+2010-2026;
+}
+
+@font-face {
+  font-family: 'Google Sans';
+  src: url('./assets/fonts/google-sans-Regular-arabic.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Google Sans';
+  src: url('./assets/fonts/google-sans-Medium-arabic.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+/* The colors of the app, from lib/theme/colors.dart */
+:root {
+  color-scheme: light dark;
+  --emerald: #0d3d32;
+  --ivory: #f2ecd9;
+  --surface: #fff;
+  --ink: #161616;
+  --ink-soft: #595959;
+  --stroke: #e8e8e8;
+  --stroke-strong: #cfcfcf;
+  --logo: var(--emerald);
+  --button: var(--emerald);
+  --on-button: #fff;
+  --shade: rgb(0 0 0 / 0.28);
+  --between: clamp(10rem, 30vh, 20rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #0e0e0e;
+    --ink: #ededed;
+    --ink-soft: #a6a6a6;
+    --stroke: #262626;
+    --stroke-strong: #3d3d3d;
+    --logo: var(--ivory);
+    --button: #ededed;
+    --on-button: #111;
+    --shade: rgb(0 0 0 / 0.8);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  overflow-x: clip;
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 1.125rem/1.6 'Google Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2 {
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 1.4rem + 4.6vw, 5rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Letters are joined in Arabic, and stand taller */
+:lang(ar) :is(h1, h2) {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+:lang(ar) body {
+  line-height: 1.85;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.words {
+  max-width: 27rem;
+}
+
+.words p {
+  margin-top: 1.25rem;
+  color: var(--ink-soft);
+}

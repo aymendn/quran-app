@@ -1,0 +1,40 @@
+---
+import Logo from '../components/Logo.astro';
+import Page from '../layouts/Page.astro';
+import { text } from '../lib/i18n';
+---
+
+<Page lang="en" title={text.en.missing.title}>
+  <main>
+    <div class="mark"><Logo written /></div>
+    {
+      [text.en, text.ar].map((t) => (
+        <div lang={t === text.ar ? 'ar' : 'en'} dir={t.dir}>
+          <h1>{t.missing.title}</h1>
+          <a href={t.path}>{t.missing.back}</a>
+        </div>
+      ))
+    }
+  </main>
+</Page>
+
+<style>
+  main {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 3rem;
+    min-height: 100svh;
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .mark {
+    width: 6rem;
+  }
+
+  h1 {
+    margin-bottom: 0.75rem;
+    font-size: 1.75rem;
+  }
+</style>

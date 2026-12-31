@@ -1,0 +1,83 @@
+---
+import { eye, leftDot, page, pen, qaf, rightDot } from '../lib/logo';
+
+interface Props {
+  /** Writes the logo when the page opens, as the app does. */
+  written?: boolean;
+}
+const { written = false } = Astro.props;
+const id = written ? 'logo-written' : 'logo';
+---
+
+<svg viewBox="0 0 240 240" class:list={['logo', { written }]} aria-hidden="true">
+  <clipPath id={`${id}-qaf`}><path d={qaf} /></clipPath>
+  <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
+    <path d={page} fill="#fff" />
+    <g clip-path={`url(#${id}-qaf)`}>
+      <path class="pen" d={pen} pathLength="1" />
+    </g>
+    <path d={eye} fill="#fff" />
+    <path class="dot" d={rightDot} />
+    <path class="dot last" d={leftDot} />
+  </mask>
+  <rect width="240" height="240" fill="currentColor" mask={`url(#${id}-ink)`} />
+</svg>
+
+<style>
+  .logo {
+    display: block;
+    color: var(--logo);
+  }
+
+  .pen {
+    fill: none;
+    stroke: #000;
+    stroke-width: 36;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .dot {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .written {
+      animation: page 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    .written .pen {
+      stroke-dasharray: 1 2;
+      animation: write 1.3s 0.3s cubic-bezier(0.65, 0, 0.35, 1) backwards;
+    }
+
+    .written .dot {
+      animation: dot 0.35s 1.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    }
+
+    .written .dot.last {
+      animation-delay: 1.6s;
+    }
+  }
+
+  @keyframes page {
+    from {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+  }
+
+  @keyframes write {
+    from {
+      /* Past the round end of the pen, which would show as a spot */
+      stroke-dashoffset: 1.12;
+    }
+  }
+
+  @keyframes dot {
+    from {
+      transform: scale(0);
+    }
+  }
+</style>

@@ -1,0 +1,113 @@
+---
+import { getImage } from 'astro:assets';
+import { text, type Lang } from '../lib/i18n';
+import { screens } from '../lib/themes';
+import Themes from './Themes.astro';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = text[lang].reader;
+const shots = await screens('desktop', lang, (src) =>
+  getImage({ src, widths: [800, 1330, 1900, 2660], format: 'webp', quality: 82 }),
+);
+const srcsets = Object.fromEntries(
+  Object.entries(shots).map(([theme, shot]) => [theme, shot.srcSet.attribute]),
+);
+---
+
+<section class="reader">
+  <div class="words">
+    <h2>{t.title}</h2>
+    <p>{t.body}</p>
+  </div>
+  <div class="show">
+    <Themes lang={lang} name="reader-theme" />
+    <div class="window">
+      <img
+        src={shots.light.src}
+        srcset={srcsets.light}
+        sizes="(min-width: 1360px) 1240px, 92vw"
+        width="2660"
+        height="1596"
+        alt={t.alt}
+        loading="lazy"
+        decoding="async"
+        data-srcsets={JSON.stringify(srcsets)}
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .reader {
+    display: grid;
+    justify-items: center;
+    gap: clamp(3.5rem, 9vh, 6rem);
+  }
+
+  .words {
+    text-align: center;
+  }
+
+  .show {
+    display: grid;
+    justify-items: center;
+    gap: 1.75rem;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .window {
+    position: relative;
+    overflow: hidden;
+    width: min(92vw, 1240px);
+    border-radius: clamp(8px, 1.2vw, 16px);
+    box-shadow:
+      0 0 0 1px var(--stroke),
+      0 50px 100px -50px var(--shade);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .window {
+        animation: open linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 45%;
+      }
+    }
+  }
+
+  @keyframes open {
+    from {
+      transform: perspective(1600px) translateY(6%) rotateX(14deg) scale(0.88);
+    }
+  }
+</style>
+
+<script>
+  import { onTheme } from '../lib/theme-switch';
+
+  const image = document.querySelector<HTMLImageElement>('.window img')!;
+  const srcsets = JSON.parse(image.dataset.srcsets!);
+
+  onTheme(async (theme, isLatest) => {
+    const next = new Image();
+    next.sizes = image.sizes;
+    next.srcset = srcsets[theme];
+    await next.decode();
+    if (!isLatest()) return;
+
+    // The old one fades away over the new one
+    const old = image.cloneNode() as HTMLImageElement;
+    old.alt = '';
+    Object.assign(old.style, { position: 'absolute', inset: '0' });
+    image.after(old);
+    image.srcset = next.srcset;
+    await image.decode().catch(() => {});
+    await old.animate({ opacity: [1, 0] }, { duration: 250, easing: 'ease-out' }).finished;
+    old.remove();
+  });
+</script>

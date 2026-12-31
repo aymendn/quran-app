@@ -1,0 +1,263 @@
+---
+import { getImage } from 'astro:assets';
+import { text, type Lang } from '../lib/i18n';
+import ayahs from '../lib/ayahs.json';
+import { screens } from '../lib/themes';
+import Themes from './Themes.astro';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = text[lang].memorize;
+
+const load = (screen: 'hidden' | 'shown') =>
+  screens(screen, lang, async (src) => (await getImage({ src, format: 'webp', quality: 86 })).src);
+const hidden = await load('hidden');
+const shown = await load('shown');
+
+/** Puts a part of the page with every ayah shown at its own place. */
+const place = ([x, y, w, h]: number[]) =>
+  [
+    `left:${x * 100}%`,
+    `top:${y * 100}%`,
+    `width:${w * 100}%`,
+    `height:${h * 100}%`,
+    `background-size:${100 / w}% ${100 / h}%`,
+    `background-position:${(x / (1 - w)) * 100}% ${(y / (1 - h)) * 100}%`,
+  ].join(';');
+
+/** Where the app has its buttons. They are the other way round in Arabic. */
+const button = (x: number) => [lang === 'ar' ? 1 - x - 0.11 : x, 0.913, 0.11, 0.052];
+const undo = button(0.175);
+const all = button(0.287);
+
+/** An ayah on two lines is read one line after the other. */
+const timed = ayahs.map((pieces) => {
+  const total = pieces.reduce((sum, [, , w]) => sum + w, 0);
+  const time = Math.min(1100, 450 + total * 500);
+  let before = 0;
+  return pieces.map((piece) => {
+    const delay = (before / total) * time;
+    before += piece[2];
+    return { piece, delay, time: (piece[2] / total) * time };
+  });
+});
+---
+
+<section class="memorize">
+  <div class="words">
+    <h2>{t.title}</h2>
+    <p>{t.body}</p>
+  </div>
+
+  <div class="show">
+    <Themes lang={lang} name="phone-theme" />
+    <div
+      class="phone"
+      role="group"
+      aria-label={t.page}
+      data-shown={t.shown}
+      data-screens={JSON.stringify({ hidden, shown })}
+      style={`--hidden:url(${hidden.light});--shown:url(${shown.light})`}
+    >
+      <div class="screen">
+        {
+          timed.map((pieces) => (
+            <div class="ayah">
+              {pieces.map(({ piece, delay, time }) => (
+                <i style={`${place(piece)};--delay:${delay.toFixed()}ms;--time:${time.toFixed()}ms`} />
+              ))}
+            </div>
+          ))
+        }
+        <i class="state undo" style={place(undo)}></i>
+        <i class="state all" style={place(all)}></i>
+        <button class="next" type="button" aria-label={t.next}></button>
+        <button class="undo" type="button" aria-label={t.undo} style={place(undo)}></button>
+        <button class="all" type="button" aria-label={t.all} style={place(all)}></button>
+      </div>
+      <span class="hidden" role="status"></span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .memorize {
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    gap: clamp(3.5rem, 9vh, 6rem);
+    width: min(100% - 3rem, 1040px);
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  @media (min-width: 860px) {
+    .memorize {
+      grid-template-columns: 1fr auto;
+      justify-items: start;
+      text-align: start;
+      gap: 6rem;
+    }
+  }
+
+  .show {
+    display: grid;
+    justify-items: center;
+    gap: 1.75rem;
+  }
+
+  .phone {
+    position: relative;
+    width: min(82vw, 360px);
+    padding: 9px;
+    border-radius: 54px;
+    background: #101010;
+    box-shadow:
+      0 0 0 1px var(--stroke-strong),
+      0 50px 100px -40px var(--shade);
+  }
+
+  .phone::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: 20px;
+    left: 50%;
+    width: 27%;
+    height: 24px;
+    border-radius: 12px;
+    background: #101010;
+    translate: -50%;
+  }
+
+  .screen {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 390 / 806;
+    border-radius: 45px;
+    background: var(--hidden) 0 0 / 100% 100%;
+  }
+
+  .screen > *,
+  i {
+    position: absolute;
+  }
+
+  .ayah {
+    inset: 0;
+  }
+
+  i {
+    background-image: var(--shown);
+    background-repeat: no-repeat;
+  }
+
+  /* Uncovered from right to left behind a soft edge, as it is read */
+  .ayah i {
+    mask: linear-gradient(to left, #000 46%, transparent 54%) 0 0 / 220% 100% no-repeat;
+    transition: mask-position 0.2s;
+  }
+
+  .ayah.shown i {
+    mask-position: 100% 0;
+    transition: mask-position var(--time) var(--delay) ease-in-out;
+  }
+
+  .state {
+    visibility: hidden;
+  }
+
+  .some .state.undo,
+  .every .state.all {
+    visibility: visible;
+  }
+
+  button {
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .next {
+    inset: 0;
+    border-radius: 45px;
+  }
+
+  .next:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .hidden {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ayah i,
+    .ayah.shown i {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { onTheme } from '../lib/theme-switch';
+
+  const phone = document.querySelector<HTMLElement>('.phone')!;
+  const ayahs = [...phone.querySelectorAll('.ayah')];
+  const status = phone.querySelector('[role=status]')!;
+  let shown = 0;
+  let touched = false;
+
+  function show(count: number) {
+    shown = Math.max(0, Math.min(count, ayahs.length));
+    ayahs.forEach((ayah, i) => ayah.classList.toggle('shown', i < shown));
+    phone.classList.toggle('some', shown > 0);
+    phone.classList.toggle('every', shown === ayahs.length);
+  }
+
+  function press(name: string, next: () => number) {
+    phone.querySelector(`button.${name}`)!.addEventListener('click', () => {
+      touched = true;
+      show(next());
+      status.textContent = `${shown} ${phone.dataset.shown} ${ayahs.length}`;
+    });
+  }
+
+  const isDone = () => shown === ayahs.length;
+  press('next', () => (isDone() ? 0 : shown + 1));
+  press('undo', () => shown - 1);
+  press('all', () => (isDone() ? 0 : ayahs.length));
+
+  const screens = JSON.parse(phone.dataset.screens!);
+  onTheme(async (theme, isLatest) => {
+    const urls = { hidden: screens.hidden[theme], shown: screens.shown[theme] };
+    await Promise.all(
+      Object.values(urls).map((url) => {
+        const image = new Image();
+        image.src = url;
+        return image.decode();
+      }),
+    );
+    if (!isLatest()) return;
+    for (const [name, url] of Object.entries(urls)) {
+      phone.style.setProperty(`--${name}`, `url(${url})`);
+    }
+  });
+
+  // The first ayah comes by itself, to show what a tap does
+  new IntersectionObserver(
+    ([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      setTimeout(() => touched || show(1), 500);
+    },
+    { threshold: 0.6 },
+  ).observe(phone);
+</script>

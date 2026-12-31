@@ -1,0 +1,253 @@
+---
+import Page from '../layouts/Page.astro';
+import { downloads, releases } from '../lib/release';
+import { repo, text, type Lang } from '../lib/i18n';
+import Logo from './Logo.astro';
+import Memorize from './Memorize.astro';
+import Reader from './Reader.astro';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = text[lang];
+const files = await downloads(lang);
+
+const about = {
+  '@context': 'https://schema.org',
+  '@type': 'MobileApplication',
+  name: t.name,
+  description: t.description,
+  url: new URL(t.path, Astro.site).href,
+  image: new URL(`/og-${lang}.png`, Astro.site).href,
+  applicationCategory: 'ReferenceApplication',
+  operatingSystem: 'Android, Windows, macOS, Linux',
+  inLanguage: ['ar', 'en'],
+  downloadUrl: releases,
+  sameAs: repo,
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+};
+---
+
+<Page lang={lang} title={t.title} description={t.description} path={t.path}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(about)} />
+
+  <header>
+    <a href={t.other.path} lang={t.other.lang} hreflang={t.other.lang}>{t.other.label}</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="mark"><Logo written /></div>
+      <h1>{t.headline}</h1>
+      <p>{t.lead}</p>
+      <a class="button" href="#download" data-label={t.downloadFor}>{t.download}</a>
+    </section>
+
+    <Reader lang={lang} />
+    <Memorize lang={lang} />
+
+    <p class="more">{t.more}</p>
+
+    <section class="get" id="download">
+      <div class="mark"><Logo /></div>
+      <h2>{t.get.title}</h2>
+      <ul>
+        {
+          files.map((file) => (
+            <li>
+              <a href={file.url} data-platform={file.id}>
+                <span>{file.name}</span>
+                {file.size && <small dir="ltr">{file.size}</small>}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p>{t.get.note}</p>
+      <footer>
+        <a href={releases}>{t.get.releases}</a>
+        <a href={repo}>{t.get.source}</a>
+      </footer>
+    </section>
+  </main>
+</Page>
+
+<style>
+  header {
+    position: absolute;
+    inset: 0 0 auto;
+    display: flex;
+    justify-content: flex-end;
+    padding: 1.25rem 1.5rem;
+  }
+
+  header a {
+    padding: 0.5rem;
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+
+  header a:hover {
+    color: var(--ink);
+  }
+
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--between);
+  }
+
+  .hero {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    min-height: 100svh;
+    padding: 6rem 1.5rem;
+    text-align: center;
+  }
+
+  .hero .mark {
+    width: clamp(6.5rem, 12vw, 9rem);
+    margin-bottom: clamp(2.5rem, 7vh, 4.5rem);
+  }
+
+  .hero h1 {
+    max-width: 13ch;
+  }
+
+  .hero p {
+    max-width: 29rem;
+    margin-top: 1.75rem;
+    color: var(--ink-soft);
+  }
+
+  .button {
+    margin-top: 2.75rem;
+    padding: 0.9rem 2rem;
+    border-radius: 999px;
+    background: var(--button);
+    color: var(--on-button);
+    font-weight: 500;
+    text-decoration: none;
+    transition: scale 0.15s;
+  }
+
+  .button:active {
+    scale: 0.97;
+  }
+
+  .button:focus-visible {
+    outline-color: var(--button);
+  }
+
+  .more {
+    max-width: 24ch;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+    font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.6rem);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .more:lang(ar) {
+    max-width: 30ch;
+    line-height: 1.7;
+    letter-spacing: 0;
+  }
+
+  .get {
+    --logo: var(--ivory);
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    min-height: 100svh;
+    padding: 8rem 1.5rem 2.5rem;
+    background: var(--emerald);
+    color: var(--ivory);
+    text-align: center;
+  }
+
+  .get .mark {
+    width: 4.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  ul {
+    display: grid;
+    width: min(100%, 24rem);
+    margin-top: 3.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  li a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 1rem 0.25rem;
+    font-size: 1.375rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  li a:not(:has(small)) {
+    justify-content: center;
+  }
+
+  li a:hover span {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  small,
+  .get p,
+  footer {
+    color: rgb(242 236 217 / 0.72);
+    font-size: 1rem;
+    font-weight: 400;
+  }
+
+  .get p {
+    max-width: 24rem;
+    margin-top: 2.5rem;
+  }
+
+  footer {
+    display: flex;
+    gap: 2rem;
+    margin-top: clamp(5rem, 16vh, 9rem);
+  }
+
+  footer a {
+    padding: 0.5rem;
+    text-decoration: none;
+  }
+
+  footer a:hover {
+    color: var(--ivory);
+  }
+</style>
+
+<script>
+  // Offers the file for this device. There is none for iPhone and iPad, where
+  // the button goes to the list. An iPad says that it is a Mac.
+  const agent = navigator.userAgent;
+  const isPhone = /iPhone|iPad|iPod/.test(agent) || navigator.maxTouchPoints > 1;
+  const platform = /Android/.test(agent)
+    ? 'android'
+    : /Windows/.test(agent)
+      ? 'windows'
+      : /Macintosh/.test(agent) && !isPhone
+        ? 'macos'
+        : /Linux.*x86_64/.test(agent)
+          ? 'linux'
+          : undefined;
+  const file = document.querySelector<HTMLAnchorElement>(`[data-platform="${platform}"]`);
+  const button = document.querySelector<HTMLAnchorElement>('.button')!;
+  // It has no size when the release has no file for it
+  if (file?.querySelector('small')) {
+    button.textContent = `${button.dataset.label} ${file.querySelector('span')!.textContent}`;
+    button.href = file.href;
+  }
+</script>

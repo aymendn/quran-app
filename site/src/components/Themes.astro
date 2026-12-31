@@ -1,0 +1,66 @@
+---
+import { text, type Lang } from '../lib/i18n';
+import { themes } from '../lib/themes';
+
+interface Props {
+  lang: Lang;
+  name: string;
+}
+const { lang, name } = Astro.props;
+---
+
+<div class="themes" role="radiogroup" aria-label={text[lang].theme}>
+  {
+    themes.map((theme) => (
+      <label title={theme[lang]}>
+        <input
+          type="radio"
+          name={name}
+          value={theme.id}
+          checked={theme.id === 'light'}
+          aria-label={theme[lang]}
+          style={`--around:${theme.around};--page:${theme.page}`}
+        />
+      </label>
+    ))
+  }
+</div>
+
+<style>
+  .themes {
+    display: flex;
+  }
+
+  label {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+  }
+
+  /* A page, with the app around it */
+  input {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    border: 6px solid var(--around);
+    border-radius: 50%;
+    background: var(--page);
+    box-shadow: 0 0 0 1px var(--stroke-strong);
+    cursor: pointer;
+    outline: 2px solid transparent;
+    outline-offset: 3px;
+    transition: outline-color 0.15s;
+  }
+
+  input:checked {
+    outline-color: var(--ink);
+  }
+
+  input:focus-visible {
+    outline-color: var(--ink);
+    outline-style: dashed;
+  }
+</style>
