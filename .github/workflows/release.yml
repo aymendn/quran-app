@@ -1,0 +1,166 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: release
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Read the release version
+        id: version
+        run: |
+          version=$(ruby -ryaml -e 'puts YAML.safe_load_file("pubspec.yaml").fetch("version")')
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?\+[0-9]+$ ]]; then
+            echo "::error::Expected a pubspec version like 2.0.0+2"
+            exit 1
+          fi
+          if git show-ref --verify --quiet "refs/tags/v$version"; then
+            echo "::error::Tag v$version already exists. Bump the pubspec version first."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Check Android signing settings
+        env:
+          READY: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && secrets.ANDROID_KEY_ALIAS != '' && secrets.ANDROID_STORE_PASSWORD != '' && secrets.ANDROID_KEY_PASSWORD != '' }}
+        run: |
+          if [[ "$READY" != true ]]; then
+            echo "::error::Missing Android signing secrets. See docs/releases.md."
+            exit 1
+          fi
+
+  build:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: android
+            runner: ubuntu-24.04
+          - platform: windows
+            runner: windows-2022
+          - platform: linux
+            runner: ubuntu-22.04
+          - platform: macos
+            runner: macos-15
+    runs-on: ${{ matrix.runner }}
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: matrix.platform == 'android'
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Linux dependencies
+        if: matrix.platform == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev desktop-file-utils liblzma-dev libstdc++-12-dev
+
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: '3.47.9'
+          channel: stable
+
+      - run: flutter pub get --enforce-lockfile
+      - run: mkdir dist
+
+      - name: Build signed Android APK
+        if: matrix.platform == 'android'
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          export RELEASE_KEYSTORE="$RUNNER_TEMP/release.jks"
+          trap 'rm -f "$RELEASE_KEYSTORE"' EXIT
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RELEASE_KEYSTORE"
+          unset ANDROID_KEYSTORE_BASE64
+          flutter build apk --release --no-pub
+          cp build/app/outputs/flutter-apk/app-release.apk "dist/Quran-$VERSION-android.apk"
+
+      - name: Build Windows ZIP
+        if: matrix.platform == 'windows'
+        run: |
+          flutter build windows --release --no-pub
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Compress-Archive -Path 'build/windows/x64/runner/Release/*' -DestinationPath "dist/Quran-$env:VERSION-windows-x64.zip"
+
+      - name: Build Linux AppImage
+        if: matrix.platform == 'linux'
+        run: |
+          flutter build linux --release --no-pub
+          bundle=build/linux/x64/release/bundle
+          ln -s quran_app "$bundle/AppRun"
+          cp linux/com.example.quran_app.desktop "$bundle/"
+          cp linux/icons/512.png "$bundle/com.example.quran_app.png"
+          curl -fsSL --retry 3 -o appimagetool https://github.com/AppImage/appimagetool/releases/download/1.9.1/appimagetool-x86_64.AppImage
+          echo 'ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0  appimagetool' | sha256sum -c -
+          chmod +x appimagetool
+          ARCH=x86_64 ./appimagetool --appimage-extract-and-run "$bundle" "dist/Quran-$VERSION-linux-x64.AppImage"
+
+      - name: Build macOS DMG
+        if: matrix.platform == 'macos'
+        run: |
+          flutter build macos --release --no-pub
+          mkdir dmg
+          ditto build/macos/Build/Products/Release/quran_app.app dmg/Quran.app
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname Quran -srcfolder dmg -format UDZO "dist/Quran-$VERSION-macos.dmg"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-${{ matrix.platform }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: [prepare, build]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: release-*
+          merge-multiple: true
+          path: dist
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          set -o pipefail
+          # Keep the full pubspec tag, but use URL-safe filenames for direct links.
+          for file in dist/*; do mv "$file" "${file/+/-}"; done
+          gh api "repos/$GITHUB_REPOSITORY/releases/generate-notes" \
+            -f tag_name="v$VERSION" -f target_commitish="$GITHUB_SHA" --jq .body | \
+            python3 tool/release_notes.py > release.md
+          gh release create "v$VERSION" dist/* --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "Quran $VERSION · القرآن الكريم" --notes-file release.md
