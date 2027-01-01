@@ -15,6 +15,7 @@ enum PrefsEnum {
   brightness,
   accent,
   pageFit,
+  pageFlip,
   memorizeUnit,
   panel,
   pageNumber,
@@ -113,6 +114,14 @@ class SharedPreferencesService {
 
   void setPageFit(String value) {
     _prefs.setString(PrefsEnum.pageFit.name, value);
+  }
+
+  /// Null until the user chooses.
+  bool? getPageFlip() => _prefs.getBool(PrefsEnum.pageFlip.name);
+
+  // ignore: avoid_positional_boolean_parameters
+  void setPageFlip(bool value) {
+    _prefs.setBool(PrefsEnum.pageFlip.name, value);
   }
 
   String? getPanel() => _prefs.getString(PrefsEnum.panel.name);

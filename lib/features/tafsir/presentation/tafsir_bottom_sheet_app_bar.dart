@@ -16,7 +16,6 @@ class TafsirBottomSheetAppBar extends ConsumerWidget {
     final tafsir = ref.watch(tafsirControllerProvider);
     final page = tafsir.page;
     final isHere = ref.watch(visiblePagesProvider).contains(page);
-    final pane = Pane.maybeOf(context);
     final t = context.t;
 
     return AppBar(
@@ -38,29 +37,72 @@ class TafsirBottomSheetAppBar extends ConsumerWidget {
           ),
         ],
       ),
-      leading: CloseButton(onPressed: pane?.close),
+      leading: const CloseButton(),
       actions: [
-        if (!isHere)
-          TextButton(
-            onPressed: () =>
-                ref.read(tafsirControllerProvider.notifier).goToPage(
-                      label: t.surahAyah(
-                        surah: tafsir.chapter.name(context),
-                        n: tafsir.verseNumber,
-                      ),
-                      isCovered: !(pane?.isDocked ?? false),
-                    ),
-            style: TextButton.styleFrom(
-              foregroundColor: context.colors.accent,
-              textStyle: TextStyle(
-                fontFamily: context.textTheme.bodyMedium?.fontFamily,
-                fontSize: 14,
-              ),
-            ),
-            child: Text(t.goToThisPage),
-          ),
+        if (!isHere) const _GoToPageButton(),
         const SizedBox(width: 4),
       ],
+    );
+  }
+}
+
+/// The same for the sidebar, where the tab is the title. It only takes room
+/// when the verse is on another page.
+class TafsirPageNotice extends ConsumerWidget {
+  const TafsirPageNotice({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final page = ref.watch(tafsirControllerProvider).page;
+    final isHere = ref.watch(visiblePagesProvider).contains(page);
+    if (isHere) return const SizedBox(height: 10);
+    return SizedBox(
+      height: 48,
+      child: Row(
+        children: [
+          const SizedBox(width: 16),
+          Expanded(
+            child: Text(
+              context.t.pageNumber(n: page),
+              style: TextStyle(
+                fontSize: 13,
+                color: context.colors.textSecondary,
+              ),
+            ),
+          ),
+          const _GoToPageButton(),
+          const SizedBox(width: 4),
+        ],
+      ),
+    );
+  }
+}
+
+class _GoToPageButton extends ConsumerWidget {
+  const _GoToPageButton();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final tafsir = ref.watch(tafsirControllerProvider);
+    final pane = Pane.maybeOf(context);
+    final t = context.t;
+
+    return TextButton(
+      onPressed: () => ref.read(tafsirControllerProvider.notifier).goToPage(
+            label: t.surahAyah(
+              surah: tafsir.chapter.name(context),
+              n: tafsir.verseNumber,
+            ),
+            isCovered: !(pane?.isDocked ?? false),
+          ),
+      style: TextButton.styleFrom(
+        foregroundColor: context.colors.accent,
+        textStyle: TextStyle(
+          fontFamily: context.textTheme.bodyMedium?.fontFamily,
+          fontSize: 14,
+        ),
+      ),
+      child: Text(t.goToThisPage),
     );
   }
 }

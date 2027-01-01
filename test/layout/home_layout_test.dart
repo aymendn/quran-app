@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:page_flip_view/page_flip_view.dart';
 import 'package:quran_app/features/home/data/quran_local_data_source.dart';
 import 'package:quran_app/features/home/data/quran_repository.dart';
 import 'package:quran_app/features/home/domain/verse_model.dart';
@@ -15,6 +16,9 @@ import 'package:quran_app/features/home/presentation/home_panel.dart';
 import 'package:quran_app/features/home/presentation/home_screen.dart';
 import 'package:quran_app/features/home/presentation/jump_controller.dart';
 import 'package:quran_app/features/home/presentation/reader/mushaf_page.dart';
+import 'package:quran_app/features/home/presentation/reader/mushaf_reader.dart';
+import 'package:quran_app/features/home/presentation/reader/page_flip.dart';
+import 'package:quran_app/features/home/presentation/reader/page_views.dart';
 import 'package:quran_app/features/home/presentation/reader/reader_mode.dart';
 import 'package:quran_app/features/home/presentation/widgets/bottom_menu_bar.dart';
 import 'package:quran_app/features/home/presentation/widgets/home_toolbar.dart';
@@ -199,7 +203,7 @@ void main() {
       for (final size in [phone, desktop]) {
         await open(tester, size, locale: locale);
         final before = visible().last;
-        await tester.fling(find.byType(PageView), const Offset(300, 0), 1500);
+        await tester.fling(find.byType(MushafReader), const Offset(300, 0), 1500);
         await tester.pumpAndSettle();
         expect(visible().first, before + 1);
       }
@@ -253,7 +257,7 @@ void main() {
       (tester) async {
     await open(tester, tablet);
     final gesture =
-        await tester.startGesture(tester.getCenter(find.byType(PageView)));
+        await tester.startGesture(tester.getCenter(find.byType(MushafReader)));
     await gesture.moveBy(const Offset(30, 0));
     await gesture.moveBy(const Offset(300, 0));
     await tester.pump();
@@ -317,11 +321,117 @@ void main() {
   testWidgets('the mouse wheel turns one page at a time', (tester) async {
     await open(tester, desktop);
     final mouse = TestPointer(1, PointerDeviceKind.mouse)
-      ..hover(tester.getCenter(find.byType(PageView)));
+      ..hover(tester.getCenter(find.byType(MushafReader)));
     await tester.sendEventToBinding(mouse.scroll(const Offset(0, 40)));
     await tester.sendEventToBinding(mouse.scroll(const Offset(0, 40)));
     await tester.pumpAndSettle();
     expect(visible(), [79, 80]);
+  });
+
+  testWidgets('the paper has an edge, but not where the screen ends',
+      (tester) async {
+    for (final isFlipOn in [true, false]) {
+      for (final (size, frames) in [(phone, 0), (tablet, 1), (desktop, 2)]) {
+        await open(tester, size, saved: {'pageFlip': isFlipOn});
+        expect(find.byType(PageFrame), findsNWidgets(frames));
+      }
+      // Bends only when the pages turn like paper
+      final facing = tester.widgetList<FacingPage>(find.byType(FacingPage));
+      expect(facing.map((page) => page.isCurved), everyElement(isFlipOn));
+    }
+  });
+
+  group('page flip', () {
+    final book = find.byType(PageFlipView);
+    final slider = find.byType(PageView);
+
+    testWidgets('is on for large screens only, until the user chooses',
+        (tester) async {
+      for (final size in [tablet, tabletOnSide, desktop]) {
+        await open(tester, size);
+        expect(book, findsOneWidget, reason: '$size');
+      }
+      for (final size in [phone, phoneOnSide]) {
+        await open(tester, size);
+        expect(slider, findsOneWidget, reason: '$size');
+      }
+      await open(tester, phone, saved: {'pageFlip': true});
+      expect(book, findsOneWidget);
+      await open(tester, desktop, saved: {'pageFlip': false});
+      expect(slider, findsOneWidget);
+    });
+
+    testWidgets('can change while reading', (tester) async {
+      await open(tester, desktop);
+      await press(tester, LogicalKeyboardKey.arrowLeft);
+      for (final (isOn, first) in [(false, 81), (true, 83)]) {
+        container.read(pageFlipProvider.notifier).set(isOn);
+        await tester.pumpAndSettle();
+        expect(book, isOn ? findsOneWidget : findsNothing);
+        expect(page(first - 2).hitTestable(), findsOneWidget);
+        await press(tester, LogicalKeyboardKey.arrowLeft);
+        expect(visible().first, first);
+        expect(page(first).hitTestable(), findsOneWidget);
+      }
+    });
+
+    testWidgets('follows a slow drag, and falls back if it is short',
+        (tester) async {
+      for (final size in [tablet, desktop]) {
+        await open(tester, size);
+        final start = visible();
+        final width = tester.getSize(page(77)).width;
+        Future<void> drag(double distance) async {
+          await tester.timedDragFrom(
+            tester.getCenter(book),
+            Offset(distance, 20),
+            const Duration(seconds: 4),
+          );
+          await tester.pumpAndSettle();
+        }
+
+        await drag(width * .3);
+        expect(visible(), start);
+        await drag(width * .6);
+        expect(visible().first, start.last + 1);
+        await drag(-width * .6);
+        expect(visible(), start);
+        expect(page(77).hitTestable(), findsOneWidget);
+      }
+    });
+
+    testWidgets('a held edge lifts the page', (tester) async {
+      await open(tester, desktop);
+      final edge = tester.getRect(page(78)).bottomLeft + const Offset(20, -60);
+      final gesture = await tester.startGesture(edge);
+      await tester.pump(const Duration(milliseconds: 250));
+      await tester.pumpAndSettle();
+      // The page under it shows
+      expect(page(80), findsOneWidget);
+
+      // Longer than it takes to open the menu of a verse
+      await tester.pump(const Duration(seconds: 1));
+      await gesture.moveBy(const Offset(500, -40));
+      await tester.pumpAndSettle();
+      await gesture.up();
+      await tester.pumpAndSettle();
+      expect(visible(), [79, 80]);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('stops at both ends', (tester) async {
+      await open(tester, desktop, page: 1);
+      await tester.fling(book, const Offset(-300, 0), 1500);
+      await tester.pumpAndSettle();
+      expect(visible(), [1, 2]);
+      await open(tester, desktop, page: 605, pageCount: 605);
+      await tester.fling(book, const Offset(300, 0), 1500);
+      await tester.pumpAndSettle();
+      expect(visible(), [605]);
+      await tester.fling(book, const Offset(-300, 0), 1500);
+      await tester.pumpAndSettle();
+      expect(visible(), [603, 604]);
+    });
   });
 
   testWidgets('a docked index stays open, and leaves room for one page',
@@ -397,6 +507,110 @@ void main() {
     expect(container.read(jumpControllerProvider), isNull);
   });
 
+  group('the sidebar', () {
+    Finder tab(String text) =>
+        find.descendant(of: find.byType(TabBar), matching: find.text(text));
+
+    for (final locale in AppLocale.values) {
+      testWidgets('has the index and the tafsir in its tabs in $locale',
+          (tester) async {
+        await open(tester, desktop, locale: locale);
+        final button = find.byTooltip(t.sidebar);
+        expect(find.byTooltip(t.tafsir), findsNothing);
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+        expect(panel(), HomePanel.contents);
+
+        await tester.tap(tab(t.juzAndQuarters));
+        await tester.pumpAndSettle();
+        await tester.tap(tab(t.tafsir));
+        await tester.pumpAndSettle();
+        expect(panel(), HomePanel.tafsir);
+        expect(find.byType(TafsirPane), findsOneWidget);
+
+        // Opens where it was left
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+        expect(panel(), isNull);
+        expect(find.byType(IndexScreen), findsNothing);
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+        expect(panel(), HomePanel.tafsir);
+
+        await tester.tap(tab(t.chapters));
+        await tester.pumpAndSettle();
+        expect(panel(), HomePanel.contents);
+        expect(find.byType(TafsirPane), findsNothing);
+      }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
+    }
+
+    testWidgets('keeps the verse of the tafsir between its tabs',
+        (tester) async {
+      await open(tester, desktop);
+      await openPanel(tester, HomePanel.tafsir);
+      int verse() => container.read(tafsirControllerProvider).index;
+      final first = verse();
+      container.read(tafsirControllerProvider.notifier).goToVerse(first + 3);
+      await tester.pumpAndSettle();
+      await tester.tap(tab(t.chapters));
+      await tester.pumpAndSettle();
+      await tester.tap(tab(t.tafsir));
+      await tester.pumpAndSettle();
+      expect(verse(), first + 3);
+
+      // On another page, it starts there
+      await tester.tap(tab(t.chapters));
+      await tester.pumpAndSettle();
+      await press(tester, LogicalKeyboardKey.arrowLeft);
+      await tester.tap(tab(t.tafsir));
+      await tester.pumpAndSettle();
+      expect(container.read(tafsirControllerProvider).page, 79);
+    });
+
+    testWidgets('a search in the tafsir leads to the tafsir', (tester) async {
+      await open(tester, desktop);
+      await openPanel(tester, HomePanel.tafsir);
+      await tester.tap(find.byType(TextField));
+      await tester.enterText(find.byType(TextField), '2:255');
+      await tester.pumpAndSettle();
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pumpAndSettle();
+      expect(current(), 42);
+      expect(panel(), HomePanel.tafsir);
+      expect(find.byType(TafsirPane), findsOneWidget);
+      expect(container.read(tafsirControllerProvider).chapterVerse, (2, 255));
+      expect(find.widgetWithText(TextField, '2:255'), findsNothing);
+      await letNoticeLeave(tester);
+    });
+
+    testWidgets('a click on an example searches for it', (tester) async {
+      await open(tester, desktop);
+      await openPanel(tester, HomePanel.contents);
+      await tester.tap(find.byType(TextField));
+      await tester.pumpAndSettle();
+      final press = await tester.startGesture(
+        tester.getCenter(find.text('2:255')),
+        kind: PointerDeviceKind.mouse,
+      );
+      await tester.pumpAndSettle();
+      await press.up();
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(TextField, '2:255'), findsOneWidget);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
+
+    testWidgets('the list of surahs follows the page', (tester) async {
+      await open(tester, desktop, page: 1);
+      await openPanel(tester, HomePanel.contents);
+      container.read(homeControllerProvider.notifier).goToPage(585);
+      await tester.pumpAndSettle();
+      expect(
+        find.byWidgetPredicate((w) => w is ChapterCard && w.isCurrent)
+            .hitTestable(),
+        findsOneWidget,
+      );
+    });
+  });
+
   testWidgets('the panel only opens by itself beside the page',
       (tester) async {
     await open(tester, desktop, saved: {'panel': 'contents'});
@@ -420,7 +634,7 @@ void main() {
     final toolbar = find.byType(HomeToolbar);
 
     Future<void> tapPage(WidgetTester tester) async {
-      await tester.tapAt(tester.getCenter(find.byType(PageView)));
+      await tester.tapAt(tester.getCenter(find.byType(MushafReader)));
       await tester.pumpAndSettle();
     }
 
@@ -441,7 +655,7 @@ void main() {
           expect(find.byType(BottomMenuBar), findsNothing);
           // Above the page, not over it
           expect(
-            tester.getRect(find.byType(PageView)).top,
+            tester.getRect(find.byType(MushafReader)).top,
             greaterThanOrEqualTo(tester.getRect(toolbar).bottom),
           );
         }

@@ -4,6 +4,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:quran_app/features/home/data/quran_data.dart';
 import 'package:quran_app/features/home/presentation/home_controller.dart';
 import 'package:quran_app/features/index/presentation/chapter_card.dart';
+import 'package:quran_app/hooks/use_keep_in_sight.dart';
 
 /// All the surahs, opened at the one being read.
 class ChaptersView extends HookConsumerWidget {
@@ -20,6 +21,12 @@ class ChaptersView extends HookConsumerWidget {
     final rowHeight = MediaQuery.textScalerOf(context).scale(_rowHeight);
     final controller = useScrollController(
       initialScrollOffset: ((current - 2) * rowHeight).clamp(0, double.infinity),
+    );
+    useKeepInSight(
+      controller,
+      row: current,
+      offset: current * rowHeight,
+      extent: rowHeight,
     );
     return ListView.builder(
       controller: controller,

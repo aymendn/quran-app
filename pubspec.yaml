@@ -71,6 +71,9 @@ dependencies:
   # patched, see its README
   background_downloader:
     path: packages/background_downloader
+  # patched, see its README
+  page_flip_view:
+    path: packages/page_flip_view
   archive: ^4.8.3
   crypto: ^3.0.8
   dynamic_color: ^2.1.0

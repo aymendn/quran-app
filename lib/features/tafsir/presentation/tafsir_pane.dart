@@ -6,7 +6,7 @@ import 'package:quran_app/features/tafsir/presentation/tafsir_controller.dart';
 import 'package:quran_app/layout/pane_host.dart';
 import 'package:quran_app/utils/quran_utils.dart';
 
-/// The tafsir beside the page. While both are in sight, it goes along when the
+/// The tafsir in the sidebar. While both are in sight, it goes along when the
 /// page is turned.
 class TafsirPane extends ConsumerWidget {
   const TafsirPane({super.key});
@@ -22,6 +22,8 @@ class TafsirPane extends ConsumerWidget {
           .goToVerse(QuranUtils.firstVerseInPage(pages.first));
     });
 
-    return const SafeArea(child: TafsirBottomSheet(bottomSheetOffset: 1));
+    return const SafeArea(
+      child: TafsirBottomSheet(bottomSheetOffset: 1, isInSidebar: true),
+    );
   }
 }

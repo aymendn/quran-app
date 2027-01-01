@@ -15,7 +15,6 @@ import 'package:quran_app/features/home/presentation/widgets/top_menu_bar.dart';
 import 'package:quran_app/features/index/presentation/index_screen.dart';
 import 'package:quran_app/features/memorize/presentation/memorize_bar.dart';
 import 'package:quran_app/features/memorize/presentation/memorize_controller.dart';
-import 'package:quran_app/features/tafsir/presentation/tafsir_pane.dart';
 import 'package:quran_app/features/wird/wird_tracker.dart';
 import 'package:quran_app/layout/full_screen.dart';
 import 'package:quran_app/layout/keep_awake.dart';
@@ -95,13 +94,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         child: PaneHost(
                           isDocked: layout.canDock,
                           onClose: closePanel,
-                          pane: !isPanelOpen
-                              ? null
-                              : switch (panel) {
-                                  HomePanel.contents =>
-                                    IndexScreen(searches: searches),
-                                  HomePanel.tafsir => const TafsirPane(),
-                                },
+                          pane: isPanelOpen
+                              ? IndexScreen(searches: searches)
+                              : null,
                           body: _ReadingArea(
                             reader: _reader,
                             controls: controls,

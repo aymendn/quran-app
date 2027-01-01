@@ -32,6 +32,7 @@
       "corrupted": "The downloaded file is damaged"
    },
    "index": "Index",
+   "sidebar": "Sidebar",
    "bookmark": "Bookmark",
    "saved": "Saved",
    "savedHere": "Saved Here",
@@ -104,6 +105,7 @@
    "previousPage": "Previous page",
    "fitPages": "Whole pages",
    "fitWidth": "Larger page",
+   "pageFlip": "Page flip animation",
    "memorize": {
       "title": "Memorize",
       "byVerse": "Ayah",

@@ -45,6 +45,21 @@ void main() {
     expect(items.map((e) => e.path), ['tafsir/a.db']);
   });
 
+  test('reads a tafsir from QuranEnc', () {
+    final items = parseCatalog(jsonEncode({
+      'items': [
+        entry('tafsir.quranenc', {'file': 'a.db'}),
+        entry('tafsir.hologram', {'file': 'b.db'}),
+      ],
+    }));
+    final item = items.single;
+    final restored = Download.decode(item.toDownload().encode());
+
+    expect(item.type, ContentType.tafsir);
+    expect(item.path, 'tafsir/a.db');
+    expect(ContentItem.fromJson(restored.data).isFromQuranEnc, isTrue);
+  });
+
   test('a download survives being saved with the task', () {
     final item = ContentItem.fromJson(entry('tafsir', {'file': 'a.db'}));
     final restored = Download.decode(item.toDownload().encode());

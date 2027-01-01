@@ -32,6 +32,7 @@
       "corrupted": "الملف المحمّل تالف"
    },
    "index": "الفهرس",
+   "sidebar": "الشريط الجانبي",
    "bookmark": "علامة",
    "saved": "محفوظة",
    "savedHere": "تم الحفظ هنا",
@@ -104,6 +105,7 @@
    "previousPage": "الصفحة السابقة",
    "fitPages": "صفحات كاملة",
    "fitWidth": "صفحة أكبر",
+   "pageFlip": "تأثير تقليب الصفحات",
    "memorize": {
       "title": "تسميع",
       "byVerse": "آية",

@@ -899,6 +899,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.1.0"
+  page_flip_view:
+    dependency: "direct main"
+    description:
+      path: "packages/page_flip_view"
+      relative: true
+    source: path
+    version: "0.5.3"
   path:
     dependency: "direct main"
     description:

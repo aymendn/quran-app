@@ -4,7 +4,18 @@ import 'package:quran_app/features/downloads/download.dart';
 import 'package:quran_app/features/onboarding/domain/multi_language_model.dart';
 import 'package:quran_app/i18n/strings.g.dart';
 
-enum ContentType { riwayah, tafsir, text }
+enum ContentType {
+  riwayah,
+  tafsir,
+  text;
+
+  /// From a type of the catalog, which may end with the format of its file, as
+  /// in `tafsir.quranenc`. Null if this version of the app can't read it.
+  static ContentType? parse(String type) => switch (type) {
+        'tafsir.quranenc' => tafsir,
+        _ => values.asNameMap()[type],
+      };
+}
 
 /// An entry of the catalog: a riwayah, a tafsir or a Quran text.
 class ContentItem extends Equatable {
@@ -34,7 +45,7 @@ class ContentItem extends Equatable {
 
   factory ContentItem.fromJson(Map<String, dynamic> json) => ContentItem._(
         id: json['id'] as String,
-        type: ContentType.values.byName(json['type'] as String),
+        type: ContentType.parse(json['type'] as String)!,
         version: json['version'] as int,
         name: MultiLanguageModel.fromJson(_map(json['name'])),
         description: MultiLanguageModel.fromJson(_map(json['description'])),
@@ -52,6 +63,10 @@ class ContentItem extends Equatable {
   /// How the verses are numbered: `hafs` or `warsh`.
   String get numbering =>
       json['numbering'] as String? ?? (id.contains('warsh') ? 'warsh' : 'hafs');
+
+  /// Whether the database is as QuranEnc.com publishes it. They ask that it is
+  /// not modified.
+  bool get isFromQuranEnc => json['type'] == 'tafsir.quranenc';
 
   int get pageCount => _content['pageCount'] as int? ?? 604;
 

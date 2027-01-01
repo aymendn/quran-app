@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quran_app/features/home/presentation/home_controller.dart';
 import 'package:quran_app/features/home/presentation/home_screen.dart';
 import 'package:quran_app/features/home/presentation/reader/mushaf_page.dart';
+import 'package:quran_app/features/home/presentation/reader/mushaf_reader.dart';
 import 'package:quran_app/features/home/presentation/reader/reader_mode.dart';
 import 'package:quran_app/features/library/content_item.dart';
 import 'package:quran_app/features/library/library_providers.dart';
@@ -104,7 +105,7 @@ void main() {
   }
 
   Future<void> tapPage(WidgetTester tester) async {
-    await tester.tapAt(tester.getCenter(find.byType(PageView)));
+    await tester.tapAt(tester.getCenter(find.byType(MushafReader)));
     await tester.pumpAndSettle();
   }
 

@@ -14,11 +14,15 @@ class TafsirBottomSheet extends ConsumerWidget {
     super.key,
     this.scrollController,
     required this.bottomSheetOffset,
+    this.isInSidebar = false,
   });
 
   /// Null outside of a bottom sheet.
   final ScrollController? scrollController;
   final double bottomSheetOffset;
+
+  /// Under a tab, which already is the title.
+  final bool isInSidebar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -26,15 +30,18 @@ class TafsirBottomSheet extends ConsumerWidget {
 
     return Column(
       children: [
-        Container(
-          height: 56,
-          constraints: BoxConstraints(maxHeight: 80 * bottomSheetOffset),
-          color: context.theme.colorScheme.surface,
-          child: Opacity(
-            opacity: opacity,
-            child: const TafsirBottomSheetAppBar(),
+        if (isInSidebar)
+          const TafsirPageNotice()
+        else
+          Container(
+            height: 56,
+            constraints: BoxConstraints(maxHeight: 80 * bottomSheetOffset),
+            color: context.theme.colorScheme.surface,
+            child: Opacity(
+              opacity: opacity,
+              child: const TafsirBottomSheetAppBar(),
+            ),
           ),
-        ),
         Container(
           height: TafsirPageStrip.height,
           constraints: BoxConstraints(

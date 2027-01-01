@@ -67,6 +67,7 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override String get downloadFinished => 'Download finished';
 	@override late final _Translations$downloadErrors$en downloadErrors = _Translations$downloadErrors$en._(_root);
 	@override String get index => 'Index';
+	@override String get sidebar => 'Sidebar';
 	@override String get bookmark => 'Bookmark';
 	@override String get saved => 'Saved';
 	@override String get savedHere => 'Saved Here';
@@ -126,6 +127,7 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override String get previousPage => 'Previous page';
 	@override String get fitPages => 'Whole pages';
 	@override String get fitWidth => 'Larger page';
+	@override String get pageFlip => 'Page flip animation';
 	@override late final _Translations$memorize$en memorize = _Translations$memorize$en._(_root);
 	@override String get copyAyah => 'Copy ayah';
 	@override String get shareAyah => 'Share ayah';
@@ -370,6 +372,7 @@ extension on TranslationsEn {
 			'downloadErrors.storage' => 'Not enough space on the device',
 			'downloadErrors.corrupted' => 'The downloaded file is damaged',
 			'index' => 'Index',
+			'sidebar' => 'Sidebar',
 			'bookmark' => 'Bookmark',
 			'saved' => 'Saved',
 			'savedHere' => 'Saved Here',
@@ -438,6 +441,7 @@ extension on TranslationsEn {
 			'previousPage' => 'Previous page',
 			'fitPages' => 'Whole pages',
 			'fitWidth' => 'Larger page',
+			'pageFlip' => 'Page flip animation',
 			'memorize.title' => 'Memorize',
 			'memorize.byVerse' => 'Ayah',
 			'memorize.byLine' => 'Line',

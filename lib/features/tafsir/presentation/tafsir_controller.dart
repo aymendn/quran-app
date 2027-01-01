@@ -6,6 +6,7 @@ import 'package:quran_app/features/home/data/quran_data.dart';
 import 'package:quran_app/features/home/domain/chapter_model.dart';
 import 'package:quran_app/features/home/presentation/home_controller.dart';
 import 'package:quran_app/features/home/presentation/jump_controller.dart';
+import 'package:quran_app/features/home/presentation/reader/reader_mode.dart';
 import 'package:quran_app/features/tafsir/presentation/tafsir_provider.dart';
 import 'package:quran_app/utils/constants.dart';
 import 'package:quran_app/utils/quran_utils.dart';
@@ -20,6 +21,9 @@ final tafsirStartProvider = Provider((ref) => TafsirStart());
 
 class TafsirStart {
   int? index;
+
+  /// The last verse that was read. It opens there again on the same page.
+  int? last;
 
   /// Only counts once.
   int? take() {
@@ -43,8 +47,13 @@ class TafsirController extends Notifier<TafsirState> {
   TafsirState build() {
     // Not watched: going to another page must not lose the verse being read
     final currentPage = ref.read(currentPageProvider);
-    final startingIndex = ref.read(tafsirStartProvider).take() ??
-        QuranUtils.firstVerseInPage(currentPage);
+    final start = ref.read(tafsirStartProvider);
+    final last = start.last;
+    final isLastHere = last != null &&
+        ref.read(visiblePagesProvider).contains(QuranUtils.pageOfVerse(last));
+    final startingIndex = start.take() ??
+        (isLastHere ? last : QuranUtils.firstVerseInPage(currentPage));
+    start.last = startingIndex;
     pageController = PageController(initialPage: startingIndex);
     ref.onDispose(pageController.dispose);
     _loadAround(startingIndex);
@@ -53,6 +62,7 @@ class TafsirController extends Notifier<TafsirState> {
 
   void onPageChanged(int index) {
     state = TafsirState(index);
+    ref.read(tafsirStartProvider).last = index;
     _loadAround(index);
   }
 

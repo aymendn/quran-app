@@ -4,9 +4,12 @@ import 'dart:math';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:page_flip_view/page_flip_view.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
 import 'package:quran_app/features/home/presentation/home_controller.dart';
+import 'package:quran_app/features/home/presentation/reader/mushaf_page.dart';
 import 'package:quran_app/features/home/presentation/reader/page_arrows.dart';
+import 'package:quran_app/features/home/presentation/reader/page_flip.dart';
 import 'package:quran_app/features/home/presentation/reader/page_views.dart';
 import 'package:quran_app/features/home/presentation/reader/reader_mode.dart';
 import 'package:quran_app/features/library/content_item.dart';
@@ -33,6 +36,9 @@ class MushafReaderState extends ConsumerState<MushafReader> {
   ReaderMode? _mode;
   late PageController _pages;
 
+  /// Used instead of [_pages] when the pages turn like paper.
+  PageFlipController? _flip;
+
   /// The view on the screen, or the one it is moving to.
   late int _view;
 
@@ -55,8 +61,10 @@ class MushafReaderState extends ConsumerState<MushafReader> {
     super.dispose();
   }
 
-  void _setMode(ReaderMode mode) {
-    if (mode == _mode) return;
+  void _setMode(ReaderMode mode, {required bool isFlipOn}) {
+    // A page that scrolls down can't be folded
+    final isFlipping = isFlipOn && mode != ReaderMode.scroll;
+    if (mode == _mode && isFlipping == (_flip != null)) return;
     if (_mode != null) {
       final old = _pages;
       WidgetsBinding.instance.addPostFrameCallback((_) => old.dispose());
@@ -66,6 +74,9 @@ class MushafReaderState extends ConsumerState<MushafReader> {
     _isTurning = false;
     _view = mode.viewOf(_page);
     _pages = PageController(initialPage: _view);
+    _flip = isFlipping
+        ? PageFlipController(initialPage: _view * mode.pagesPerView)
+        : null;
     // Others can't be told while building
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) ref.read(readerModeProvider.notifier).set(_mode!);
@@ -75,7 +86,16 @@ class MushafReaderState extends ConsumerState<MushafReader> {
   /// Follows a change of the current page that comes from outside.
   void _follow(int page) {
     final view = _mode!.viewOf(page);
-    if (view == _view || !_pages.hasClients) return;
+    if (view == _view) return;
+    if (_flip case final flip?) {
+      _view = view;
+      flip.turnTo(
+        view * _mode!.pagesPerView,
+        animate: !MediaQuery.disableAnimationsOf(context),
+      );
+      return;
+    }
+    if (!_pages.hasClients) return;
     final isNext = (view - _view).abs() == 1;
     _view = view;
     if (isNext && !MediaQuery.disableAnimationsOf(context)) {
@@ -178,21 +198,27 @@ class MushafReaderState extends ConsumerState<MushafReader> {
     ));
   }
 
-  /// A mouse wheel only goes up and down, so it turns whole pages.
+  /// A mouse wheel turns whole pages.
   void _onWheel(PointerSignalEvent event) {
     if (event is! PointerScrollEvent || _mode == ReaderMode.scroll) return;
     final delta = event.scrollDelta;
-    if (delta.dy.abs() <= delta.dx.abs() || delta.dy.abs() < 4) return;
+    final isVertical = delta.dy.abs() > delta.dx.abs();
+    // Sideways, a PageView follows it by itself
+    if (!isVertical && _flip == null) return;
+    // The next page is on the left
+    final distance = isVertical ? delta.dy : -delta.dx;
+    if (distance.abs() < 4) return;
     final now = DateTime.now();
     if (now.difference(_lastWheelTurn) < _turnDuration) return;
     _lastWheelTurn = now;
-    turn(delta.dy.sign.toInt());
+    turn(distance.sign.toInt());
   }
 
   @override
   Widget build(BuildContext context) {
     final riwayah = ref.watch(activeRiwayahProvider);
     final fit = ref.watch(pageFitProvider);
+    final isFlipOn = isPageFlipOn(context, ref);
     ref.listen(currentPageProvider, (_, page) {
       if (_mode != null) _follow(page);
     });
@@ -200,7 +226,10 @@ class MushafReaderState extends ConsumerState<MushafReader> {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        _setMode(ReaderMode.fit(constraints.biggest, fit: fit));
+        _setMode(
+          ReaderMode.fit(constraints.biggest, fit: fit),
+          isFlipOn: isFlipOn,
+        );
         _setWidth(constraints.maxWidth);
         final mode = _mode!;
 
@@ -210,23 +239,72 @@ class MushafReaderState extends ConsumerState<MushafReader> {
             onPointerSignal: _onWheel,
             child: GestureDetector(
               onTap: widget.onTap,
-              child: ScrollConfiguration(
-                behavior: const _DragBehavior(),
-                child: PageView.builder(
-                  key: ValueKey(mode),
-                  controller: _pages,
-                  // The next page is always on the left
-                  reverse: context.isLtr,
-                  // Builds the pages on both sides, so they are ready
-                  allowImplicitScrolling: true,
-                  itemCount: mode.viewCount(riwayah.pageCount),
-                  onPageChanged: _report,
-                  itemBuilder: (_, view) => _buildView(riwayah, mode, view),
-                ),
-              ),
+              child: _flip == null
+                  ? _buildSlider(riwayah, mode)
+                  : _buildBook(
+                      riwayah,
+                      mode,
+                      hasFrame: mode == ReaderMode.spread ||
+                          SinglePage.hasFrameIn(constraints.biggest),
+                    ),
             ),
           ),
         );
+      },
+    );
+  }
+
+  Widget _buildSlider(ContentItem riwayah, ReaderMode mode) {
+    return ScrollConfiguration(
+      behavior: const _DragBehavior(),
+      child: PageView.builder(
+        key: ValueKey(mode),
+        controller: _pages,
+        // The next page is always on the left
+        reverse: context.isLtr,
+        // Builds the pages on both sides, so they are ready
+        allowImplicitScrolling: true,
+        itemCount: mode.viewCount(riwayah.pageCount),
+        onPageChanged: _report,
+        itemBuilder: (_, view) => _buildView(riwayah, mode, view),
+      ),
+    );
+  }
+
+  /// Here the pages turn like paper.
+  Widget _buildBook(
+    ContentItem riwayah,
+    ReaderMode mode, {
+    required bool hasFrame,
+  }) {
+    final isSpread = mode == ReaderMode.spread;
+    return PageFlipView(
+      key: ValueKey(mode),
+      controller: _flip!,
+      // The next page is always on the left
+      reverse: true,
+      spread: isSpread,
+      coverAlone: false,
+      paperColor: context.colors.quranPageBackground,
+      isDark: context.colors.invertsQuranPage,
+      pageRadius: !hasFrame
+          ? BorderRadius.zero
+          : isSpread
+              ? const BorderRadius.horizontal(right: PageFrame.radius)
+              : const BorderRadius.all(PageFrame.radius),
+      pageSize: isSpread ? PageSpread.pageSizeIn : SinglePage.sizeIn,
+      itemCount: riwayah.pageCount,
+      onPageChanged: (index) => _report(mode.viewOf(index + 1)),
+      itemBuilder: (_, index) {
+        if (isSpread) {
+          return FacingPage(
+            riwayah: riwayah,
+            page: index + 1,
+            isCurved: true,
+          );
+        }
+        final page = MushafPage(riwayah: riwayah, page: index + 1);
+        return hasFrame ? PageFrame(child: page) : page;
       },
     );
   }

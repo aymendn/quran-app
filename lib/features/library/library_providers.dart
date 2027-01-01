@@ -29,11 +29,11 @@ final catalogProvider = FutureProvider<List<ContentItem>>((ref) async {
 
 List<ContentItem> parseCatalog(String source) {
   final json = jsonDecode(source) as Map<String, dynamic>;
-  final types = ContentType.values.asNameMap();
   return [
     for (final item in (json['items'] as List).cast<Map<String, dynamic>>())
       // skip types added after this version of the app
-      if (types.containsKey(item['type'])) ContentItem.fromJson(item),
+      if (ContentType.parse(item['type'] as String) != null)
+        ContentItem.fromJson(item),
   ];
 }
 

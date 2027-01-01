@@ -17,7 +17,7 @@ class MainFlutterWindow: NSWindow {
     flutterViewController.backgroundColor = NSColor(
       srgbRed: 13 / 255, green: 61 / 255, blue: 50 / 255, alpha: 1)
     self.contentViewController = flutterViewController
-    self.setFrame(windowFrame, display: true)
+    self.setFrame(Self.firstFrame ?? windowFrame, display: true)
 
     // The smallest window that still shows a whole page, and the size of last time
     contentMinSize = NSSize(width: 360, height: 520)
@@ -34,6 +34,16 @@ class MainFlutterWindow: NSWindow {
     connect(flutterViewController)
 
     super.awakeFromNib()
+  }
+
+  /// Before there is a last time: room for two pages and the sidebar.
+  private static var firstFrame: NSRect? {
+    guard let screen = NSScreen.main?.visibleFrame else { return nil }
+    let size = NSSize(
+      width: min(1360, screen.width * 0.9), height: min(900, screen.height * 0.9))
+    return NSRect(
+      x: screen.midX - size.width / 2, y: screen.midY - size.height / 2,
+      width: size.width, height: size.height)
   }
 
   /// An empty system toolbar centers the window buttons in the taller bar.

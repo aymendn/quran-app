@@ -36,16 +36,41 @@ class QuranLocalDataSource {
       final database = await QuranDBService.getDatabase(
         IO.joinPaths(IO.supportFolderPath, tafsir.path),
       );
-      final rows = await database.query(
-        'verses',
-        where: 'sura = ? AND ayah = ?',
-        whereArgs: [chapter, verse],
-        limit: 1,
-      );
-      final text = rows.firstOrNull?['text'] as String? ?? '';
+      final text = tafsir.isFromQuranEnc
+          ? await _read(database, 'translations', 'translation',
+              'sura = ? AND aya = ?', [chapter, verse])
+          : await _readVerses(database, chapter, verse);
       result.add((tafsir: tafsir, text: text));
     }
 
     return result;
+  }
+
+  /// When verses are explained together, only one of them has the text. The
+  /// others have the number of its row.
+  Future<String> _readVerses(Database database, int chapter, int verse) async {
+    final text = await _read(database, 'verses', 'text',
+        'sura = ? AND ayah = ?', [chapter, verse]);
+    final row = int.tryParse(text);
+    if (row == null) return text;
+    return _read(database, 'verses', 'text', 'rowid = ?', [row]);
+  }
+
+  Future<String> _read(
+    Database database,
+    String table,
+    String column,
+    String where,
+    List<int> whereArgs,
+  ) async {
+    final rows = await database.query(
+      table,
+      columns: [column],
+      where: where,
+      whereArgs: whereArgs,
+      limit: 1,
+    );
+    // Not always a string: some row numbers are stored as integers
+    return '${rows.firstOrNull?[column] ?? ''}';
   }
 }

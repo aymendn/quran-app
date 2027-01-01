@@ -15,6 +15,7 @@ import 'package:quran_app/features/home/presentation/home_panel.dart';
 import 'package:quran_app/features/home/presentation/home_screen.dart';
 import 'package:quran_app/features/home/presentation/jump_controller.dart';
 import 'package:quran_app/features/home/presentation/reader/mushaf_page.dart';
+import 'package:quran_app/features/home/presentation/reader/mushaf_reader.dart';
 import 'package:quran_app/features/home/presentation/widgets/home_toolbar.dart';
 import 'package:quran_app/features/library/content_item.dart';
 import 'package:quran_app/features/library/library_providers.dart';
@@ -261,7 +262,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(container.read(fullScreenProvider), isTrue);
     expect(toolbar, findsNothing);
-    expect(tester.getRect(find.byType(PageView)).top, 0);
+    expect(tester.getRect(find.byType(MushafReader)).top, 0);
 
     final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
     await mouse.addPointer(location: const Offset(800, 500));

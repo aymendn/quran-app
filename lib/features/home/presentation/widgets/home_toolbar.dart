@@ -17,6 +17,7 @@ import 'package:quran_app/features/memorize/presentation/memorize_controller.dar
 import 'package:quran_app/features/wird/wird_widgets.dart';
 import 'package:quran_app/i18n/strings.g.dart';
 import 'package:quran_app/layout/title_bar.dart';
+import 'package:quran_app/layout/window_layout.dart';
 import 'package:quran_app/router/routes.dart';
 
 /// The controls for large windows: a plain bar in the colors of the app, above
@@ -126,7 +127,7 @@ class HomeToolbar extends ConsumerWidget {
               child: Row(
                 children: [
                   SizedBox(width: start),
-                  const _PanelButton(HomePanel.contents),
+                  const _SidebarButton(),
                   const SizedBox(width: 10),
                   Expanded(child: _Title(isShort: !hasPager)),
                 ],
@@ -149,7 +150,15 @@ class HomeToolbar extends ConsumerWidget {
                     shortcut: 'F',
                     onPressed: () => openSearch(context, ref),
                   ),
-                  const _PanelButton(HomePanel.tafsir),
+                  // Otherwise it is in the sidebar
+                  if (WindowLayout.of(context).isCompact)
+                    _Action(
+                      icon: Symbols.menu_book_rounded,
+                      label: context.t.tafsir,
+                      shortcut: 'T',
+                      onPressed: () =>
+                          toggleHomePanel(context, ref, HomePanel.tafsir),
+                    ),
                   if (ref.watch(hasMushafLinesProvider)) const _MemorizeButton(),
                   const _FitButton(),
                   if (isFull) const SwitchThemeModeButton(),
@@ -273,9 +282,13 @@ class _Action extends StatelessWidget {
     this.shortcut,
     this.isOn,
     this.onColor,
+    this.isMirrored = false,
   });
 
   final IconData icon;
+
+  /// Turns the icon around, for a side of the window.
+  final bool isMirrored;
   final String label;
   final VoidCallback onPressed;
 
@@ -294,7 +307,10 @@ class _Action extends StatelessWidget {
     final command =
         defaultTargetPlatform == TargetPlatform.macOS ? '⌘' : 'Ctrl ';
     return IconButton(
-      icon: Icon(icon, fill: isOn ? 1 : 0, color: isOn ? onColor : null),
+      icon: Transform.flip(
+        flipX: isMirrored,
+        child: Icon(icon, fill: isOn ? 1 : 0, color: isOn ? onColor : null),
+      ),
       isSelected: isOn && onColor == null,
       // Keeps its order in Arabic
       tooltip:
@@ -304,30 +320,17 @@ class _Action extends StatelessWidget {
   }
 }
 
-class _PanelButton extends ConsumerWidget {
-  const _PanelButton(this.panel);
-
-  final HomePanel panel;
+class _SidebarButton extends ConsumerWidget {
+  const _SidebarButton();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isOpen =
-        ref.watch(homePanelProvider.select((home) => home.panel == panel));
     return _Action(
-      icon: switch (panel) {
-        HomePanel.contents => Symbols.format_list_bulleted_rounded,
-        HomePanel.tafsir => Symbols.menu_book_rounded,
-      },
-      label: switch (panel) {
-        HomePanel.contents => context.t.index,
-        HomePanel.tafsir => context.t.tafsir,
-      },
-      shortcut: switch (panel) {
-        HomePanel.contents => 'I',
-        HomePanel.tafsir => 'T',
-      },
-      isOn: isOpen,
-      onPressed: () => toggleHomePanel(context, ref, panel),
+      icon: Symbols.dock_to_right_rounded,
+      isMirrored: !context.isLtr,
+      label: context.t.sidebar,
+      isOn: ref.watch(homePanelProvider.select((home) => home.panel != null)),
+      onPressed: () => toggleSidebar(context, ref),
     );
   }
 }

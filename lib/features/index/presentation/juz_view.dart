@@ -10,6 +10,7 @@ import 'package:quran_app/features/index/presentation/quarter_mark.dart';
 import 'package:quran_app/features/search/data/quran_index_provider.dart';
 import 'package:quran_app/features/search/domain/quran_index.dart';
 import 'package:quran_app/features/search/presentation/open_result.dart';
+import 'package:quran_app/hooks/use_keep_in_sight.dart';
 import 'package:quran_app/i18n/strings.g.dart';
 
 /// The 30 juz with their quarters, opened at the one being read.
@@ -52,6 +53,12 @@ class _JuzList extends HookConsumerWidget {
     final controller = useScrollController(
       initialScrollOffset: currentJuz * juzHeight +
           (currentRow > 2 ? headerHeight + (currentRow - 2) * rowHeight : 0),
+    );
+    useKeepInSight(
+      controller,
+      row: current,
+      offset: currentJuz * juzHeight + headerHeight + currentRow * rowHeight,
+      extent: rowHeight,
     );
     final visibleJuz = useState(currentJuz);
     useEffect(() {

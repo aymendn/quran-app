@@ -125,6 +125,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// ar: 'الفهرس'
 	String get index => 'الفهرس';
 
+	/// ar: 'الشريط الجانبي'
+	String get sidebar => 'الشريط الجانبي';
+
 	/// ar: 'علامة'
 	String get bookmark => 'علامة';
 
@@ -299,6 +302,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	/// ar: 'صفحة أكبر'
 	String get fitWidth => 'صفحة أكبر';
+
+	/// ar: 'تأثير تقليب الصفحات'
+	String get pageFlip => 'تأثير تقليب الصفحات';
 
 	late final Translations$memorize$ar memorize = Translations$memorize$ar.internal(_root);
 
@@ -686,6 +692,7 @@ extension on Translations {
 			'downloadErrors.storage' => 'لا توجد مساحة كافية على الجهاز',
 			'downloadErrors.corrupted' => 'الملف المحمّل تالف',
 			'index' => 'الفهرس',
+			'sidebar' => 'الشريط الجانبي',
 			'bookmark' => 'علامة',
 			'saved' => 'محفوظة',
 			'savedHere' => 'تم الحفظ هنا',
@@ -754,6 +761,7 @@ extension on Translations {
 			'previousPage' => 'الصفحة السابقة',
 			'fitPages' => 'صفحات كاملة',
 			'fitWidth' => 'صفحة أكبر',
+			'pageFlip' => 'تأثير تقليب الصفحات',
 			'memorize.title' => 'تسميع',
 			'memorize.byVerse' => 'آية',
 			'memorize.byLine' => 'سطر',

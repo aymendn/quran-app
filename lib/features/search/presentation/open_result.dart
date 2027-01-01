@@ -4,7 +4,10 @@ import 'package:go_router/go_router.dart';
 import 'package:quran_app/extensions/context_extensions.dart';
 import 'package:quran_app/features/home/data/quran_data.dart';
 import 'package:quran_app/features/home/domain/chapter_model.dart';
+import 'package:quran_app/features/home/presentation/home_panel.dart';
 import 'package:quran_app/features/home/presentation/jump_controller.dart';
+import 'package:quran_app/features/home/presentation/reader/verse_at.dart';
+import 'package:quran_app/features/search/data/quran_index_provider.dart';
 import 'package:quran_app/features/search/domain/quran_index.dart';
 import 'package:quran_app/features/search/domain/quran_search.dart';
 import 'package:quran_app/features/search/presentation/search_controller.dart';
@@ -41,6 +44,7 @@ void openPlace(BuildContext context, WidgetRef ref, Place place) {
     place.type == PlaceType.famous
         ? place.verse.name(context)
         : place.title(context),
+    place.verse,
   );
 }
 
@@ -49,10 +53,16 @@ void openChapter(BuildContext context, WidgetRef ref, ChapterModel chapter) {
 }
 
 void openVerse(BuildContext context, WidgetRef ref, IndexedVerse verse) {
-  _open(context, ref, verse.page, verse.name(context));
+  _open(context, ref, verse.page, verse.name(context), verse);
 }
 
-void _open(BuildContext context, WidgetRef ref, int page, String label) {
+void _open(
+  BuildContext context,
+  WidgetRef ref,
+  int page,
+  String label, [
+  IndexedVerse? verse,
+]) {
   ref.read(recentSearchesProvider.notifier).add(ref.read(searchQueryProvider));
   ref.read(jumpControllerProvider.notifier).goTo(page, label: label);
 
@@ -61,5 +71,23 @@ void _open(BuildContext context, WidgetRef ref, int page, String label) {
     context.pop();
   } else if (!pane.isDocked) {
     pane.close();
+  } else if (verse != null && verse.page == page) {
+    _showTafsir(context, ref, verse);
   }
+}
+
+/// If the search began in the tafsir, it goes back there, at the verse found.
+Future<void> _showTafsir(
+  BuildContext context,
+  WidgetRef ref,
+  IndexedVerse verse,
+) async {
+  bool isInTafsir() => ref.read(homePanelProvider).panel == HomePanel.tafsir;
+  if (!isInTafsir()) return;
+  final (index, hafs) = await (
+    ref.read(quranIndexProvider.future),
+    ref.read(hafsIndexProvider.future),
+  ).wait;
+  if (!context.mounted || !isInTafsir()) return;
+  openTafsirAt(context, ref, hafsIndexOf(verse, index: index, hafs: hafs));
 }
